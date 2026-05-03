@@ -1,3 +1,10 @@
+---
+title: "19 Appendices — Supporting Artefacts & Deep-Dive Material"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
+
 # 19  Appendices – Supporting Artefacts & Deep‑Dive Material
 
 > **Purpose** – enumerate and briefly describe the supplementary artefacts that provide extra depth, raw data or worked examples referenced throughout the handbook.  Each appendix lives either as a standalone Markdown/PDF in `assets/appendix/` or as an embedded section below.
@@ -15,7 +22,10 @@
 | **G** | Risk Formula Reference | Derivation of QARS weights, academic citations, sensitivity analysis plots. | `assets/appendix/G-qars-formula.pdf` |
 | **H** | Contract Annex Boilerplate | Full text of the PQC Annex with tracked‑changes commentary and CRA cross‑references. | `assets/appendix/H-pqc-annex.docx` |
 | **I** | Training Matrix & Syllabi | Detailed curricula, slide decks and lab guides for Dev‑Ops, IT Ops and Risk roles. | `assets/appendix/I-training-matrix/` |
-| **J** | Tool Installation Scripts | Bash/PowerShell scripts to deploy reference stack (OQS‑OpenSSL, Envoy, Neo4j). | `assets/appendix/J-tool-scripts/` |
+| **J** | Tool Installation Scripts | Bash/PowerShell scripts to deploy reference stack (OpenSSL 3.5 LTS, Envoy, Neo4j) `[OPENSSL-3.5]`. | `assets/appendix/J-tool-scripts/` |
+| **K** | Lithuanian PQC Compliance Pack | KAM PQC guidelines `[LT-PQC-GUIDELINES]`, KAM cryptography inventory guidelines `[LT-CRYPTO-INVENTORY-GAIRES]`, inventory Excel template `[LT-CRYPTO-INVENTORY-FORM]`, NKSC reporting templates. | `assets/appendix/K-lt-pqc/` |
+| **L** | High Quantum-Risk Self-Assessment Questionnaire | Internal worksheet derived from `[LT-PQC-GUIDELINES, Annex 1]` covering criteria 55.4.1–55.4.5. | `assets/appendix/L-hq-risk-questionnaire.xlsx` |
+| **M** | Consolidated References (mirror of §20) | Citation-IDs and DOIs/URLs in BibTeX and RIS for academic re-use. | `assets/appendix/M-references.bib` |
 
 Feel free to re‑letter or reorder appendices as the handbook matures; maintain unique IDs for citation stability.
 

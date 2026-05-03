@@ -1,21 +1,153 @@
-% Final fallback header.tex — works with MacTeX + XeLaTeX on macOS
+% header.tex — XeLaTeX header for the PAREK Handbook
+%
+% Resolution strategy for fonts (each line tried in order; first hit wins):
+%   1. Latin Modern by family name (works when TeX Live registers fonts via the OS)
+%   2. Latin Modern by .otf filename (works when files are in TEXMF; the usual case)
+%   3. macOS system fonts (Times New Roman / Helvetica / Menlo) as a final fallback
+%
+% This avoids the "Latin Modern Roman cannot be found" failure that occurs when
+% fontspec/CoreText cannot see the TeX-distribution fonts.
 
+\usepackage{iftex}
 \usepackage{fontspec}
-\setmainfont{Latin Modern Roman}
-\setsansfont{Latin Modern Sans}
-\setmonofont{Latin Modern Mono}
+\defaultfontfeatures{Ligatures=TeX}
 
-\usepackage{unicode-math}
-\setmathfont{Latin Modern Math}
+% --- Main (serif) ---------------------------------------------------------
+\IfFontExistsTF{Latin Modern Roman}{%
+  \setmainfont{Latin Modern Roman}%
+}{%
+  \IfFontExistsTF{lmroman10-regular.otf}{%
+    \setmainfont{lmroman10-regular.otf}[%
+      BoldFont       = lmroman10-bold.otf,
+      ItalicFont     = lmroman10-italic.otf,
+      BoldItalicFont = lmroman10-bolditalic.otf]%
+  }{%
+    \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}%
+  }%
+}
 
+% --- Sans-serif -----------------------------------------------------------
+\IfFontExistsTF{Latin Modern Sans}{%
+  \setsansfont{Latin Modern Sans}%
+}{%
+  \IfFontExistsTF{lmsans10-regular.otf}{%
+    \setsansfont{lmsans10-regular.otf}[%
+      BoldFont       = lmsans10-bold.otf,
+      ItalicFont     = lmsans10-oblique.otf,
+      BoldItalicFont = lmsans10-boldoblique.otf]%
+  }{%
+    \IfFontExistsTF{Helvetica Neue}{\setsansfont{Helvetica Neue}}{%
+      \IfFontExistsTF{Helvetica}{\setsansfont{Helvetica}}{}%
+    }%
+  }%
+}
+
+% --- Monospace ------------------------------------------------------------
+\IfFontExistsTF{Latin Modern Mono}{%
+  \setmonofont{Latin Modern Mono}%
+}{%
+  \IfFontExistsTF{lmmono10-regular.otf}{%
+    \setmonofont{lmmono10-regular.otf}[%
+      BoldFont       = lmmonolt10-bold.otf,
+      ItalicFont     = lmmono10-italic.otf,
+      BoldItalicFont = lmmonolt10-boldoblique.otf]%
+  }{%
+    \IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{%
+      \IfFontExistsTF{Courier New}{\setmonofont{Courier New}}{}%
+    }%
+  }%
+}
+
+% --- Math (only set when a Unicode math font is available) ----------------
+\usepackage{amsmath,amssymb}
+\IfFileExists{unicode-math.sty}{%
+  \usepackage{unicode-math}%
+  \IfFontExistsTF{Latin Modern Math}{%
+    \setmathfont{Latin Modern Math}%
+  }{%
+    \IfFontExistsTF{latinmodern-math.otf}{%
+      \setmathfont{latinmodern-math.otf}%
+    }{}%
+  }%
+}{}
+
+% --- Unicode-glyph fallback ------------------------------------------------
+% Latin Modern doesn't ship many decorative Unicode glyphs (✔, ►, ◄, ─, ↔, ☐).
+% newunicodechar lets us redirect those code points to a font that has them.
+% DejaVu Sans is bundled with TeX Live; macOS also has Apple Symbols / Menlo.
+\usepackage{newunicodechar}
+\IfFontExistsTF{DejaVu Sans}{%
+  \newfontfamily\fallbackfont{DejaVu Sans}%
+}{%
+  \IfFontExistsTF{Menlo}{\newfontfamily\fallbackfont{Menlo}}{%
+    \IfFontExistsTF{Apple Symbols}{\newfontfamily\fallbackfont{Apple Symbols}}{%
+      \newcommand\fallbackfont{}%
+    }%
+  }%
+}
+\newcommand{\falb}[1]{{\fallbackfont #1}}
+% Common decorative glyphs used across the handbook
+\newunicodechar{✔}{\falb{✔}}
+\newunicodechar{✘}{\falb{✘}}
+\newunicodechar{►}{\falb{►}}
+\newunicodechar{◄}{\falb{◄}}
+\newunicodechar{─}{\falb{─}}
+\newunicodechar{│}{\falb{│}}
+\newunicodechar{┌}{\falb{┌}}
+\newunicodechar{┐}{\falb{┐}}
+\newunicodechar{└}{\falb{└}}
+\newunicodechar{┘}{\falb{┘}}
+\newunicodechar{├}{\falb{├}}
+\newunicodechar{┤}{\falb{┤}}
+\newunicodechar{┬}{\falb{┬}}
+\newunicodechar{┴}{\falb{┴}}
+\newunicodechar{┼}{\falb{┼}}
+\newunicodechar{↔}{\falb{↔}}
+\newunicodechar{→}{\falb{→}}
+\newunicodechar{←}{\falb{←}}
+\newunicodechar{↑}{\falb{↑}}
+\newunicodechar{↓}{\falb{↓}}
+\newunicodechar{☐}{\falb{☐}}
+\newunicodechar{≥}{\falb{≥}}
+\newunicodechar{≤}{\falb{≤}}
+\newunicodechar{≈}{\falb{≈}}
+\newunicodechar{≠}{\falb{≠}}
+\newunicodechar{⇒}{\falb{⇒}}
+\newunicodechar{⇐}{\falb{⇐}}
+\newunicodechar{⇔}{\falb{⇔}}
+\newunicodechar{▶}{\falb{▶}}
+\newunicodechar{◀}{\falb{◀}}
+% U+202F NARROW NO-BREAK SPACE — handled at the source level (see scripts/build-pdf.sh sed step)
+\newunicodechar{⁻}{\falb{⁻}}
+\newunicodechar{⁰}{\falb{⁰}}
+\newunicodechar{¹}{\falb{¹}}
+\newunicodechar{²}{\falb{²}}
+\newunicodechar{³}{\falb{³}}
+\newunicodechar{⁴}{\falb{⁴}}
+\newunicodechar{⁵}{\falb{⁵}}
+\newunicodechar{⁶}{\falb{⁶}}
+\newunicodechar{⁷}{\falb{⁷}}
+\newunicodechar{⁸}{\falb{⁸}}
+\newunicodechar{⁹}{\falb{⁹}}
+\newunicodechar{₀}{\falb{₀}}
+\newunicodechar{₁}{\falb{₁}}
+\newunicodechar{₂}{\falb{₂}}
+\newunicodechar{₃}{\falb{₃}}
+\newunicodechar{₄}{\falb{₄}}
+\newunicodechar{₅}{\falb{₅}}
+\newunicodechar{·}{\falb{·}}
+\newunicodechar{Σ}{\falb{Σ}}
+\newunicodechar{Δ}{\falb{Δ}}
+
+% --- Pifont symbols (used in checklists / RACI tables) --------------------
 \usepackage{pifont}
-\newcommand{\cmark}{\ding{51}}     % ✔
-\newcommand{\xmark}{\ding{55}}     % ✘
-\newcommand{\checkbox}{\ding{113}} % ☐
-\newcommand{\radiobox}{\ding{109}} % ◉
-\newcommand{\arrowmark}{\ding{228}} % →
+\newcommand{\cmark}{\ding{51}}     % checkmark
+\newcommand{\xmark}{\ding{55}}     % cross
+\newcommand{\checkbox}{\ding{113}} % empty box
+\newcommand{\radiobox}{\ding{109}} % filled circle
+\newcommand{\arrowmark}{\ding{228}} % arrow
 
-\usepackage{amsmath, amssymb}
+% --- Page layout ----------------------------------------------------------
 \usepackage{setspace}
 \onehalfspacing
 

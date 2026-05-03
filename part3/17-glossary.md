@@ -1,3 +1,10 @@
+---
+title: "17 Glossary & Acronyms (CEN/CENELEC & ISO-aligned)"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
+
 # 17  Glossary & Acronyms (CEN/CENELEC & ISO‑aligned)
 
 
@@ -19,7 +26,7 @@ _Abbreviations are ordered alphabetically; initialisms are uppercase, terms are 
 | **DORA** – Digital Operational Resilience Act | EU regulation 2022/2554 on ICT risk management for the financial sector. |
 | **DSSE** – Delegated Supply‑chain Signing Envelope | JSON envelope format binding artefact digests and signature metadata (IETF draft). |
 | **ENISA** – European Union Agency for Cybersecurity | EU agency providing guidance on cybersecurity and cryptography. |
-| **eIDAS 2** | Regulation (EU) 2024/126 on digital identity and trust services. |
+| **eIDAS 2** | Regulation (EU) 2024/1183 amending (EU) No 910/2014 — European Digital Identity Framework. |
 | **ETSI** – European Telecommunications Standards Institute | Standards body producing ICT technical specs (e.g., ETSI TS 119 996 on algorithm agility). |
 | **FAL** – Forbidden Algorithm List | Organisational list banning weak or deprecated algorithms (internal policy; reference CRA Art 23). |
 | **FIPS** – Federal Information Processing Standard | U.S. Government cryptography standards (e.g., FIPS 203 ML‑KEM). |
@@ -44,6 +51,20 @@ _Abbreviations are ordered alphabetically; initialisms are uppercase, terms are 
 | **SPHINCS+** | Stateless hash‑based signature scheme selected by NIST (FIPS 205). |
 | **TLS 1.3** | Transport Layer Security protocol version 1.3 (IETF RFC 8446). |
 | **X.509 Certificate** | Public‑key certificate standard (ITU‑T X.509; also ISO/IEC 9594‑8). |
+
+
+| **CRA** – Cyber Resilience Act | Regulation (EU) 2024/2847 — horizontal cybersecurity for products with digital elements. |
+| **CSA / NCSA** – Lithuanian Cyber Security Authority | NKSC (Nacionalinis kibernetinio saugumo centras prie KAM). |
+| **FN-DSA** | Fast-Fourier-Transform NTRU-Lattice-based Digital Signature Algorithm; NIST FIPS 206 draft, formerly FALCON. |
+| **HQC** – Hamming Quasi-Cyclic | Code-based KEM selected by NIST in March 2025 as a backup to ML-KEM `[NIST-IR-8545]`. |
+| **KAM** – Krašto apsaugos ministerija | Lithuanian Ministry of National Defence; PQC transition coordinator (`pqc@kam.lt`). |
+| **ML-DSA** | Module-Lattice-based Digital Signature Algorithm — NIST FIPS 204 (formerly CRYSTALS-Dilithium). |
+| **ML-KEM** | Module-Lattice-based Key-Encapsulation Mechanism — NIST FIPS 203 (formerly CRYSTALS-Kyber). |
+| **NIS-CG** – NIS Cooperation Group | EU group of Member States that published the PQC Coordinated Implementation Roadmap on 11 June 2025 `[NIS-CG-PQC-ROADMAP]`. |
+| **NKSC** – Nacionalinis kibernetinio saugumo centras | Lithuanian National Cyber Security Centre (under KAM); supervisory authority for essential/important entities. |
+| **PQC-ready procurement** | Lithuanian principle from `[LT-PQC-GUIDELINES, §3.2.6]` requiring configuration-level crypto-agility, hybrid support and a supplier PQC roadmap. |
+| **ProtectEU** | EU Internal Security Strategy presented 1 April 2025 — names PQC deployment as a foundational measure. |
+| **SLH-DSA** | Stateless Hash-Based Digital Signature Algorithm — NIST FIPS 205 (formerly SPHINCS+). |
 
 
 ## Notes on usage

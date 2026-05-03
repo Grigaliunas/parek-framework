@@ -1,6 +1,13 @@
-# 13 Supply‑Chain Integration
+---
+title: "13 Supply-Chain Integration"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
 
-> **Purpose of this chapter** – embed post‑quantum cryptography (PQC) requirements into the entire supplier life‑cycle so that every external component, cloud service and piece of hardware entering the organisation’s environment supports PAREK objectives and timelines.
+# 13 Supply-Chain Integration
+
+> **Purpose of this chapter** – embed post‑quantum cryptography (PQC) requirements into the entire supplier life‑cycle so that every external component, cloud service and piece of hardware entering the organisation's environment supports PAREK objectives and timelines (EU NIS-CG 2026 / 2030 / 2035 + LT 2027‑05‑01 / 2031‑01‑01 / 2036‑01‑01) `[NIS-CG-PQC-ROADMAP, LT-PQC-GUIDELINES]`. The chapter operationalises the *PQC-ready procurement* principle from `[LT-PQC-GUIDELINES, §3.2.6]`.
 
 
 ## 13.1  Why supply‑chain matters in the quantum era 
@@ -39,8 +46,10 @@ All new or renewed contracts **must** include a *PQC Annex* covering:
 
 1. **CBOM delivery schedule** – initial CBOM within 30 days of contract signature; refreshed artefact with each major release or monthly for SaaS.
 2. **PQC migration milestones** – align with the organisation’s roadmap (§10):
-   - Kyber/Dilithium hybrid capability in test by **2027‑12‑31**.
-   - FIPS‑validated PQC primitives in production by **2030‑06‑30** for Tier 1; **2031‑12‑31** for Tier 2.
+   - ML‑KEM / ML‑DSA hybrid capability in test by **2027‑12‑31**.
+   - FIPS‑validated PQC primitives in production by **2030‑06‑30** for Tier 1; **2030‑12‑31** for Tier 2 (LT essential entities must meet 2031‑01‑01 in any case `[LT-PQC-GUIDELINES]`).
+   - **PQC‑only** delivery (no quantum‑vulnerable public‑key schemes) by **2035‑12‑31**, aligned with NIST IR 8547 *disallowed* phase `[NIST-IR-8547]`.
+   - *PQC‑ready* clauses per `[LT-PQC-GUIDELINES, §3.2.6]`: configuration‑level algorithm swaps; hybrid mode during transition; supplier commitment to a published PQC roadmap.
 3. **Algorithm deprecation clause** – supplier shall not introduce or re‑enable algorithms listed on the organisation’s *Forbidden Algorithm List* (FAL).
 4. **Crypto incident SLA** – acknowledge within 2 business hours; provide root‑cause analysis within 5 working days.
 5. **Audit & testing rights** – organisation may perform penetration tests focused on cryptographic endpoints once per calendar year, subject to 10 days’ notice.
@@ -156,17 +165,11 @@ These KPIs feed the executive dashboard and are reported to regulators under NIS
 5. **False sense of security** – signed CBOM ≠ secure crypto; supplement with periodic binary scans and penetration tests.
 
 
-## 13.12  Future outlook (≈ 90 words)
+## 13.12  Future outlook
 
-The EU Cyber Resilience Act may mandate **machine‑readable vulnerability reporting** and real‑time disclosure notices.  CycloneDX 2.0 will likely promote CBOM from *extension* to *first‑class object*, adding richer lifecycle metadata (retirement, key‑rotation schedules).  Suppliers should budget time to adopt the new schema by 2027.  Quantum‑safe HSM certifications (FIPS 203 level 3, CC EAL5+) are expected by 2026; contracts will update automatically when the organisation’s *Approved Crypto Module List* refreshes.
+The **Cyber Resilience Act (Regulation (EU) 2024/2847)** `[EU-CRA]` introduces machine-readable vulnerability reporting and obliges manufacturers to issue SBOM/CBOM-style disclosures throughout the product lifecycle. CycloneDX 2.0 `[CycloneDX-1.6]` will likely promote the cryptography component from extension to first-class object, adding richer lifecycle metadata (retirement, key-rotation schedules); suppliers should budget time to adopt the new schema by 2027.  Quantum-safe HSM certifications (FIPS 140-3 with PQC profiles) became commercially available in 2025; contracts update automatically when the organisation's *Approved Crypto Module List* refreshes. The **Lithuanian PQC roadmap** `[LT-PQC-GUIDELINES]` adds binding 2027-05-01, 2031-01-01 and 2036-01-01 dates that suppliers must respect for any LT essential cybersecurity subject they serve.
 
 
 ## 13.13  References
 
-- CycloneDX (2025). *Cryptography Bill of Materials v1.6 Specification*.
-- ENISA (2024). *Threat Landscape for Supply‑Chain Attacks*.
-- Sigstore (2024). *Cosign 2.0 – Secure Artifact Signing*.
-- European Union (2025). *Cyber Resilience Act (final text)*.
-- TNO (2024). *Post‑Quantum Cryptography Handbook – Supplier Section*.
-
-
+This chapter cites: `[CycloneDX-1.6]`, `[ENISA-PQC-2025]`, `[EU-CRA]`, `[EU-NIS2]`, `[NIS-CG-PQC-ROADMAP]`, `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-IR-8547]`, `[NIST-CSWP-39]`, `[NIST-SP-1800-38B]`, `[NIST-SP-1800-38C]`, `[LT-CSL]`, `[LT-PQC-GUIDELINES]`, `[LT-CRYPTO-INVENTORY-GAIRES]`, `[LT-CRYPTO-INVENTORY-FORM]`, `[TNO-PQC-HANDBOOK-2]`. Sigstore Cosign 2.x is the reference attestation toolchain. Full bibliographic entries live in §20.

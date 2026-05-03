@@ -1,3 +1,10 @@
+---
+title: "16 Reference Architectures & Tooling"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
+
 # 16  Reference Architectures & Tooling
 
 > **Purpose of this chapter** – provide opinionated, EU‑aligned reference architectures that engineering teams can adopt or adapt when implementing PAREK migrations.  Each pattern embraces open‑source baselines, indicates where commercial substitutes may slot in, and highlights regulatory hooks (NIS 2, DORA, CRA, eIDAS 2).
@@ -28,12 +35,12 @@ Most TLS, code‑signing and device‑auth chains depend on a X.509 hierarchy.  
                EU Trust List (EUTL)
                       │
         ┌─────────────┴─────────────┐
-        │        OFFLINE ROOT       │  (RSA‑4096 + Dilithium5)
+        │        OFFLINE ROOT       │  (RSA-4096 + ML-DSA-87)
         └──────┬──────────┬─────────┘
                │          │
         ┌──────┴───┐  ┌───┴────┐
-        │  ISSUING │  │ ISSUING│   (ML‑DSA‑2, RSA‑4096)
-        │   CA‑A   │  │  CA‑B  │
+        │  ISSUING │  │ ISSUING│   (ML-DSA-65 + RSA-4096; FN-DSA at root once FIPS 206 finalises)
+        │   CA-A   │  │  CA-B  │
         └──┬───┬───┘  └───┬───┬─┘
            │   │         │   │
        ┌───┴─┐ └─┐   ┌───┴─┐ └─┐
@@ -103,9 +110,9 @@ Git Commit ─► CI Build ─► Cosign Sign (Dilithium2) ─► Rekor Transpar
 
 | Step   | Tool (OSS)                            | Alt (Commercial)        |
 | ------ | ------------------------------------- | ----------------------- |
-| Sign   | `sigstore/cosign --key dilithium.key` | Venafi CodeSign Protect |
+| Sign   | `sigstore/cosign` (ML-DSA-65 key)     | Venafi CodeSign Protect |
 | Log    | `sigstore/rekor` EU cluster           | Ledger EU Notary        |
-| Verify | `cosign verify --key dilithium.pub`   | Jenkins PQC plugin      |
+| Verify | `cosign verify` (ML-DSA-65 pubkey)    | Jenkins PQC plugin      |
 
 ### EU alignment
 
@@ -152,6 +159,32 @@ Apps ► HashiCorp Vault (Transit Engine PQC plugin) ► HSM partition (ML‑KEM
 - Enable **Key Type Tags** to block RSA key generation post‑2030.
 
 
+## 16.6.1  PQC↔QKD bridge (*RA-PQC-QKD-BRIDGE*)
+
+### Context
+
+Quantum key distribution (QKD) is geographically constrained by photon-loss budgets. Toshiba's 2026 PQC bridging design `[TOSHIBA-PQC-BRIDGE-2026]` interlinks geographically separated QKD networks via post-quantum tunnels, achieving global quantum-safe reach without trusted-node chains. The pattern is relevant only to organisations already deploying QKD (research, defence, finance high-assurance back-haul); it complements rather than replaces PQC.
+
+### Diagram
+
+```
+   QKD island A ─► KMS-A ─►  PQC tunnel (ML-KEM + ML-DSA mTLS) ◄─ KMS-B ◄─ QKD island B
+```
+
+### Components
+
+| Layer | Open-source baseline | Commercial |
+|-------|----------------------|------------|
+| QKD nodes | ETSI QKD-014 reference stacks | Toshiba KDS, ID Quantique Cerberis XGR |
+| KMS bridge | OpenSSL 3.5 LTS + libpqcrypto `[OPENSSL-3.5]` | Toshiba PQC bridging solution `[TOSHIBA-PQC-BRIDGE-2026]` |
+| Trust-store | EUTL + custom QKD CA | Vendor-managed PKI |
+
+### EU notes
+
+- Aligns with `[ENISA-PQC-2025]` recommendation that QKD is *complementary* to PQC; the bridge ensures crypto-agility while QKD optical reach scales.
+- Useful in Lithuania for cross-border defence/financial back-haul once national QKD pilots scale.
+
+
 ## 16.7  Mapping architectures to PAREK stages
 
 | Stage | Primary reference pattern    | Artefacts produced |
@@ -185,9 +218,4 @@ Full mapping sheet lives in `assets/compliance/patterns‑eu‑matrix.xlsx`.
 
 ## 16.10  References
 
-1. ETSI (2024). *TS 119 996 – Algorithm Agility Principles*.
-2. Sigstore (2025). *PQC Roadmap*.
-3. ENISA (2025). *Architecture Patterns for Post‑Quantum Migration*.
-4. Cloudflare (2025). *Hybrid KEM Performance Whitepaper*.
-5. CEN/CENELEC (2025). *Guideline on PQC‑Ready PKIs*.
-
+This chapter cites: `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-FIPS-206-DRAFT]`, `[NIST-CSWP-39]`, `[ETSI-TS-119-996]`, `[ETSI-TR-104-016]`, `[OPENSSL-3.5]`, `[IETF-DRAFT-HYBRID-TLS]`, `[IETF-DRAFT-MLKEM-TLS]`, `[CycloneDX-1.6]`, `[ENISA-PQC-2025]`, `[TOSHIBA-PQC-BRIDGE-2026]`. Full entries in §20.

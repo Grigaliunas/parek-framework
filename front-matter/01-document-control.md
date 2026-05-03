@@ -1,18 +1,22 @@
+---
+title: "1 Document Control & Revision History"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
+
 # 1 Document Control & Revision History
 
+> This file provides the authoritative revision history for the *PAREK Framework — EU Post-Quantum Cryptography Transition Handbook*. Update **only** via pull-request. Each entry must be approved by the Handbook Steering Committee.
 
-> This file provides the authoritative revision history for the *PAREK Framework – EU Post‑Quantum Cryptography Transition Handbook*.  Update **only** via pull‑request.  Each entry must be approved by the Handbook Steering Committee.
-
-| Version | Date (YYYY‑MM‑DD) | Editor                | Section(s) changed            | Change description                  |
-| ------- | ---------------- | --------------------- | ----------------------------- | ----------------------------------- |
-| 0.1     | 2025‑06‑24       | PAREK Editorial Team  | Initial skeleton              | Created document control template   |
-
+| Version | Date (YYYY-MM-DD) | Editor                | Section(s) changed | Change description |
+| ------- | ----------------- | --------------------- | ------------------ | ------------------ |
+| 0.1     | 2025-06-24        | PAREK Editorial Team  | Initial skeleton   | Created document control template |
+| 0.2     | 2026-05-03        | PAREK Editorial Team  | 02, 04, 05, 06, 07, 09, 10, 11, 12, 13, 15, 16, 17, 19; new 20 | Refreshed for finalised NIST FIPS 203/204/205, FIPS 206 draft and HQC selection; added EU Coordinated Implementation Roadmap (NIS-CG, June 2025); incorporated Lithuanian Cyber Security Law (XII-1428, NIS2 transposition) and the KAM PQC transition guidelines (Feb 2026) with national milestones (2027-05-01, 2031-01-01, 2036-01-01); corrected misidentified "RFC 9399"; replaced obsolete "BIKE" reference with HQC; consolidated bibliography in §20. |
 
 ### How to update
-1. Increment the **version** number using semantic format (e.g., `0.2`, `1.0`).  
-2. Add a concise **change description** (≤ 100 characters).  
-3. If multiple sections change, list comma‑separated values in **Section(s) changed)**.  
-4. Commit the file and open a pull request tagged `#document‑control`.
-
-
-
+1. Increment the **version** number using semantic format (e.g., `0.3`, `1.0`).
+2. Add a concise **change description** (≤ 200 characters per cell).
+3. If multiple sections change, list comma-separated section numbers in **Section(s) changed**.
+4. Verify any newly cited URL works as of the change date and add the citation under §20.
+5. Commit and open a pull request tagged `#document-control`.

@@ -1,7 +1,13 @@
+---
+title: "14 Roles, Responsibilities & RACI"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
+
 # 14 Roles, Responsibilities & RACI
 
-
-> **Purpose of this chapter** – assign clear **R**esponsible, **A**ccountable, **C**onsulted and **I**nformed ownership for every stage, artefact and quality gate in the PAREK Framework, so that decision‑making is transparent and compliant with EU governance norms (NIS 2, DORA, GDPR, CRA).
+> **Purpose of this chapter** — assign clear **R**esponsible, **A**ccountable, **C**onsulted and **I**nformed ownership for every stage, artefact and quality gate in the PAREK Framework, so that decision-making is transparent and compliant with EU governance norms (NIS2 `[EU-NIS2]`, DORA `[EU-DORA]`, GDPR `[EU-GDPR]`, CRA `[EU-CRA]`, eIDAS 2 `[EU-EIDAS-2]`) and the Lithuanian Cyber Security Law `[LT-CSL]` and KAM/NKSC PQC regime `[LT-PQC-GUIDELINES]`.
 
 
 ## 14.1  RACI legend

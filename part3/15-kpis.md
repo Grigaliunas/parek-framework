@@ -1,4 +1,11 @@
-# 15 KPIs & Reporting Dashboard" authors
+---
+title: "15 KPIs & Reporting Dashboard"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
+
+# 15 KPIs & Reporting Dashboard
 
 > **Purpose of this chapter** – define the key‑performance indicators (KPIs), data flows and reporting dashboards that quantify progress and operational health of the PAREK Programme.  Metrics are calibrated to EU supervisory expectations under **NIS 2**, **DORA** and the forthcoming **Cyber Resilience Act (CRA)**.
 
@@ -127,9 +134,4 @@ Mapping table maintained at `assets/compliance/kpi‑eu‑map.xlsx`.
 
 ## 15.11  References
 
-1. ENISA (2024). *Guidelines on KPIs for Cybersecurity Measures*.
-2. European Commission (2023). *NIS 2 Directive*.
-3. European Parliament (2025). *Cyber Resilience Act – Final Text*.
-4. EBA (2024). *ICT Risk Management under DORA*.
-5. Grafana Labs (2025). *Best Practices for KPI Dashboards*.
-
+This chapter cites: `[EU-NIS2]`, `[EU-DORA]`, `[EU-CRA]`, `[EU-EIDAS-2]`, `[EU-GDPR]`, `[ENISA-PQC-2025]`, `[NIS-CG-PQC-ROADMAP]`, `[LT-CSL]`, `[LT-PQC-GUIDELINES]`, `[NIST-IR-8547]`. Full entries in §20.

@@ -15,6 +15,12 @@ if [[ -n "${ZSH_VERSION:-}" ]]; then echo "[info] Running under ZSH"
 elif [[ -n "${BASH_VERSION:-}" ]]; then echo "[info] Running under BASH"
 else echo "[warn] Unknown shell"; fi
 
+# 0a. Always run from the repository root (this script lives in scripts/)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+cd "${REPO_ROOT}"
+echo "[info] Working directory: ${REPO_ROOT}"
+
 # 1. Setup
 GREEN="\033[0;32m"; BOLD="\033[1m"; NC="\033[0m"
 msg() { echo -e "${GREEN}${BOLD}[pdf]${NC} $1"; }

@@ -1,6 +1,13 @@
-# 7  Framework Overview
+---
+title: "7 Framework Overview"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
 
-> **Purpose of this chapter** – give readers a *one‑stop* visual and narrative tour of the PAREK Framework, explaining how its five stages interlock, what artefacts they exchange, and how the cycle repeats to deliver continuous crypto‑agility.
+# 7 Framework Overview
+
+> **Purpose of this chapter** — give readers a *one-stop* visual and narrative tour of the PAREK Framework, explaining how its five stages interlock, what artefacts they exchange, and how the cycle repeats to deliver continuous crypto-agility. Aligned with `[NIS-CG-PQC-ROADMAP]`, `[ETSI-TR-104-016]` and `[LT-PQC-GUIDELINES]`.
 
 
 ## 7.1  At‑a‑glance diagram
@@ -28,7 +35,7 @@
 
 ### 7.2.3  **R – Road‑mapping & Readiness Planning**
 
-*Goal* – translate scores into a time‑phased, resourced roadmap aligned to EU milestones (2026‑2035). Outputs Gantt charts, budget forecasts, and supplier alignment plans. Detailed in §10.
+*Goal* – translate scores into a time‑phased, resourced roadmap aligned to EU milestones (2026 / 2030 / 2035) `[NIS-CG-PQC-ROADMAP]` and Lithuanian milestones (2027‑05‑01 / 2031‑01‑01 / 2036‑01‑01) `[LT-PQC-GUIDELINES]`. Outputs Gantt charts, budget forecasts and supplier alignment plans. Detailed in §10.
 
 ### 7.2.4  **E – Execution & Migration**
 
@@ -120,7 +127,8 @@ Stage K owns the maturity assessment and reports progression each quarter.
 
 ## 7.10  Next steps for readers
 
-- **Architects** – dive into §8–12 for deep‑dive guidance per stage.
-- **Project managers** – reference §10 for detailed timelines and resource models.
-- **Suppliers** – jump to §13 for contract clauses and CBOM spec requirements.
+- **Architects** – dive into §8–12 for deep‑dive guidance per stage; cross‑reference §16 for reference architectures.
+- **Project managers** – reference §10 for detailed timelines (EU 2026/2030/2035 + LT 2027‑05‑01 / 2031‑01‑01 / 2036‑01‑01) and resource models.
+- **Suppliers** – jump to §13 for contract clauses, CBOM spec requirements and the *PQC‑ready* procurement principle from `[LT-PQC-GUIDELINES, §3.2.6]`.
+- **Auditors and regulators** – §15 (KPIs), §14 (RACI) and §20 (consolidated references) provide the evidence trail.
 

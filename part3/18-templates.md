@@ -1,3 +1,10 @@
+---
+title: "18 Templates, Check-lists & Sample Artefacts"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
+
 # 18  Templates, Check‑lists & Sample Artefacts
 
 

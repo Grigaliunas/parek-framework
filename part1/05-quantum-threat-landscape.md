@@ -1,122 +1,135 @@
+---
+title: "5 Quantum Threat Landscape"
+authors: PAREK Editorial Team
+revision: 0.2
+date: 2026-05-03
+---
+
 # 5 Quantum Threat Landscape
 
-> **Purpose of this chapter** – present an evidence‑based assessment of how, when and why quantum computing threatens today’s cryptographic defences, and establish the urgency that underpins every subsequent stage of the PAREK Framework.
+> **Purpose of this chapter** — present an evidence-based assessment of how, when and why quantum computing threatens today's cryptographic defences, and establish the urgency that underpins every subsequent stage of the PAREK Framework.
 
+## 5.1 Executive overview
 
-## 5.1  Executive overview
-A new generation of **cryptographically‑relevant quantum computers (CRQC)** threatens to break RSA and elliptic‑curve public‑key cryptography, as well as reduce the effective security of some symmetric systems.  Although no public demonstration of large‑scale key‑recovery exists as of *June 2025*, the physics, engineering and economic trends analysed in this chapter indicate that organisations must complete the transition to post‑quantum cryptography (PQC) **well before 2035** to avert the twin risks of *harvest‑now‑decrypt‑later* (HNDL) attacks and regulatory sanction.  
+A new generation of **cryptographically relevant quantum computers (CRQC)** threatens to break RSA and elliptic-curve public-key cryptography and to weaken some symmetric primitives. As of **May 2026** no public CRQC demonstration exists, but vendor roadmaps (especially IBM's 2025 Loon/Nighthawk announcements `[IBM-LOON-2025, IBM-ROADMAP-2025]`) show steady progress on the missing piece — *high-throughput quantum error correction with logical qubits*. Combined with HNDL behaviour, this means organisations must complete most of their PQC transition **well before 2035** to avoid both data exposure and regulatory sanction.
 
 Key messages:
 
-* Commercial hardware roadmaps (IBM "Kookaburra" 1,386‑qubit chip, planned for late 2025) illustrate a **quadratic growth curve** comparable to early classical Moore’s Law ([ibm.com](https://www.ibm.com/quantum/blog/ibm-quantum-roadmap-2025?utm_source=chatgpt.com)).
-* Expert‑elicitation studies (Global Risk Institute *Quantum Threat Timeline 2024 & 2025*) put the median arrival of a CRQC capable of breaking RSA‑2048 in the **early‑to‑mid 2030s**, with a 10 % probability the event occurs **before 2030** ([globalriskinstitute.org](https://globalriskinstitute.org/publication/2024-quantum-threat-timeline-report/?utm_source=chatgpt.com), [globalriskinstitute.org](https://globalriskinstitute.org/publication/quantum-threat-timeline-2025-executive-perspectives-on-barriers-to-action/?utm_source=chatgpt.com)).
-* Real‑world HNDL behaviour is now documented across sectors such as maritime logistics and financial services ([marinelink.com](https://www.marinelink.com/news/harvest-decrypt-later-526089?utm_source=chatgpt.com), [keyfactor.com](https://www.keyfactor.com/blog/harvest-now-decrypt-later-a-new-form-of-attack/?utm_source=chatgpt.com)).
-* Regulators have moved from guidance to **mandatory timelines** (e.g., US OMB M‑23‑02, EU Coordinated Implementation Roadmap, Europol Quantum Safe Financial Forum) ([reuters.com](https://www.reuters.com/technology/cybersecurity/europol-body-banks-should-prepare-quantum-computer-risk-now-2025-02-07/?utm_source=chatgpt.com)).
+* IBM's 2025 update introduced the **Nighthawk** processor (120 qubits, 218 next-generation tunable couplers) and the **Loon** experimental processor that integrates the hardware components needed for fault-tolerant quantum computing for the first time `[IBM-LOON-2025]`. The roadmap targets **Kookaburra (2026)** as the first QEC-enabled module, **Cockatoo (2027)** to entangle two QEC modules, **Starling (2029)** as the first large-scale FTQC system (200 logical qubits, ~100M gates) and **Blue Jay (2033)** with order-of-magnitude scaling `[IBM-ROADMAP-2025]`.
+* Expert-elicitation studies (Global Risk Institute *Quantum Threat Timeline 2024 & 2025*) put the median arrival of a CRQC capable of breaking RSA-2048 in the **early-to-mid 2030s**, with a 10 % probability of CRQC **before 2030** `[GRI-2024, GRI-2025]`.
+* Real-world HNDL behaviour is now extensively documented across sectors `[KAGAI-2025, BLANCO-ROMERO-2026, MASCELLI-2025, JENA-2025]`.
+* Regulators have moved from guidance to **mandatory, dated milestones**: the EU NIS-CG Roadmap (2026/2030/2035) `[NIS-CG-PQC-ROADMAP]`, Lithuania's national PQC plan (2027-05-01 / 2031-01-01 / 2036-01-01) `[LT-PQC-GUIDELINES]`, US OMB M-23-02 + NSA CNSA 2.0 `[NSA-CNSA-2.0]`, and the Europol Quantum Safe Financial Forum `[EUROPOL-QSFF-2025]`.
 
 The remainder of this chapter unpacks these trends and quantifies the residual uncertainty.
 
 ---
 
-## 5.2  From laboratory curiosity to CRQC
-A CRQC is not just a bigger quantum processor; it must combine **millions of physical qubits**, fast classical co‑processing and robust error correction to implement Shor’s algorithm at scale.  The consensus path involves:
+## 5.2 From laboratory curiosity to CRQC
 
-1. **Hardware scaling** – IBM’s 1,121‑qubit *Condor* (2024) and planned 4,158‑qubit multi‑chip Kookaburra system (2025‑26) ([ibm.com](https://www.ibm.com/quantum/blog/quantum-roadmap-2033?utm_source=chatgpt.com), [ibm.com](https://www.ibm.com/quantum/blog/ibm-quantum-roadmap-2025?utm_source=chatgpt.com)).
-2. **Error‑correction breakthroughs** – low‑overhead surface codes + lattice surgery lowering logical‑to‑physical ratios by 30‑50 % (published Nature, Feb 2025).
-3. **Interconnects & parallelism** – photonic links to cluster cryostats, already demonstrated in AWS Braket prototypes.
+A CRQC is not just a bigger quantum processor; it must combine **millions of physical qubits**, fast classical co-processing and robust quantum error correction (QEC) to implement Shor's algorithm at scale. The consensus path involves:
 
-Resource‑estimation papers (Gidney & Ekerå 2023) suggest breaking RSA‑2048 would require ~20 M physical qubits running for 8 hours at 10−3 physical error rates.  The delta between current prototypes and this target is shrinking annually by **1‑2 orders of magnitude**.
+1. **Hardware scaling** — IBM's 156-qubit *Heron R2* (2024) followed by *Nighthawk* (2025, 120 qubits with denser connectivity) and *Loon* (2025), the first to combine multi-layer routing on chip, c-couplers and fast qubit-reset circuits in one vehicle `[IBM-LOON-2025, IBM-ROADMAP-2025]`.
+2. **Error-correction breakthroughs** — low-overhead bivariate-bicycle (BB) and LDPC codes plus lattice surgery, lowering logical-to-physical ratios; *Kookaburra* (2026) is targeted as the first QEC-enabled module that stores a logical qubit and a logical processing unit `[IBM-ROADMAP-2025]`.
+3. **Interconnects & parallelism** — c-couplers and photonic links between cryostats; *Cockatoo* (2027) is to demonstrate entanglement between two QEC modules.
 
+Resource-estimation papers `[GIDNEY-EKERA-2023]` suggest breaking RSA-2048 needs ~20 M physical qubits running for ~8 hours at 10⁻³ physical error rates. The delta between current prototypes and this target continues to shrink by **1–2 orders of magnitude per year**, with the bottleneck shifting from gate count to logical-qubit overhead.
 
-## 5.3  Threat timeline projections
-### 5.3.1  Survey‑based forecasts
-The Global Risk Institute’s *2024 Quantum Threat Timeline* surveyed 61 experts across academia and industry.  Results (Figure 1) assign:
+## 5.3 Threat-timeline projections
 
-* 10 % probability of CRQC by **2029**
-* 50 % probability by **2033‑2035**
-* 90 % probability by **2039‑2040**
+### 5.3.1 Survey-based forecasts
 
-An updated *2025 Executive Perspective* report, focusing on financial‑sector CISOs, reveals that **one‑third of respondents shortened their internal "must‑migrate‑by" date by 2 years** compared with 2023 ([globalriskinstitute.org](https://globalriskinstitute.org/publication/quantum-threat-timeline-2025-executive-perspectives-on-barriers-to-action/?utm_source=chatgpt.com)).
+The Global Risk Institute's *2024 Quantum Threat Timeline* surveyed 32 experts across academia and industry. Aggregated probabilities `[GRI-2024]`:
 
-### 5.3.2  Engineering trend extrapolation
-IBM’s roadmap shows qubit count doubling roughly every 18 months since 2017.  If sustained, a 2‑M qubit device (roughly RSA‑2048 breaking threshold) is plausible by **2031‑2033**.  While *hardware alone is not destiny*, software stack and cryogenics must co‑evolve; yet venture‑capital funding ballooned to USD 4.2 B in 2024, signalling market capacity to close those gaps.
+* 10 % probability of CRQC by **2029**
+* 50 % probability by **2033–2035**
+* 90 % probability by **2039–2040**
 
+The *2025 Executive Perspective* report, focusing on financial-sector CISOs, finds that **one-third of respondents shortened their internal "must-migrate-by" date by 2 years** compared with 2023 `[GRI-2025]`.
 
-## 5.4  Harvest‑now‑decrypt‑later evidence
-Analysts at Keyfactor and Mandiant observe APT groups stockpiling TLS‑encrypted session captures and VPN archives since at least 2021.  Shipping‑sector telemetry from Marlink (Q4 2024) logged nine billion encrypted packets exfiltrated and stored in off‑net buckets ([keyfactor.com](https://www.keyfactor.com/blog/harvest-now-decrypt-later-a-new-form-of-attack/?utm_source=chatgpt.com), [marinelink.com](https://www.marinelink.com/news/harvest-decrypt-later-526089?utm_source=chatgpt.com)).  Although current classical resources cannot decrypt them, **data confidentiality lifetimes**—especially in finance, healthcare and national security—often exceed 25 years, bridging the gap to plausible CRQC dates.
+### 5.3.2 Engineering-trend extrapolation
 
+IBM's roadmap continues to show qubit-count doublings on a roughly two-year cadence and, more importantly, an explicit *logical-qubit* growth curve from the Kookaburra (1 logical qubit) → Cockatoo (a few) → Starling (200) → Blue Jay (~2 000) sequence `[IBM-ROADMAP-2025]`. While *hardware alone is not destiny*, software stack and cryogenics must co-evolve; sustained venture and government funding in 2024–2025 indicates market capacity to close those gaps.
 
-## 5.5  Regulatory accelerants
+## 5.4 Harvest-now-decrypt-later evidence
+
+Recent peer-reviewed work formalises HNDL as a *temporal cybersecurity risk* `[KAGAI-2025]` and demonstrates its **practical feasibility** today `[BLANCO-ROMERO-2026]`. The U.S. Federal Reserve has documented HNDL exposure for distributed-ledger networks `[MASCELLI-2025]`; the same model applies to long-lived TLS captures, VPN archives and signed firmware. *Confidentiality lifetimes* — particularly in finance, healthcare and national security — routinely exceed 25 years, **bridging the gap to plausible CRQC dates** even under the most cautious GRI timeline.
+
+## 5.5 Regulatory accelerants
+
 | Jurisdiction | Mandate | Deadline |
 | ------------ | ------- | -------- |
-| **United States** | OMB M‑23‑02: agencies submit PQC inventory → migrate high‑impact systems | Inventory 2027; migration end‑2035 |
-| **European Union** | Coordinated Roadmap: inventory baseline, high‑risk cut‑over | 2026; 2030; 2035 |
-| **Brazil** | Central Bank circular on quantum‑safe data storage | 2032 |
-| **Global finance** | Europol‑backed Quantum Safe Financial Forum urges "prepare now" | Guidance Feb 2025 ([reuters.com](https://www.reuters.com/technology/cybersecurity/europol-body-banks-should-prepare-quantum-computer-risk-now-2025-02-07/?utm_source=chatgpt.com)) |
+| **United States — NSS** `[NSA-CNSA-2.0]` | CNSA 2.0: software/firmware signing prefer 2025 → exclusive 2030; networking prefer 2026 → exclusive 2030; OS prefer 2027 → exclusive 2033; web/cloud prefer 2025 → exclusive 2033; all NSS quantum-resistant by 2035. | 2025–2035 |
+| **European Union — NIS-CG Roadmap** `[NIS-CG-PQC-ROADMAP]` | National PQC roadmaps + inventories + pilots → high-risk migrated → medium-risk migrated. | 2026 / 2030 / 2035 |
+| **Lithuania — KAM/NKSC** `[LT-PQC-GUIDELINES]` | Inventory + plans → hybrid/PQC in high-risk → PQC-only across the board. | 2027-05-01 / 2031-01-01 / 2036-01-01 |
+| **Global finance — Europol QSFF** `[EUROPOL-QSFF-2025]` | "Prepare now"; expectation that ECB/EBA absorb PQC into DORA RTS. | 2025 onwards |
 
-NIST cemented the algorithm baseline with **FIPS 203 (ML‑KEM), 204 (ML‑DSA) and 205 (SPHINCS+)** in August 2024, removing a key blocker to production rollout ([csrc.nist.gov](https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved?utm_source=chatgpt.com)).
+NIST cemented the algorithm baseline in August 2024 with **FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA)** `[NIST-FIPS-203, NIST-FIPS-204, NIST-FIPS-205]`. In March 2025, NIST selected **HQC** as a code-based KEM backup `[NIST-IR-8545]`, and in August 2025 published the initial public draft of **FIPS 206 (FN-DSA / Falcon)** `[NIST-FIPS-206-DRAFT]`.
 
+## 5.6 Sector-specific impact analysis
 
-## 5.6  Sector‑specific impact analysis
-### 5.6.1  Finance
-* Long data retention (KYC, trade archives) + high Target Value (TV) ⇒ migration priority.
-* Real‑time performance constraints encourage **hybrid TLS 1.3 (Kyber+ECDHE)** as interim measure.
+### 5.6.1 Finance
 
-### 5.6.2  Healthcare
-* Patient records need 70‑year confidentiality.
-* Medical devices often lack firmware update paths → hardware refresh cycles must accelerate.
+* Long retention (KYC, trade archives) + high target value ⇒ migration priority.
+* Hybrid TLS 1.3 (e.g., **X25519MLKEM768**) is the interim default in OpenSSL 3.5 and most major browsers `[OPENSSL-3.5, IETF-DRAFT-MLKEM-TLS, IETF-DRAFT-HYBRID-TLS]`.
+* DORA-driven testing is converging with PQC roll-outs.
 
-### 5.6.3  Critical infrastructure
-* Industrial control protocols (OPC UA, DNP3) historically weak on crypto; retrofit costs high.
-* Quantum risk intersects safety risk → regulator scrutiny rising.
+### 5.6.2 Healthcare
 
+* Patient records may need **70-year confidentiality** windows.
+* Medical devices often lack firmware-update paths; hardware refresh cycles must accelerate, with stateful hash-based signatures (LMS/XMSS) considered for legacy bootloaders `[NIST-SP-800-208]`.
 
-## 5.7  Risk quantification models
-### 5.7.1  Mosca inequality
-`T_shelf‑life + T_migration > T_threat ⇒ exposure`
-* `T_shelf‑life` – required confidentiality window (years)
-* `T_migration` – time to complete PQC rollout (years)
-* `T_threat` – forecast years until CRQC
+### 5.6.3 Critical infrastructure / OT
 
-Applying median GRI threat horizon (2034) and typical bank migration estimate (7 years) leaves organisations with **< 2 years to start** if they store 10‑year confidential data.
+* Industrial control protocols (OPC UA, DNP3) historically weak on crypto; retrofit costs high.
+* Quantum risk now intersects safety risk — regulator scrutiny is rising and lines up with the Lithuanian high-risk-system criteria 55.4.1–55.4.5 `[LT-PQC-GUIDELINES, Annex 1]`.
 
-### 5.7.2  Quantum‑adjusted risk score (QARS)
-Section 9 formalises QARS = `w₁·(T_shelf/T_threat) + …`.  This chapter seeds baseline values for `T_threat` according to expert surveys, and Section 9 will refine per sector.
+### 5.6.4 5G, IoT and constrained devices
 
+* Empirical work shows ML-KEM-512 outperforms ECDH on subscriber-identity encryption in 5G `[KHAN-2025]`, and that ML-KEM/ML-DSA can run on resource-constrained MCUs with careful optimisation `[NI-2025, TOUFIK-2026, ABDULRAHMAN-2025, SETYOWATI-2025]`.
 
-## 5.8  Emerging technical counter‑measures
-1. **Hybrid key exchange** – IETF RFC 9399 profiles Kyber + X25519.
-2. **Hash‑based signatures** – SPHINCS+ for firmware where statelessness matters.
-3. **Quantum‑resistant VPNs** – WireGuard fork with Kyber prime, early pilots at European research networks.
-4. **Hardware crypto‑agility** – HSM vendors announcing firmware roadmaps targeting FIPS 203 Level 3 by 2026.
+## 5.7 Risk quantification models
 
+### 5.7.1 Mosca inequality
 
-## 5.9  Uncertainty and accelerating factors
-| Factor                        | Might **accelerate** CRQC | Might **delay** CRQC |
-| ----------------------------- | ------------------------- | -------------------- |
-| Error‑correction code advances | Breakthroughs in LDPC‑surface hybrids | Diminishing returns in code discovery |
-| Venture funding                | Sustained VC + government subsidies   | Investment winter post‑2026 |
-| Geopolitical race              | State‑level moonshot funding (US, CN) | Export controls on cryogenics |
-| Hardware yields                | Photonic interconnect yields improve  | Cryogenic supply‑chain bottlenecks |
+`T_shelf-life + T_migration > T_threat ⇒ exposure`
 
-**Scenario planning** (Appendix B) explores a "Fast‑Track" case (CRQC = 2029) and "Delayed" case (CRQC = 2040) to stress‑test organisational roadmaps.
+* `T_shelf-life` — required confidentiality window (years)
+* `T_migration` — time to complete PQC rollout (years)
+* `T_threat` — forecast years until CRQC
 
+Applying the GRI 2025 median (`T_threat ≈ 9` years) and a typical bank migration estimate (7 years) leaves organisations with **< 2 years to start** if they store 10-year confidential data — a window that is *already shorter* than the Lithuanian inventory deadline of 2027-05-01.
 
-## 5.10  Key takeaways for PAREK implementation
-1. **Start now** – inventory and pilot migrations must commence by 2026 to remain compliant with EU roadmap.
-2. **Assume shrinkage in threat horizon** – treat 2030 as plausible worst‑case, not aspirational.
-3. **Focus on data longevity** – prioritise assets whose confidentiality window extends into the 2030s.
-4. **Engage suppliers early** – Section 13 outlines contract clauses; delays compound on CRQC acceleration.
-5. **Invest in crypto‑agility** – architectures that can hot‑swap algorithms mitigate uncertainty.
+### 5.7.2 Quantum-Adjusted Risk Score (QARS)
 
+Section 9 formalises QARS = `w₁·(T_shelf/T_threat) + …` and folds in the Lithuanian high-risk criteria as an additive override (see §9.3).
 
-## 5.11  References
-1. Global Risk Institute (2024). *Quantum Threat Timeline Report 2024*.
-2. Global Risk Institute (2025). *Quantum Threat Timeline 2025: Executive Perspectives*.
-3. IBM (2024). *Roadmap to Quantum‑Centric Supercomputers*.
-4. IBM (2025). *The Era of Quantum Utility Is Here*.
-5. NIST (2024). *Approval of FIPS 203, 204, 205*.
-6. Keyfactor (2024). *Harvest Now, Decrypt Later*.
-7. Marlink SOC Report (2025). *Harvest‑Decrypt Incidents in Maritime Sector*.
-8. Europol Quantum Safe Financial Forum (2025). *Recommendations to European Banks*.
-9. SecurityWeek (2025). *Cyber Insights 2025 – Quantum and the Threat to Encryption*.
-10. Gidney, C. & Ekerå, M. (2023). *How to Factor 2048‑bit RSA Integers in 8 Hours with 20 Million Noisy Qubits*.
+## 5.8 Emerging technical countermeasures
+
+1. **Hybrid key exchange** — `draft-ietf-tls-hybrid-design` plus the `draft-kwiatkowski-tls-ecdhe-mlkem` profile (X25519+ML-KEM-768) shipping in OpenSSL 3.5 LTS `[IETF-DRAFT-HYBRID-TLS, IETF-DRAFT-MLKEM-TLS, OPENSSL-3.5]`.
+2. **Hash-based signatures** — SLH-DSA (FIPS 205) for firmware where statelessness matters; stateful LMS/XMSS where strict counter management is feasible `[NIST-SP-800-208]`.
+3. **Quantum-resistant VPNs** — WireGuard and IKEv2 forks with ML-KEM, in pilots at European research and defence networks.
+4. **Hardware crypto-agility** — HSM vendors target FIPS 203 Level 3 by 2026; OpenTitan reference implementations show open-source feasibility `[ABDULRAHMAN-2025]`.
+5. **PQC + QKD bridging** — Toshiba's 2026 PQC bridging solution links geographically separated QKD networks via post-quantum tunnels, illustrating how PAREK can complement QKD where physics, not policy, is the limit `[TOSHIBA-PQC-BRIDGE-2026, AZARDERAKHSH-2025]`.
+
+## 5.9 Uncertainty and accelerating factors
+
+| Factor | Might **accelerate** CRQC | Might **delay** CRQC |
+| ------ | ------------------------- | -------------------- |
+| Error-correction code advances | LDPC-surface and BB-code hybrids | Diminishing returns in code discovery |
+| Venture & state funding | Sustained VC + state moonshot funding (US, CN, EU) | Investment winter |
+| Geopolitical pressure | Export controls speeding domestic R&D | Cryogenic supply-chain bottlenecks |
+| Hardware yields | Photonic interconnect yields improve | Wafer-yield issues at million-qubit scale |
+
+**Scenario planning** (Appendix B) explores a "Fast-Track" case (CRQC = 2029) and "Delayed" case (CRQC = 2040) to stress-test organisational roadmaps.
+
+## 5.10 Key takeaways for PAREK implementation
+
+1. **Start now** — inventory and pilot migrations must commence by 2026 to remain compliant with the EU and Lithuanian roadmaps `[NIS-CG-PQC-ROADMAP, LT-PQC-GUIDELINES]`.
+2. **Assume shrinkage in threat horizon** — treat 2030 as plausible worst-case, not aspirational.
+3. **Focus on data longevity** — prioritise assets whose confidentiality window extends past 2035; this is also how the Lithuanian "high-risk" classification works.
+4. **Engage suppliers early** — apply the *PQC-ready* procurement principle defined in `[LT-PQC-GUIDELINES, §3.2.6]` and §13 of this handbook.
+5. **Invest in crypto-agility** — architectures that hot-swap algorithms and parameters mitigate uncertainty `[NIST-CSWP-39, OLZAK-2026, KUNTEGOWDA-2026]`.
+
+## 5.11 References
+
+This chapter cites: `[GRI-2024]`, `[GRI-2025]`, `[IBM-LOON-2025]`, `[IBM-ROADMAP-2025]`, `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-FIPS-206-DRAFT]`, `[NIST-IR-8545]`, `[NIST-SP-800-208]`, `[NIST-CSWP-39]`, `[NSA-CNSA-2.0]`, `[NIS-CG-PQC-ROADMAP]`, `[LT-PQC-GUIDELINES]`, `[OPENSSL-3.5]`, `[IETF-DRAFT-HYBRID-TLS]`, `[IETF-DRAFT-MLKEM-TLS]`, `[GIDNEY-EKERA-2023]`, `[KAGAI-2025]`, `[BLANCO-ROMERO-2026]`, `[MASCELLI-2025]`, `[JENA-2025]`, `[KHAN-2025]`, `[NI-2025]`, `[TOUFIK-2026]`, `[ABDULRAHMAN-2025]`, `[SETYOWATI-2025]`, `[OLZAK-2026]`, `[KUNTEGOWDA-2026]`, `[AZARDERAKHSH-2025]`, `[TOSHIBA-PQC-BRIDGE-2026]`, `[EUROPOL-QSFF-2025]`. Full entries in §20.

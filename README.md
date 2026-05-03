@@ -61,6 +61,7 @@ Below you’ll see the official ToC (gap‑free numbering). Each bullet links to
 | 17 | Glossary & Acronyms                       | `part3/17-glossary.md`                |
 | 18 | Templates, Check‑lists & Sample Artefacts | `part3/18-templates.md`               |
 | 19 | Appendices                                | `part3/19-appendices.md`              |
+| 20 | Consolidated References                   | `part3/20-references.md`              |
 
 ---
 
@@ -106,7 +107,7 @@ $ mkdocs serve
 
 1. **Fork** the repo & create a branch: `git checkout -b section-08-typos`.
 2. **Edit the Markdown file** in question.
-3. **Run**'' to ensure style and link checks pass.
+3. **Run** the style and link checks (`./scripts/link-check.py`) before pushing.
 4. **Submit Pull Request** referencing the issue number (if any).
 
 Check the **CONTRIBUTING.md** for detailed style guidance.
