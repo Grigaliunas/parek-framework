@@ -19,7 +19,7 @@ This repository keeps each numbered section in its **own Markdown file** so you 
 
 ---
 
-## 🗂️ Handbook Table of Contents
+## Handbook Table of Contents
 
 Below you’ll see the official ToC (gap‑free numbering). Each bullet links to the corresponding Markdown file that lives in this repo.
 
@@ -65,7 +65,7 @@ Below you’ll see the official ToC (gap‑free numbering). Each bullet links to
 
 ---
 
-## 🏗️ Repository Layout
+## Repository Layout
 
 ```
 ├── front‑matter/                # 01–04
@@ -78,11 +78,11 @@ Below you’ll see the official ToC (gap‑free numbering). Each bullet links to
 └── README.md                    # You are here
 ```
 
-> **Heads‑up 📝**  Each Markdown file starts with YAML front‑matter (title, authors, revision date) so we can auto‑populate Document Control tables.
+> **Heads‑up **  Each Markdown file starts with YAML front‑matter (title, authors, revision date) so we can auto‑populate Document Control tables.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # Clone
@@ -103,7 +103,7 @@ $ mkdocs serve
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. **Fork** the repo & create a branch: `git checkout -b section-08-typos`.
 2. **Edit the Markdown file** in question.
@@ -114,16 +114,17 @@ Check the **CONTRIBUTING.md** for detailed style guidance.
 
 ---
 
-## 🪪 License
+## License
 
 Distributed under the **MIT License**. See `LICENSE` for more information.
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - EU NCC Quantum Working Group for roadmap alignment.
 - TNO & ENISA for open‑source threat models.
 - The wider open‑quantum‑safe community.
+- KTU Cyber Security Centre of Excellence (CSCE)
 
 
