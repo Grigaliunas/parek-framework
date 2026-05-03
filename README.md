@@ -7,7 +7,7 @@ Welcome to the **PAREK Framework** repository. Here you will find the full Markd
 
 ---
 
-## 📚 What is the Handbook?
+## What is the Handbook?
 
 The handbook is a practitioner‑oriented guide that stitches together the latest EU regulations, NIST standards, and academic research into a five‑stage lifecycle—**P**ost‑quantum asset & algorithm inventory, **A**ssessment of quantum risk, **R**oad‑mapping & readiness planning, **E**xecution & migration, and **K**ey‑governance & continuous improvement (P‑A‑R‑E‑K).
 
