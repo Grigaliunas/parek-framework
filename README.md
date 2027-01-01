@@ -106,6 +106,8 @@ End-to-end **SME/municipality** and **enterprise** narratives (lightweight CSV +
 
 ## Quick Start
 
+**Generated artefacts:** The tracked `output/parek-handbook.pdf` and `output/parek-handbook.tex` are earlier build snapshots, not regenerated from v0.4.2. Build the handbook PDF from the exact desired tagged source with the commands below. The release workflow packages the HTML handbook and templates directly from the tagged source; it does not generate a current PDF or TeX release asset.
+
 ```bash
 # Clone
 $ git clone https://github.com/Grigaliunas/parek-framework.git
