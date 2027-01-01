@@ -32,7 +32,8 @@ class TestCitationAndZenodo(unittest.TestCase):
             "authors:",
         ):
             self.assertIn(field, text)
-        self.assertIn("0.4.0", text)
+        self.assertRegex(text, r"(?m)^version:\s*\d+\.\d+\.\d+")
+        self.assertIn("10.5281/zenodo.25875854", text)
         self.assertIn("Grigaliūnas", text)
         self.assertIn("Kaunas University of Technology", text)
         self.assertIn("1.2.0", text)
@@ -45,7 +46,7 @@ class TestCitationAndZenodo(unittest.TestCase):
         self.assertIn("title", data)
         self.assertIn("creators", data)
         self.assertTrue(data["creators"])
-        self.assertEqual(data.get("version"), "0.4.0")
+        self.assertNotIn("version", data)
         self.assertIn("license", data)
 
 
