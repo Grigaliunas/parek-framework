@@ -184,8 +184,16 @@
 }
 \adjustboxset{max width=\linewidth}
 
-% Soft-wrap long verbatim (code) lines where fvextra is available
+% Soft-wrap long verbatim (code) lines where fvextra is available.
+% Pandoc already defines Highlighting before header-includes, so recustomise
+% rather than redefine when the environment exists.
 \IfFileExists{fvextra.sty}{%
   \usepackage{fvextra}%
-  \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}%
+  \makeatletter
+  \@ifundefined{Highlighting}{%
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}%
+  }{%
+    \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}%
+  }%
+  \makeatother
 }{}

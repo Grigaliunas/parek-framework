@@ -6,6 +6,8 @@
 #   ./build-pdf.sh                → builds output/parek-handbook.pdf
 #   ./build-pdf.sh tex            → builds .tex instead of PDF
 #   ./build-pdf.sh draft tex      → builds output/parek-handbook-draft.tex
+#
+# Compatible with Bash 3.2+ (macOS /bin/bash) and newer.
 #-------------------------------------------------------------------------------
 
 set -euo pipefail
@@ -81,7 +83,13 @@ msg "Generating ordered chapter list…"
 
 [[ -s "$TMP_LIST" ]] || { echo "[error] No chapters found."; exit 1; }
 
-mapfile -t FILES < "$TMP_LIST"
+# Bash 3.2 has no mapfile/readarray
+FILES=()
+while IFS= read -r chapter || [[ -n "$chapter" ]]; do
+  [[ -n "$chapter" ]] && FILES+=("$chapter")
+done < "$TMP_LIST"
+
+[[ ${#FILES[@]} -gt 0 ]] || { echo "[error] No chapters found."; exit 1; }
 
 # 4. Output dir
 mkdir -p "$OUT_DIR"
@@ -103,10 +111,11 @@ BUILD_DATE="$(date +%Y-%m-%d)"
 # 6. Run Pandoc
 msg "Building ${EXT_UPPER} → ${TARGET}"
 
+# ${arr[@]+"${arr[@]}"} keeps empty arrays safe under set -u on Bash < 4.4
 pandoc \
   --from markdown+yaml_metadata_block+smart \
-  "${INCLUDE_ARGS[@]}" \
-  "${PDF_ENGINE_ARGS[@]}" \
+  ${INCLUDE_ARGS[@]+"${INCLUDE_ARGS[@]}"} \
+  ${PDF_ENGINE_ARGS[@]+"${PDF_ENGINE_ARGS[@]}"} \
   --metadata lang=en \
   --metadata title="PAREK Framework - EU Post-Quantum Cryptography Transition Handbook" \
   --metadata author="PAREK Editorial Team" \
@@ -117,6 +126,6 @@ pandoc \
   --toc --toc-depth=2 \
   --filter pandoc-crossref \
   -o "$TARGET" \
-  "${FILES[@]}"
+  ${FILES[@]+"${FILES[@]}"}
 
 msg "✅ ${EXT_UPPER} successfully generated: $TARGET"
