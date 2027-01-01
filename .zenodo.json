@@ -1,0 +1,43 @@
+{
+  "title": "PAREK Framework: Post-Quantum Cryptography Transition Handbook",
+  "upload_type": "software",
+  "version": "0.4.0",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Grigaliūnas, Šarūnas",
+      "affiliation": "Kaunas University of Technology"
+    }
+  ],
+  "description": "PAREK (Post-Quantum Cryptography Transition Handbook) is an open framework and companion toolkit for planning and executing the transition to post-quantum cryptography. It covers inventory and CBOM practice, Quantum-Adjusted Risk Scoring (QARS), crypto-agility, EU and Lithuanian regulatory context, migration stages, governance artefacts, and worked templates aligned with NIST PQC standards and national PQC guidelines.",
+  "keywords": [
+    "post-quantum cryptography",
+    "PQC",
+    "crypto-agility",
+    "CBOM",
+    "QARS",
+    "quantum-adjusted risk score",
+    "cryptographic bill of materials",
+    "EU cybersecurity",
+    "NIS2",
+    "Lithuania",
+    "migration handbook",
+    "ML-KEM",
+    "ML-DSA"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Grigaliunas/parek-framework",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.pqc.lt/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other",
+      "scheme": "url"
+    }
+  ]
+}

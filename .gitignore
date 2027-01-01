@@ -7,3 +7,4 @@ output/*.aux
 output/*.log
 output/*.out
 output/*.toc
+_site/

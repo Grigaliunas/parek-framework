@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 — 2027-01-01 (P3 adoption package)
+
+P3 adoption, academic, and community impact package:
+
+- Add `CITATION.cff` (CFF 1.2.0) and `.zenodo.json` for citation / Zenodo DOI minting.
+- Export consolidated bibliography to `references/parek-references.bib` (includes PAREK and pqc.lt entries).
+- Add community governance: `CONTRIBUTING.md`, `SECURITY.md` (OpenPGP reporting), `CODE_OF_CONDUCT.md` (Contributor Covenant v2.1), GitHub issue/PR templates.
+- Add Lithuanian practitioner summary and glossary under `docs/lt/` (no semicolons in LT prose) and link from README.
+- Add `docs/positioning.md` comparing PAREK with ETSI TR 104 016, TNO PQC Migration Handbook, and NIST NCCoE SP 1800-38.
+- Add stdlib HTML handbook builder `scripts/build_html.py` (searchable `_site/`), GitHub Pages workflow, and tag `v*.*.*` release workflow.
+- Extend `scripts/check_repo.py`, CI, and tests for citation/Zenodo/BibTeX/LT semicolon/HTML build/link checks.
+
 ## 0.4 — 2027-01-01
 
 P2 methodology, tooling, CI, and CBOM hotfix package:
