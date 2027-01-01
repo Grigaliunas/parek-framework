@@ -1,8 +1,8 @@
 ---
 title: "3 Purpose, Scope & Audience"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 3 Purpose, Scope & Audience

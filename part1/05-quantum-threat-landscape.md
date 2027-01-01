@@ -1,8 +1,8 @@
 ---
 title: "5 Quantum Threat Landscape"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 5 Quantum Threat Landscape
@@ -11,14 +11,14 @@ date: 2026-05-03
 
 ## 5.1 Executive overview
 
-A new generation of **cryptographically relevant quantum computers (CRQC)** threatens to break RSA and elliptic-curve public-key cryptography and to weaken some symmetric primitives. As of **May 2026** no public CRQC demonstration exists, but vendor roadmaps (especially IBM's 2025 Loon/Nighthawk announcements `[IBM-LOON-2025, IBM-ROADMAP-2025]`) show steady progress on the missing piece — *high-throughput quantum error correction with logical qubits*. Combined with HNDL behaviour, this means organisations must complete most of their PQC transition **well before 2035** to avoid both data exposure and regulatory sanction.
+A new generation of **cryptographically relevant quantum computers (CRQC)** threatens to break RSA and elliptic-curve public-key cryptography and to weaken some symmetric primitives. As of **January 2027** no public CRQC demonstration exists, but vendor roadmaps (especially IBM's 2025 Loon/Nighthawk announcements `[IBM-LOON-2025, IBM-ROADMAP-2025]`) show steady progress on the missing piece — *high-throughput quantum error correction with logical qubits*. Combined with HNDL behaviour, this means organisations must complete most of their PQC transition **well before 2035** to avoid both data exposure and regulatory sanction.
 
 Key messages:
 
 * IBM's 2025 update introduced the **Nighthawk** processor (120 qubits, 218 next-generation tunable couplers) and the **Loon** experimental processor that integrates the hardware components needed for fault-tolerant quantum computing for the first time `[IBM-LOON-2025]`. The roadmap targets **Kookaburra (2026)** as the first QEC-enabled module, **Cockatoo (2027)** to entangle two QEC modules, **Starling (2029)** as the first large-scale FTQC system (200 logical qubits, ~100M gates) and **Blue Jay (2033)** with order-of-magnitude scaling `[IBM-ROADMAP-2025]`.
 * Expert-elicitation studies (Global Risk Institute *Quantum Threat Timeline 2024 & 2025*) put the median arrival of a CRQC capable of breaking RSA-2048 in the **early-to-mid 2030s**, with a 10 % probability of CRQC **before 2030** `[GRI-2024, GRI-2025]`.
 * Real-world HNDL behaviour is now extensively documented across sectors `[KAGAI-2025, BLANCO-ROMERO-2026, MASCELLI-2025, JENA-2025]`.
-* Regulators have moved from guidance to **mandatory, dated milestones**: the EU NIS-CG Roadmap (2026/2030/2035) `[NIS-CG-PQC-ROADMAP]`, Lithuania's national PQC plan (2027-05-01 / 2031-01-01 / 2036-01-01) `[LT-PQC-GUIDELINES]`, US OMB M-23-02 + NSA CNSA 2.0 `[NSA-CNSA-2.0]`, and the Europol Quantum Safe Financial Forum `[EUROPOL-QSFF-2025]`.
+* Regulators have moved from guidance to **mandatory, dated milestones**: the EU NIS-CG Roadmap (2026/2030/2035) `[NIS-CG-PQC-ROADMAP]`, Lithuania's **Government Resolution No. 185** (2026-03-25) milestones (2027-05-01 / 2031-01-01 / 2036-01-01) `[LT-GOV-RES-185]`, NIST's accelerated algorithm transition schedule (2026-12-30) `[NIST-ALG-TRANSITION-2026]`, US OMB M-23-02 + NSA CNSA 2.0 `[NSA-CNSA-2.0]`, and the Europol Quantum Safe Financial Forum `[EUROPOL-QSFF-2025]`.
 
 The remainder of this chapter unpacks these trends and quantifies the residual uncertainty.
 
@@ -59,18 +59,19 @@ Recent peer-reviewed work formalises HNDL as a *temporal cybersecurity risk* `[K
 | Jurisdiction | Mandate | Deadline |
 | ------------ | ------- | -------- |
 | **United States — NSS** `[NSA-CNSA-2.0]` | CNSA 2.0: software/firmware signing prefer 2025 → exclusive 2030; networking prefer 2026 → exclusive 2030; OS prefer 2027 → exclusive 2033; web/cloud prefer 2025 → exclusive 2033; all NSS quantum-resistant by 2035. | 2025–2035 |
+| **United States — NIST transition** `[NIST-ALG-TRANSITION-2026]` | Accelerated schedule: ECC < 384 bits disallowed for new use after 2027-12-31; RSA / ≥384-bit curves deprecated after 2028-12-31; general disallowance planned after 2032-12-31; classical keys permitted as one input to approved composite/hybrid schemes. Supersedes IR 8547 dates. | 2027–2032 |
 | **European Union — NIS-CG Roadmap** `[NIS-CG-PQC-ROADMAP]` | National PQC roadmaps + inventories + pilots → high-risk migrated → medium-risk migrated. | 2026 / 2030 / 2035 |
-| **Lithuania — KAM/NKSC** `[LT-PQC-GUIDELINES]` | Inventory + plans → hybrid/PQC in high-risk → PQC-only across the board. | 2027-05-01 / 2031-01-01 / 2036-01-01 |
+| **Lithuania — Resolution No. 185** `[LT-GOV-RES-185]` | Inventory + plans → hybrid/PQC in high-risk → PQC-only across the board (KAM/NKSC guidelines operationalise). | 2027-05-01 / 2031-01-01 / 2036-01-01 |
 | **Global finance — Europol QSFF** `[EUROPOL-QSFF-2025]` | "Prepare now"; expectation that ECB/EBA absorb PQC into DORA RTS. | 2025 onwards |
 
-NIST cemented the algorithm baseline in August 2024 with **FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA)** `[NIST-FIPS-203, NIST-FIPS-204, NIST-FIPS-205]`. In March 2025, NIST selected **HQC** as a code-based KEM backup `[NIST-IR-8545]`, and in August 2025 published the initial public draft of **FIPS 206 (FN-DSA / Falcon)** `[NIST-FIPS-206-DRAFT]`.
+NIST cemented the algorithm baseline in August 2024 with **FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA)** `[NIST-FIPS-203, NIST-FIPS-204, NIST-FIPS-205]`. In March 2025, NIST selected **HQC** as a code-based KEM backup `[NIST-IR-8545]`; **FIPS 206 (FN-DSA / Falcon)** remains *in development* `[NIST-FIPS-206-DRAFT]`. On **2026-12-30**, NIST announced an **accelerated cryptographic algorithm transition schedule** `[NIST-ALG-TRANSITION-2026]` that supersedes IR 8547 for federal transition dates.
 
 ## 5.6 Sector-specific impact analysis
 
 ### 5.6.1 Finance
 
 * Long retention (KYC, trade archives) + high target value ⇒ migration priority.
-* Hybrid TLS 1.3 (e.g., **X25519MLKEM768**) is the interim default in OpenSSL 3.5 and most major browsers `[OPENSSL-3.5, IETF-DRAFT-MLKEM-TLS, IETF-DRAFT-HYBRID-TLS]`.
+* Hybrid TLS 1.3 (e.g., **X25519MLKEM768** per RFC 10024) is the interim default in OpenSSL 3.5 and most major browsers `[OPENSSL-3.5, IETF-RFC-10024]`.
 * DORA-driven testing is converging with PQC roll-outs.
 
 ### 5.6.2 Healthcare
@@ -97,15 +98,15 @@ NIST cemented the algorithm baseline in August 2024 with **FIPS 203 (ML-KEM), 20
 * `T_migration` — time to complete PQC rollout (years)
 * `T_threat` — forecast years until CRQC
 
-Applying the GRI 2025 median (`T_threat ≈ 9` years) and a typical bank migration estimate (7 years) leaves organisations with **< 2 years to start** if they store 10-year confidential data — a window that is *already shorter* than the Lithuanian inventory deadline of 2027-05-01.
+Example: with a 10-year confidentiality requirement (`T_shelf-life = 10`), a 7-year migration horizon (`T_migration = 7`), and a conservative `T_threat = 9` years, Mosca gives `10 + 7 = 17 > 9` — the organisation is **already exposed** under the HNDL inequality, not merely "two years from needing to start". Catch-up inventory work for Lithuania must still meet the **2027-05-01** deadline under Resolution No. 185 `[LT-GOV-RES-185]`.
 
 ### 5.7.2 Quantum-Adjusted Risk Score (QARS)
 
-Section 9 formalises QARS = `w₁·(T_shelf/T_threat) + …` and folds in the Lithuanian high-risk criteria as an additive override (see §9.3).
+Section 9 formalises the canonical QARS formula (aligned with `scripts/qars_calc.py` and pqc.lt): time ratios `T_shelf-life/T_threat` and `T_migration/T_buffer` with caps, weighted sum, clamp to [0,1], then a **hard floor at 0.65** when any Lithuanian high-risk criterion applies — applied **after** base scoring, not as an additive override (see §9.3).
 
 ## 5.8 Emerging technical countermeasures
 
-1. **Hybrid key exchange** — `draft-ietf-tls-hybrid-design` plus the `draft-kwiatkowski-tls-ecdhe-mlkem` profile (X25519+ML-KEM-768) shipping in OpenSSL 3.5 LTS `[IETF-DRAFT-HYBRID-TLS, IETF-DRAFT-MLKEM-TLS, OPENSSL-3.5]`.
+1. **Hybrid key exchange** — **RFC 10024** (August 2026) defines **X25519MLKEM768**, **SecP256r1MLKEM768** and **SecP384r1MLKEM1024** for TLS 1.3; widely deployed via OpenSSL 3.5 LTS `[IETF-RFC-10024, OPENSSL-3.5]`.
 2. **Hash-based signatures** — SLH-DSA (FIPS 205) for firmware where statelessness matters; stateful LMS/XMSS where strict counter management is feasible `[NIST-SP-800-208]`.
 3. **Quantum-resistant VPNs** — WireGuard and IKEv2 forks with ML-KEM, in pilots at European research and defence networks.
 4. **Hardware crypto-agility** — HSM vendors target FIPS 203 Level 3 by 2026; OpenTitan reference implementations show open-source feasibility `[ABDULRAHMAN-2025]`.
@@ -124,7 +125,7 @@ Section 9 formalises QARS = `w₁·(T_shelf/T_threat) + …` and folds in the Li
 
 ## 5.10 Key takeaways for PAREK implementation
 
-1. **Start now** — inventory and pilot migrations must commence by 2026 to remain compliant with the EU and Lithuanian roadmaps `[NIS-CG-PQC-ROADMAP, LT-PQC-GUIDELINES]`.
+1. **Start now** — with the calendar at 2027, entities that missed earlier EU "first steps" must **catch up immediately**; Lithuanian essential subjects face a binding **2027-05-01** inventory and plan deadline under Resolution No. 185 `[LT-GOV-RES-185, NIS-CG-PQC-ROADMAP]`.
 2. **Assume shrinkage in threat horizon** — treat 2030 as plausible worst-case, not aspirational.
 3. **Focus on data longevity** — prioritise assets whose confidentiality window extends past 2035; this is also how the Lithuanian "high-risk" classification works.
 4. **Engage suppliers early** — apply the *PQC-ready* procurement principle defined in `[LT-PQC-GUIDELINES, §3.2.6]` and §13 of this handbook.
@@ -132,4 +133,4 @@ Section 9 formalises QARS = `w₁·(T_shelf/T_threat) + …` and folds in the Li
 
 ## 5.11 References
 
-This chapter cites: `[GRI-2024]`, `[GRI-2025]`, `[IBM-LOON-2025]`, `[IBM-ROADMAP-2025]`, `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-FIPS-206-DRAFT]`, `[NIST-IR-8545]`, `[NIST-SP-800-208]`, `[NIST-CSWP-39]`, `[NSA-CNSA-2.0]`, `[NIS-CG-PQC-ROADMAP]`, `[LT-PQC-GUIDELINES]`, `[OPENSSL-3.5]`, `[IETF-DRAFT-HYBRID-TLS]`, `[IETF-DRAFT-MLKEM-TLS]`, `[GIDNEY-EKERA-2023]`, `[KAGAI-2025]`, `[BLANCO-ROMERO-2026]`, `[MASCELLI-2025]`, `[JENA-2025]`, `[KHAN-2025]`, `[NI-2025]`, `[TOUFIK-2026]`, `[ABDULRAHMAN-2025]`, `[SETYOWATI-2025]`, `[OLZAK-2026]`, `[KUNTEGOWDA-2026]`, `[AZARDERAKHSH-2025]`, `[TOSHIBA-PQC-BRIDGE-2026]`, `[EUROPOL-QSFF-2025]`. Full entries in §20.
+This chapter cites: `[GRI-2024]`, `[GRI-2025]`, `[IBM-LOON-2025]`, `[IBM-ROADMAP-2025]`, `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-FIPS-206-DRAFT]`, `[NIST-IR-8545]`, `[NIST-ALG-TRANSITION-2026]`, `[NIST-SP-800-208]`, `[NIST-CSWP-39]`, `[NSA-CNSA-2.0]`, `[NIS-CG-PQC-ROADMAP]`, `[LT-GOV-RES-185]`, `[LT-PQC-GUIDELINES]`, `[OPENSSL-3.5]`, `[IETF-RFC-10024]`, `[GIDNEY-EKERA-2023]`, `[KAGAI-2025]`, `[BLANCO-ROMERO-2026]`, `[MASCELLI-2025]`, `[JENA-2025]`, `[KHAN-2025]`, `[NI-2025]`, `[TOUFIK-2026]`, `[ABDULRAHMAN-2025]`, `[SETYOWATI-2025]`, `[OLZAK-2026]`, `[KUNTEGOWDA-2026]`, `[AZARDERAKHSH-2025]`, `[TOSHIBA-PQC-BRIDGE-2026]`, `[EUROPOL-QSFF-2025]`. Full entries in §20.

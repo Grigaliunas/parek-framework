@@ -1,0 +1,5 @@
+asset_id,system_name,algorithm,parameter_set,context,usage,purpose,infrastructure,responsibility,hardware_anchor,expires,scan_timestamp,notes
+api-gw-01,Example API Gateway,ml-kem-768,ML-KEM-768,tls1.3,key_agreement,data-in-transit,public_cloud,in-house,n/a,,2027-01-01T00:00:00Z,hybrid with X25519 per RFC 10024
+api-gw-01,Example API Gateway,x25519mlkem768,X25519MLKEM768,tls1.3,key_agreement,data-in-transit,public_cloud,in-house,n/a,,2027-01-01T00:00:00Z,RFC 10024 hybrid group
+ci-sign-01,CI Code Signing,ml-dsa-65,ML-DSA-65,cms,signing,integrity,internal_network,in-house,HSM-Luna-7,,2027-01-01T00:00:00Z,legacy Dilithium naming retired
+legacy-vpn-01,Legacy VPN concentrator,rsa-2048,RSA-2048,ikev2,key_agreement,data-in-transit,internal_network,third-party,n/a,2027-12-31,2027-01-01T00:00:00Z,priority retirement candidate

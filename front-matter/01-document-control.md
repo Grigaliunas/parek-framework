@@ -1,8 +1,8 @@
 ---
 title: "1 Document Control & Revision History"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 1 Document Control & Revision History
@@ -13,6 +13,7 @@ date: 2026-05-03
 | ------- | ----------------- | --------------------- | ------------------ | ------------------ |
 | 0.1     | 2025-06-24        | PAREK Editorial Team  | Initial skeleton   | Created document control template |
 | 0.2     | 2026-05-03        | PAREK Editorial Team  | 02, 04, 05, 06, 07, 09, 10, 11, 12, 13, 15, 16, 17, 19; new 20 | Refreshed for finalised NIST FIPS 203/204/205, FIPS 206 draft and HQC selection; added EU Coordinated Implementation Roadmap (NIS-CG, June 2025); incorporated Lithuanian Cyber Security Law (XII-1428, NIS2 transposition) and the KAM PQC transition guidelines (Feb 2026) with national milestones (2027-05-01, 2031-01-01, 2036-01-01); corrected misidentified "RFC 9399"; replaced obsolete "BIKE" reference with HQC; consolidated bibliography in §20. |
+| 0.3     | 2027-01-01        | PAREK Editorial Team  | 01–20; README; scripts; templates | P1 package: NIST 2026-12-30 accelerated schedule; FIPS 206 in development; SP 800-227 final; LT Resolution No. 185; QARS/pqc.lt + qars_calc.py; CycloneDX cryptographic-asset; RFC 10024; CRA dates; Mosca fix; core templates; README/OpenPGP cleanup. |
 
 ### How to update
 1. Increment the **version** number using semantic format (e.g., `0.3`, `1.0`).

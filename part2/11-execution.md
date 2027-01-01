@@ -1,8 +1,8 @@
 ---
 title: "11 E – Execution & Migration"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 11 E – Execution & Migration
@@ -11,7 +11,7 @@ date: 2026-05-03
 
 ## 11.1 Guiding principles
 
-1. **Hybrid first.** Pair PQC primitives with existing X25519/ECDHE/ECDSA until ecosystem maturity allows full cut-over `[NIST-IR-8547, IETF-DRAFT-HYBRID-TLS, IETF-DRAFT-MLKEM-TLS]`.
+1. **Hybrid first.** Pair PQC primitives with existing X25519/ECDHE/ECDSA until ecosystem maturity allows full cut-over `[NIST-ALG-TRANSITION-2026, IETF-RFC-10024]`.
 2. **Incremental roll-out.** Deploy to a small blast radius, monitor, then expand.
 3. **Telemetry-driven.** Measure handshake success, latency and error rates in real time.
 4. **Reversible.** Every deployment must include an automated rollback path.
@@ -21,7 +21,7 @@ date: 2026-05-03
 
 | Pattern ID | Use case | Description | Pros | Cons |
 | ---------- | -------- | ----------- | ---- | ---- |
-| **M-H-TLS** | Web/API TLS traffic | TLS 1.3 hybrid keyshare **X25519MLKEM768** per `draft-kwiatkowski-tls-ecdhe-mlkem`, default in OpenSSL 3.5 LTS `[OPENSSL-3.5, IETF-DRAFT-MLKEM-TLS]`. | Sub-millisecond cryptographic overhead `[OLUSHOLA-2026, KHAN-2025]`; default in major browsers and CDNs. | Larger ClientHello (~2–3 kB); some middleboxes drop it without GREASE. |
+| **M-H-TLS** | Web/API TLS traffic | TLS 1.3 hybrid keyshare **X25519MLKEM768** per **RFC 10024**, default in OpenSSL 3.5 LTS `[OPENSSL-3.5, IETF-RFC-10024]`. | Sub-millisecond cryptographic overhead `[OLUSHOLA-2026, KHAN-2025]`; default in major browsers and CDNs. | Larger ClientHello (~2–3 kB); some middleboxes drop it without GREASE. |
 | **M-H-SSH** | Admin shell access | OpenSSH ≥ 9.9 with hybrid `mlkem768x25519-sha256` and ML-DSA host keys. | Easy CI integration; widely available in 2025+ distributions. | Older clients require update. |
 | **M-PKI-Hybrid** | Code signing & X.509 | Hybrid certificates per IETF LAMPS or nested signatures (RSA + ML-DSA, ECDSA + ML-DSA) `[KARATSIOLIS-2025]`. | Backwards compatible. | Roughly 2× cert size; verifier complexity. |
 | **M-Hash-FW** | IoT firmware updates | SLH-DSA detached signature; verify in bootloader. Stateful LMS/XMSS where counter-management is feasible `[NIST-SP-800-208]`. | Stateless option avoids state sync; audit-friendly. | SLH-DSA signatures ~7–30 kB depending on parameter set. |
@@ -121,4 +121,4 @@ Stored in `Confluence › PQC › Execution` with version tags matching Git tags
 
 ## 11.11 References
 
-This chapter cites: `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-FIPS-206-DRAFT]`, `[NIST-IR-8547]`, `[NIST-CSWP-39]`, `[NIST-SP-800-208]`, `[NIST-SP-1800-38B]`, `[OPENSSL-3.5]`, `[IETF-DRAFT-HYBRID-TLS]`, `[IETF-DRAFT-MLKEM-TLS]`, `[OLUSHOLA-2026]`, `[KHAN-2025]`, `[KARATSIOLIS-2025]`, `[TOSUN-2025]`, `[TOSHIBA-PQC-BRIDGE-2026]`, `[LT-PQC-GUIDELINES]`. Full entries in §20.
+This chapter cites: `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-FIPS-206-DRAFT]`, `[NIST-ALG-TRANSITION-2026]`, `[NIST-CSWP-39]`, `[NIST-SP-800-208]`, `[NIST-SP-1800-38B]`, `[OPENSSL-3.5]`, `[IETF-DRAFT-HYBRID-TLS]`, `[IETF-DRAFT-MLKEM-TLS]`, `[OLUSHOLA-2026]`, `[KHAN-2025]`, `[KARATSIOLIS-2025]`, `[TOSUN-2025]`, `[TOSHIBA-PQC-BRIDGE-2026]`, `[LT-PQC-GUIDELINES]`. Full entries in §20.

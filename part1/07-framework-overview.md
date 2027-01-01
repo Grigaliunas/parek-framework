@@ -1,8 +1,8 @@
 ---
 title: "7 Framework Overview"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 7 Framework Overview
@@ -15,7 +15,7 @@ date: 2026-05-03
 ```
 ┌────────┐   Discover     ┌─────────────┐   Quantify     ┌───────────┐   Plan     ┌─────────┐  Deploy     ┌────────────┐  Monitor
 │   P    │──────────────►│      A      │──────────────►│     R     │──────────►│    E    │────────────►│      K     │──┐
-│ Asset  │   CBOM JSON    │  Risk Score │   QARS heatmap │ Road‑map  │  Gantt      │ Migration│  Telemetry   │  Metrics   │  │
+│ Asset  │   CBOM JSON    │  Risk Score │   QARS heatmap │ Road-map  │  Gantt      │ Migration│  Telemetry   │  Metrics   │  │
 │  Inv   │◄──────────────│             │◄──────────────│           │◄──────────│          │◄────────────│           │◄─┘
 └────────┘   Gaps & todo   └─────────────┘   Feedback     └───────────┘  Budget     └─────────┘  Incidents   └────────────┘
 ```
@@ -91,7 +91,7 @@ Supplier CBOMs are imported into Stage P; supplier roadmaps and compliance clau
 
 ```
 [Gate G1] CBOM coverage ≥ 95 % —► proceed to Stage A  | else: raise Inventory CAPA
-[Gate G2] QARS sign‑off by CISO —► proceed to Stage R  | else: re‑score anomalies
+[Gate G2] QARS sign-off by CISO —► proceed to Stage R  | else: re-score anomalies
 [Gate G3] Budget approval —► proceed to Stage E        | else: escalate to CFO
 [Gate G4] KPI trend green 3 months —► close loop       | else: open incident review
 ```
