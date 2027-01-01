@@ -1,5 +1,7 @@
 # PAREK Framework – EU Post-Quantum Cryptography Transition Handbook
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25875854.svg)](https://doi.org/10.5281/zenodo.25875854)
+
 Welcome to the **PAREK Framework** repository. Here you will find the full Markdown source, assets and build tooling for the *PAREK Framework: EU Post-Quantum Cryptography Transition Handbook*.
 
 **Lietuviška santrauka praktikams →** [docs/lt/README.md](docs/lt/README.md) ([žodynėlis](docs/lt/zodynelis.md))
