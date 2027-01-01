@@ -1,0 +1,72 @@
+name: Methodology proposal
+description: Propose changes to PAREK methodology, QARS, CBOM, RACI/KPIs, or governance artefacts.
+title: "[proposal]: "
+labels: ["proposal", "methodology"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for substantive methodology or governance ideas before (or alongside) a PR. Keep citation IDs in `[ID]` form mapped to `part3/20-references.md`. Security-sensitive findings belong in [SECURITY.md](../../SECURITY.md), not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Proposal area
+      description: Primary handbook / tooling area this proposal affects.
+      options:
+        - PAREK lifecycle (P–A–R–E–K chapters)
+        - QARS / risk scoring
+        - CBOM / inventory templates
+        - Supply chain / RACI / KPIs
+        - Governance / policy / compliance mapping
+        - Tooling / scripts / tests
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One short paragraph stating the change you want and why.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: What is unclear, outdated, inconsistent, or missing in current guidance or artefacts?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Concrete methodology, formula, template field, process, or governance update. Reference chapters/sections where possible.
+      placeholder: e.g. Adjust QARS weight table in §9 and align scripts/qars_calc.py…
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and citations
+      description: Standards, regulations, or literature supporting the proposal. Use `[ID]` keys that exist (or should be added) in part3/20-references.md.
+      placeholder: e.g. [NIST-SP-1800-38C], [EU-CRA], [LT-PQC-GUIDELINES]
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact assessment
+      description: Who is affected (SMEs, essential entities, suppliers, auditors)? Any compatibility break for QARS scores, CBOM schema, or RACI?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the glossary (part3/17-glossary.md) and §20 references for existing terms/IDs.
+          required: true
+        - label: This is not a request to disclose an unfixed vulnerability publicly.
+          required: true
+        - label: I am willing to follow up with a PR if maintainers agree on direction.
+          required: false

@@ -6,7 +6,9 @@ from __future__ import annotations
 import csv
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +18,18 @@ LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 FENCE_RE = re.compile(r"^```")
 
 SKIP_LINK_SCHEMES = ("http://", "https://", "mailto:", "tel:", "#")
+
+CITATION_REQUIRED = (
+    "cff-version",
+    "message",
+    "title",
+    "version",
+    "date-released",
+    "license",
+    "repository-code",
+    "url",
+    "authors",
+)
 
 
 def fail(msg: str) -> None:
@@ -98,6 +112,126 @@ def check_templates_csv() -> list[str]:
     return errors
 
 
+def _parse_simple_yaml_scalar_map(text: str) -> dict[str, str]:
+    """Best-effort top-level key presence check for CITATION.cff (not a full YAML parser)."""
+    keys: dict[str, str] = {}
+    for line in text.splitlines():
+        if not line or line.startswith(" ") or line.startswith("\t") or line.startswith("#"):
+            continue
+        if ":" not in line:
+            continue
+        key, _, rest = line.partition(":")
+        key = key.strip()
+        if key:
+            keys[key] = rest.strip()
+    return keys
+
+
+def check_citation_and_zenodo() -> list[str]:
+    errors: list[str] = []
+    citation = ROOT / "CITATION.cff"
+    zenodo = ROOT / ".zenodo.json"
+
+    if not citation.is_file():
+        errors.append("CITATION.cff: missing")
+    else:
+        text = citation.read_text(encoding="utf-8")
+        keys = _parse_simple_yaml_scalar_map(text)
+        for required in CITATION_REQUIRED:
+            if required == "authors":
+                if "authors:" not in text:
+                    errors.append("CITATION.cff: missing required field authors")
+            elif required not in keys:
+                errors.append(f"CITATION.cff: missing required field {required}")
+        if "0.4.0" not in text:
+            errors.append("CITATION.cff: expected version 0.4.0")
+        if "Grigaliūnas" not in text and "Grigaliunas" not in text:
+            errors.append("CITATION.cff: expected author Grigaliūnas")
+
+    if not zenodo.is_file():
+        errors.append(".zenodo.json: missing")
+    else:
+        try:
+            data = json.loads(zenodo.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f".zenodo.json: invalid JSON: {exc}")
+        else:
+            if not isinstance(data, dict):
+                errors.append(".zenodo.json: root must be an object")
+            else:
+                for key in ("title", "creators", "license", "version"):
+                    if key not in data:
+                        errors.append(f".zenodo.json: missing key {key}")
+    return errors
+
+
+def check_bibtex() -> list[str]:
+    errors: list[str] = []
+    path = ROOT / "references" / "parek-references.bib"
+    if not path.is_file():
+        return [f"{path}: missing"]
+    text = path.read_text(encoding="utf-8")
+    if text.count("{") != text.count("}"):
+        errors.append(f"{path}: unbalanced braces ({{ vs }})")
+    entries = re.findall(r"@\w+\s*\{\s*[^,]+,", text)
+    if len(entries) < 2:
+        errors.append(f"{path}: expected multiple BibTeX entries, found {len(entries)}")
+    if "PAREK-2027" not in text:
+        errors.append(f"{path}: missing PAREK-2027 entry")
+    if "PQC-LT-2027" not in text:
+        errors.append(f"{path}: missing PQC-LT-2027 entry")
+    return errors
+
+
+def check_lt_no_semicolons() -> list[str]:
+    errors: list[str] = []
+    lt_dir = ROOT / "docs" / "lt"
+    if not lt_dir.is_dir():
+        return ["docs/lt: missing directory"]
+    for path in sorted(lt_dir.rglob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            if ";" in line:
+                errors.append(f"{path}:{lineno}: semicolon not allowed in docs/lt prose")
+    return errors
+
+
+def check_html_build() -> list[str]:
+    errors: list[str] = []
+    script = ROOT / "scripts" / "build_html.py"
+    if not script.is_file():
+        return ["scripts/build_html.py: missing"]
+    with tempfile.TemporaryDirectory(prefix="parek-site-") as tmp:
+        out = Path(tmp) / "site"
+        proc = subprocess.run(
+            [sys.executable, str(script), "--out", str(out)],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            errors.append(
+                f"build_html.py failed ({proc.returncode}): {proc.stderr.strip() or proc.stdout.strip()}"
+            )
+            return errors
+        index = out / "index.html"
+        search = out / "search-index.json"
+        if not index.is_file():
+            errors.append("build_html.py: _site/index.html not produced")
+        if not search.is_file():
+            errors.append("build_html.py: search-index.json not produced")
+        else:
+            try:
+                data = json.loads(search.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                errors.append(f"search-index.json: invalid JSON: {exc}")
+            else:
+                if not isinstance(data, list) or not data:
+                    errors.append("search-index.json: expected non-empty list")
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -132,6 +266,19 @@ def main() -> int:
 
     errors.extend(check_templates_json())
     errors.extend(check_templates_csv())
+    errors.extend(check_citation_and_zenodo())
+    errors.extend(check_bibtex())
+    errors.extend(check_lt_no_semicolons())
+    errors.extend(check_html_build())
+
+    # Deduplicate link errors that may appear twice
+    uniq_errors: list[str] = []
+    seen_err: set[str] = set()
+    for err in errors:
+        if err not in seen_err:
+            seen_err.add(err)
+            uniq_errors.append(err)
+    errors = uniq_errors
 
     if errors:
         for err in errors:

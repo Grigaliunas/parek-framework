@@ -1,0 +1,786 @@
+% PAREK Framework consolidated bibliography
+% Source: part3/20-references.md (verified 2027-01-01)
+% Citation keys match handbook [ID] identifiers.
+
+@manual{PAREK-2027,
+  title        = {PAREK Framework: Post-Quantum Cryptography Transition Handbook},
+  author       = {Grigaliūnas, Šarūnas},
+  organization = {Kaunas University of Technology},
+  year         = {2027},
+  month        = jan,
+  version      = {0.4.0},
+  url          = {https://github.com/Grigaliunas/parek-framework},
+  note         = {Companion portal: \url{https://www.pqc.lt/}},
+}
+
+@online{PQC-LT-2027,
+  title        = {{pqc.lt} --- Post-Quantum Cryptography Portal and {QARS} Toolset},
+  author       = {Grigaliūnas, Šarūnas},
+  year         = {2027},
+  url          = {https://www.pqc.lt/},
+  urldate      = {2027-01-01},
+  note         = {Bilingual companion portal for the {PAREK} Framework ({QARS} calculators, inventory tools, and guidance)},
+}
+
+% ---------------------------------------------------------------------------
+% 20.1 International standards (NIST, ISO/IEC, IEEE, IETF)
+% ---------------------------------------------------------------------------
+
+@techreport{NIST-FIPS-203,
+  title       = {{FIPS} 203 --- Module-Lattice-Based Key-Encapsulation Mechanism Standard ({ML-KEM})},
+  author      = {{National Institute of Standards and Technology}},
+  institution = {NIST},
+  year        = {2024},
+  type        = {Federal Information Processing Standards Publication},
+  number      = {FIPS 203},
+  url         = {https://csrc.nist.gov/pubs/fips/203/final},
+}
+
+@techreport{NIST-FIPS-204,
+  title       = {{FIPS} 204 --- Module-Lattice-Based Digital Signature Standard ({ML-DSA})},
+  author      = {{National Institute of Standards and Technology}},
+  institution = {NIST},
+  year        = {2024},
+  type        = {Federal Information Processing Standards Publication},
+  number      = {FIPS 204},
+  url         = {https://csrc.nist.gov/pubs/fips/204/final},
+}
+
+@techreport{NIST-FIPS-205,
+  title       = {{FIPS} 205 --- Stateless Hash-Based Digital Signature Standard ({SLH-DSA})},
+  author      = {{National Institute of Standards and Technology}},
+  institution = {NIST},
+  year        = {2024},
+  type        = {Federal Information Processing Standards Publication},
+  number      = {FIPS 205},
+  url         = {https://csrc.nist.gov/pubs/fips/205/final},
+}
+
+@misc{NIST-FIPS-206-DRAFT,
+  title        = {{FIPS} 206 --- {FN-DSA} ({FALCON}) (in development)},
+  author       = {{National Institute of Standards and Technology}},
+  howpublished = {{NIST} {PQC} standardization programme},
+  year         = {2025},
+  url          = {https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization},
+  note         = {Not yet final},
+}
+
+@online{NIST-ALG-TRANSITION-2026,
+  title   = {Accelerating the transition to post-quantum cryptography algorithms},
+  author  = {{National Institute of Standards and Technology}},
+  year    = {2026},
+  month   = dec,
+  day     = {30},
+  url     = {https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition},
+  urldate = {2027-01-01},
+  note    = {{NIST} {CSRC} announcement; supersedes draft transition dates in {IR} 8547 for planning purposes},
+}
+
+@techreport{NIST-IR-8547,
+  title       = {{NIST IR} 8547 --- Transition to Post-Quantum Cryptography Standards},
+  author      = {{National Institute of Standards and Technology}},
+  institution = {NIST},
+  year        = {2024},
+  type        = {NIST Interagency/Internal Report},
+  number      = {NIST IR 8547},
+  url         = {https://csrc.nist.gov/pubs/ir/8547/ipd},
+  note        = {Initial public draft (2024--2025); specific transition dates superseded by NIST-ALG-TRANSITION-2026 for enterprise roadmaps},
+}
+
+@techreport{NIST-IR-8545,
+  title       = {{NIST IR} 8545 --- Status Report on the Fourth Round of the {NIST} Post-Quantum Cryptography Standardization Process},
+  author      = {{National Institute of Standards and Technology}},
+  institution = {NIST},
+  year        = {2025},
+  type        = {NIST Interagency/Internal Report},
+  number      = {NIST IR 8545},
+  url         = {https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf},
+  note        = {{HQC} selection},
+}
+
+@techreport{NIST-CSWP-39,
+  title       = {{NIST CSWP} 39 --- Considerations for Achieving Cryptographic Agility: Strategies and Practices},
+  author      = {Chen, Lily},
+  institution = {NIST},
+  year        = {2025},
+  month       = jul,
+  type        = {NIST Cybersecurity White Paper},
+  number      = {NIST CSWP 39},
+  doi         = {10.6028/nist.cswp.39.2pd},
+  note        = {2nd public draft},
+}
+
+@techreport{NIST-SP-800-227,
+  title       = {{NIST SP} 800-227 --- Recommendations for Key-Encapsulation Mechanisms},
+  author      = {{National Institute of Standards and Technology}},
+  institution = {NIST},
+  year        = {2025},
+  month       = sep,
+  type        = {NIST Special Publication},
+  number      = {NIST SP 800-227},
+  url         = {https://csrc.nist.gov/pubs/sp/800/227/final},
+  note        = {Final},
+}
+
+@techreport{NIST-SP-1800-38B,
+  title       = {{NIST SP} 1800-38B --- Migration to Post-Quantum Cryptography: Quantum-Resistant Cryptography Technology Interoperability and Performance Report},
+  author      = {{NIST National Cybersecurity Center of Excellence}},
+  institution = {NIST NCCoE},
+  year        = {2025},
+  type        = {NIST Special Publication},
+  number      = {NIST SP 1800-38B},
+  url         = {https://csrc.nist.gov/pubs/sp/1800/38/b/final},
+}
+
+@techreport{NIST-SP-1800-38C,
+  title       = {{NIST SP} 1800-38C --- Migration to Post-Quantum Cryptography: Cryptographic Discovery},
+  author      = {{NIST National Cybersecurity Center of Excellence}},
+  institution = {NIST NCCoE},
+  year        = {2025},
+  type        = {NIST Special Publication},
+  number      = {NIST SP 1800-38C},
+  url         = {https://csrc.nist.gov/pubs/sp/1800/38/c/final},
+}
+
+@techreport{NIST-SP-800-208,
+  title       = {{NIST SP} 800-208 --- Recommendation for Stateful Hash-Based Signature Schemes},
+  author      = {Cooper, David and others},
+  institution = {NIST},
+  year        = {2020},
+  type        = {NIST Special Publication},
+  number      = {NIST SP 800-208},
+  url         = {https://csrc.nist.gov/pubs/sp/800/208/final},
+}
+
+@techreport{NIST-SP-800-57,
+  title       = {{NIST SP} 800-57 Part 1 Rev. 5 --- Recommendation for Key Management},
+  author      = {Barker, Elaine},
+  institution = {NIST},
+  year        = {2020},
+  type        = {NIST Special Publication},
+  number      = {NIST SP 800-57 Part 1 Revision 5},
+  url         = {https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final},
+}
+
+@techreport{NSA-CNSA-2.0,
+  title       = {Commercial National Security Algorithm Suite 2.0 ({CNSA} 2.0) Algorithms},
+  author      = {{National Security Agency}},
+  institution = {NSA},
+  year        = {2025},
+  url         = {https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF},
+  note        = {2024--2025},
+}
+
+@standard{ISO-27002,
+  title       = {{ISO/IEC} 27002:2022 --- Information security controls},
+  author      = {{International Organization for Standardization}},
+  organization = {ISO/IEC},
+  year        = {2022},
+  note        = {Clause 8.24 Use of cryptography},
+}
+
+@standard{ISO-19790,
+  title       = {{ISO/IEC} 19790:2025 --- Security requirements for cryptographic modules},
+  author      = {{International Organization for Standardization}},
+  organization = {ISO/IEC},
+  year        = {2025},
+}
+
+@misc{IEEE-1363,
+  title        = {{IEEE} 1363 family --- Standard Specifications for Public-Key Cryptography},
+  author       = {{IEEE Standards Association}},
+  howpublished = {IEEE},
+  note         = {Legacy reference for migration mapping},
+}
+
+@techreport{IETF-RFC-8446,
+  title       = {{RFC} 8446 --- The Transport Layer Security ({TLS}) Protocol Version 1.3},
+  author      = {Rescorla, Eric},
+  institution = {IETF},
+  year        = {2018},
+  type        = {Request for Comments},
+  number      = {RFC 8446},
+  url         = {https://datatracker.ietf.org/doc/html/rfc8446},
+}
+
+@techreport{IETF-RFC-10024,
+  title       = {{RFC} 10024 --- Post-Quantum Hybrid Key Exchange for {TLS} 1.3},
+  author      = {Kwiatkowski, Kris and others},
+  institution = {IETF},
+  year        = {2026},
+  type        = {Request for Comments},
+  number      = {RFC 10024},
+  url         = {https://datatracker.ietf.org/doc/html/rfc10024},
+  note        = {Named groups include {X25519MLKEM768}, {SecP256r1MLKEM768}, and {SecP384r1MLKEM1024}},
+}
+
+@techreport{IETF-DRAFT-HYBRID-TLS,
+  title       = {Hybrid key exchange in {TLS} 1.3},
+  author      = {Stebila, Douglas and Fluhrer, Scott and Gueron, Shay},
+  institution = {IETF},
+  year        = {2025},
+  type        = {Internet-Draft},
+  number      = {draft-ietf-tls-hybrid-design},
+  url         = {https://datatracker.ietf.org/doc/draft-ietf-tls-hybrid-design/},
+  note        = {Historical (2025--2026); hybrid design guidance largely realised in IETF-RFC-10024},
+}
+
+@techreport{IETF-DRAFT-MLKEM-TLS,
+  title       = {{ML-KEM} Post-Quantum Key Agreement for {TLS} 1.3},
+  author      = {Kwiatkowski, Kris and others},
+  institution = {IETF},
+  year        = {2024},
+  type        = {Internet-Draft},
+  number      = {draft-kwiatkowski-tls-ecdhe-mlkem},
+  url         = {https://datatracker.ietf.org/doc/draft-kwiatkowski-tls-ecdhe-mlkem/},
+  note        = {2024--2026; superseded by IETF-RFC-10024},
+}
+
+@techreport{IETF-LAMPS-FN-DSA,
+  title       = {Use of the {FN-DSA} Signature Algorithm in the Cryptographic Message Syntax ({CMS})},
+  author      = {Turner, Sean},
+  institution = {IETF},
+  year        = {2025},
+  type        = {Internet-Draft},
+  number      = {draft-turner-lamps-cms-fn-dsa},
+  url         = {https://datatracker.ietf.org/doc/draft-turner-lamps-cms-fn-dsa/},
+}
+
+@online{CycloneDX-1.6,
+  title   = {{CycloneDX} 1.6 Specification --- cryptographic-asset components and cryptoProperties},
+  author  = {{OWASP CycloneDX}},
+  year    = {2024},
+  url     = {https://cyclonedx.org/docs/1.6/json/},
+  urldate = {2027-01-01},
+}
+
+@online{CycloneDX-1.7,
+  title   = {{CycloneDX} 1.7 Specification},
+  author  = {{OWASP CycloneDX}},
+  year    = {2026},
+  url     = {https://cyclonedx.org/docs/1.7/json/},
+  urldate = {2027-01-01},
+}
+
+@misc{ECCG-ACM-3.0,
+  title        = {Agreed Cryptographic Mechanisms ({ACM}) v3.0},
+  author       = {{European Cybersecurity Certification Group (ECCG) / SOG-IS community}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {{EU} cybersecurity certification context},
+  note         = {Agreed mechanism catalogue for {CC} evaluation communities; no single public permalink},
+}
+
+% ---------------------------------------------------------------------------
+% 20.2 European Union law and policy
+% ---------------------------------------------------------------------------
+
+@legislation{EU-NIS2,
+  title        = {Directive ({EU}) 2022/2555 on measures for a high common level of cybersecurity across the Union ({NIS2} Directive)},
+  author       = {{European Parliament and Council}},
+  year         = {2022},
+  journal      = {Official Journal of the European Union},
+  volume       = {L 333},
+  pages        = {14.12.2022},
+  url          = {https://eur-lex.europa.eu/eli/dir/2022/2555/oj},
+}
+
+@legislation{EU-DORA,
+  title        = {Regulation ({EU}) 2022/2554 on digital operational resilience for the financial sector ({DORA})},
+  author       = {{European Parliament and Council}},
+  year         = {2022},
+  journal      = {Official Journal of the European Union},
+  volume       = {L 333},
+  pages        = {14.12.2022},
+  url          = {https://eur-lex.europa.eu/eli/reg/2022/2554/oj},
+}
+
+@legislation{EU-CRA,
+  title        = {Regulation ({EU}) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)},
+  author       = {{European Parliament and Council}},
+  year         = {2024},
+  journal      = {Official Journal of the European Union},
+  pages        = {23.10.2024},
+  url          = {https://eur-lex.europa.eu/eli/reg/2024/2847/oj},
+  note         = {Vulnerability/incident reporting active 2026-09-11; main obligations 2027-12-11; machine-readable {SBOM} required; {CBOM} not mandated},
+}
+
+@legislation{EU-EIDAS-2,
+  title        = {Regulation ({EU}) 2024/1183 amending Regulation ({EU}) No 910/2014 as regards establishing the European Digital Identity Framework ({eIDAS} 2)},
+  author       = {{European Parliament and Council}},
+  year         = {2024},
+  journal      = {Official Journal of the European Union},
+  pages        = {11.04.2024},
+  url          = {https://eur-lex.europa.eu/eli/reg/2024/1183/oj},
+}
+
+@legislation{EU-GDPR,
+  title        = {Regulation ({EU}) 2016/679 --- General Data Protection Regulation},
+  author       = {{European Parliament and Council}},
+  year         = {2016},
+  url          = {https://eur-lex.europa.eu/eli/reg/2016/679/oj},
+}
+
+@misc{EC-REC-2024-1101,
+  title        = {Commission Recommendation ({EU}) 2024/1101 of 11 April 2024 on a Coordinated Implementation Roadmap for the transition to Post-Quantum Cryptography},
+  author       = {{European Commission}},
+  year         = {2024},
+  url          = {https://eur-lex.europa.eu/eli/reco/2024/1101/oj},
+}
+
+@techreport{NIS-CG-PQC-ROADMAP,
+  title       = {A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography},
+  author      = {{NIS Cooperation Group}},
+  institution = {European Commission},
+  year        = {2025},
+  month       = jun,
+  day         = {11},
+  url         = {https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography},
+}
+
+@techreport{EU-PROTECTEU,
+  title       = {{ProtectEU} --- A new European Internal Security Strategy},
+  author      = {{European Commission}},
+  institution = {European Commission},
+  year        = {2025},
+  month       = apr,
+  day         = {1},
+  type        = {Communication},
+  number      = {COM(2025)},
+  url         = {https://commission.europa.eu/topics/internal-security/protecteu_en},
+}
+
+@techreport{ENISA-PQC-2025,
+  title       = {Post-Quantum Cryptography: Current State and Quantum Mitigation},
+  author      = {{European Union Agency for Cybersecurity (ENISA)}},
+  institution = {ENISA},
+  year        = {2025},
+  url         = {https://www.enisa.europa.eu/publications/post-quantum-cryptography-current-state-and-quantum-mitigation},
+  note        = {2025 update},
+}
+
+@misc{EU-JOINT-PQC-2024,
+  title        = {Joint statement: Securing tomorrow, today --- Transitioning to Post-Quantum Cryptography},
+  author       = {{18 EU cybersecurity authorities including NKSC (Lithuania) and KAM}},
+  year         = {2024},
+  month        = nov,
+  day          = {27},
+  url          = {https://cyber.gouv.fr/sites/default/files/document/joint-statement-on-the-transition-to-post-quantum-cryptography-2024-11-27.pdf},
+}
+
+% ---------------------------------------------------------------------------
+% 20.3 Lithuanian law and national guidance
+% ---------------------------------------------------------------------------
+
+@legislation{LT-CSL,
+  title        = {Lietuvos Respublikos kibernetinio saugumo įstatymas (Law No {XII-1428} --- Republic of Lithuania Law on Cyber Security)},
+  author       = {{Lietuvos Respublikos Seimas}},
+  year         = {2014},
+  url          = {https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.488824/asr},
+  note         = {Amended 2024; consolidated text in force since 18 October 2024 transposing {NIS2}},
+}
+
+@misc{LT-CSL-IMPLEMENTING-RES,
+  title        = {Resolution on the implementation of the Republic of Lithuania Law on Cyber Security},
+  author       = {{Vyriausybė LR}},
+  year         = {2024},
+  month        = nov,
+  day          = {12},
+  note         = {Recast aligned with {NIS2}},
+}
+
+@legislation{LT-GOV-RES-185,
+  title        = {Vyriausybės nutarimas Nr. 185 --- binding national post-quantum cryptography transition deadlines},
+  author       = {{Lietuvos Respublikos Vyriausybė}},
+  year         = {2026},
+  month        = mar,
+  day          = {25},
+  note         = {Aligned with LT-PQC-GUIDELINES milestones},
+}
+
+@misc{LT-NKSC-PQC-2026-12,
+  title        = {Reminder to essential entities on {PQC} transition deadlines (Government Resolution No. 185 obligations)},
+  author       = {{Nacionalinis kibernetinio saugumo centras}},
+  year         = {2026},
+  month        = dec,
+  day          = {5},
+}
+
+@online{LT-PQC-DECISION,
+  title   = {Government decision approving the national post-quantum cryptography transition direction},
+  author  = {{Vyriausybė LR}},
+  year    = {2026},
+  month   = mar,
+  url     = {https://nksc.lrv.lt/lt/naujienos/ilgalaikiam-saugumui-postkvantine-kriptografija-vyriausybe-patvirtino-krypti-O8A/},
+  urldate = {2027-01-01},
+  note    = {Announcement via {NKSC}},
+}
+
+@techreport{LT-PQC-GUIDELINES,
+  title       = {Perėjimo prie postkvantinės kriptografijos gairės (Post-Quantum Cryptography Transition Guidelines)},
+  author      = {{Krašto apsaugos ministerija}},
+  institution = {Ministry of National Defence of the Republic of Lithuania},
+  year        = {2026},
+  month       = feb,
+  day         = {17},
+  pages       = {38},
+  url         = {https://kam.lt/wp-content/uploads/2026/03/Perejimo-prie-PQC-gaires-006.pdf},
+}
+
+@techreport{LT-CRYPTO-INVENTORY-GAIRES,
+  title       = {Kriptografijos taikymo inventorizacijos gairės (Cryptography Inventory Guidelines)},
+  author      = {{Krašto apsaugos ministerija}},
+  institution = {Ministry of National Defence of the Republic of Lithuania},
+  year        = {2026},
+  month       = feb,
+  day         = {17},
+  pages       = {20},
+  url         = {https://kam.lt/wp-content/uploads/2026/03/Kriptografijos-taikymo-inventorizacijos-gaires.pdf},
+}
+
+@misc{LT-CRYPTO-INVENTORY-FORM,
+  title        = {Kriptografijos inventorizacijos forma (Cryptography inventory form, .xlsx template)},
+  author       = {{Krašto apsaugos ministerija}},
+  year         = {2026},
+  url          = {https://kam.lt/wp-content/uploads/2026/03/Priedas.-Kriptografijos-inventorizacijos-formafinal-.xlsx},
+}
+
+@online{LT-KAM-PQC-PORTAL,
+  title   = {Postkvantinė kriptografija --- portal \& contact (pqc@kam.lt)},
+  author  = {{Krašto apsaugos ministerija}},
+  year    = {2026},
+  url     = {https://kam.lt/postkvantine-kriptografija/},
+  urldate = {2027-01-01},
+}
+
+@online{LT-NKSC,
+  title   = {Nacionalinis kibernetinio saugumo centras prie {KAM} --- Pradžia},
+  author  = {{Nacionalinis kibernetinio saugumo centras}},
+  year    = {2026},
+  url     = {https://nksc.lrv.lt/lt/},
+  urldate = {2027-01-01},
+}
+
+% ---------------------------------------------------------------------------
+% 20.4 ETSI / CEN-CENELEC
+% ---------------------------------------------------------------------------
+
+@techreport{ETSI-TR-103-619,
+  title       = {{TR} 103 619 --- Migration strategies and recommendations to Quantum-Safe schemes},
+  author      = {{ETSI}},
+  institution = {ETSI},
+  year        = {2024},
+  type        = {ETSI Technical Report},
+  number      = {TR 103 619},
+  url         = {https://www.etsi.org/deliver/etsi_tr/103600_103699/103619/},
+  note        = {2024--2025},
+}
+
+@techreport{ETSI-TR-104-016,
+  title       = {{TR} 104 016 {V1.1.1} --- {CYBER}; Quantum-Safe Cryptography ({QSC}); A Repeatable Framework for Quantum-Safe Migrations},
+  author      = {{ETSI}},
+  institution = {ETSI},
+  year        = {2025},
+  type        = {ETSI Technical Report},
+  number      = {TR 104 016},
+  url         = {https://www.etsi.org/deliver/etsi_tr/104000_104099/104016/},
+}
+
+@techreport{ETSI-TS-119-996,
+  title       = {{TS} 119 996 --- Algorithm Agility Guidance for digital signatures and trust services},
+  author      = {{ETSI}},
+  institution = {ETSI},
+  year        = {2024},
+  type        = {ETSI Technical Specification},
+  number      = {TS 119 996},
+}
+
+@techreport{ETSI-TR-103-684,
+  title       = {{TR} 103 684 --- Algorithm Agility and Post-Quantum Cryptography},
+  author      = {{ETSI}},
+  institution = {ETSI},
+  type        = {ETSI Technical Report},
+  number      = {TR 103 684},
+}
+
+% ---------------------------------------------------------------------------
+% 20.5 Industry / community guidance
+% ---------------------------------------------------------------------------
+
+@techreport{TNO-PQC-HANDBOOK-2,
+  title       = {The {PQC} Migration Handbook (2nd edition)},
+  author      = {{TNO}},
+  institution = {TNO},
+  year        = {2024},
+  url         = {https://publications.tno.nl/publication/34643386/HuoiOh/TNO-2024-pqc-en.pdf},
+}
+
+@techreport{GRI-2024,
+  title       = {Quantum Threat Timeline Report 2024},
+  author      = {{Global Risk Institute}},
+  institution = {Global Risk Institute},
+  year        = {2024},
+  url         = {https://globalriskinstitute.org/publication/2024-quantum-threat-timeline-report/},
+}
+
+@techreport{GRI-2025,
+  title       = {Quantum Threat Timeline 2025: Executive Perspectives on Barriers to Action},
+  author      = {{Global Risk Institute}},
+  institution = {Global Risk Institute},
+  year        = {2025},
+  url         = {https://globalriskinstitute.org/publication/quantum-threat-timeline-2025-executive-perspectives-on-barriers-to-action/},
+}
+
+@online{IBM-ROADMAP-2025,
+  title   = {{IBM} Quantum Roadmap (2025 update --- Nighthawk, Loon, Kookaburra, Cockatoo, Starling)},
+  author  = {{IBM}},
+  year    = {2025},
+  url     = {https://www.ibm.com/roadmaps/quantum/2025/},
+  urldate = {2027-01-01},
+}
+
+@online{IBM-LOON-2025,
+  title   = {{IBM} delivers new quantum processors, software, and algorithm breakthroughs on path to advantage and fault tolerance},
+  author  = {{IBM}},
+  year    = {2025},
+  month   = nov,
+  day     = {12},
+  url     = {https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance},
+  urldate = {2027-01-01},
+}
+
+@online{OPENSSL-3.5,
+  title   = {{OpenSSL} 3.5.0 {LTS} Final Release --- native {ML-KEM}, {ML-DSA}, {SLH-DSA}},
+  author  = {{OpenSSL Project}},
+  year    = {2025},
+  month   = apr,
+  day     = {8},
+  url     = {https://openssl-library.org/post/2025-04-08-openssl-35-final-release/},
+  urldate = {2027-01-01},
+}
+
+@techreport{CEPS-2025,
+  title       = {Strengthening the {EU} transition to a quantum-safe world},
+  author      = {{CEPS Task Force}},
+  institution = {CEPS},
+  year        = {2025},
+  url         = {https://cdn.ceps.eu/2025/12/2025-12-Quantum-TF-report-formatted.pdf},
+}
+
+@online{EUROPOL-QSFF-2025,
+  title   = {Recommendations to European banks},
+  author  = {{Europol Quantum Safe Financial Forum}},
+  year    = {2025},
+  month   = feb,
+  day     = {7},
+  url     = {https://www.reuters.com/technology/cybersecurity/europol-body-banks-should-prepare-quantum-computer-risk-now-2025-02-07/},
+  urldate = {2027-01-01},
+  note    = {Reuters coverage},
+}
+
+@online{TOSHIBA-PQC-BRIDGE-2026,
+  title   = {Toshiba enables global connectivity for quantum-safe networks with {PQC} bridging solution},
+  author  = {{Toshiba Europe}},
+  year    = {2026},
+  month   = mar,
+  day     = {2},
+  url     = {https://www.toshiba.eu/quantum/news/toshiba-enables-global-connectivity-for-quantum-safe-networks-with-bridging-solution/},
+  urldate = {2027-01-01},
+  note    = {Integrates {PQC} with the Toshiba Key Distribution System to interlink geographically separated {QKD} networks},
+}
+
+% ---------------------------------------------------------------------------
+% 20.6 Peer-reviewed publications, 2025--2026
+% ---------------------------------------------------------------------------
+
+@article{KHAN-2025,
+  title   = {Post-Quantum Key Exchange and Subscriber Identity Encryption in {5G} Using {ML-KEM} (Kyber)},
+  author  = {Khan, Quynh M. and Purification, S. and Chang, Sang-Yoon},
+  journal = {Information},
+  year    = {2025},
+  volume  = {16},
+  number  = {7},
+  pages   = {617},
+  doi     = {10.3390/info16070617},
+}
+
+@article{NI-2025,
+  title   = {A Highly Hardware Efficient {ML-KEM} Accelerator with Optimised Architectural Layers},
+  author  = {Ni, Z. and Khalid, A. and Liu, W.},
+  journal = {ACM Transactions on Embedded Computing Systems},
+  year    = {2025},
+  volume  = {24},
+  number  = {2},
+  pages   = {1--24},
+  doi     = {10.1145/3708469},
+}
+
+@article{TOUFIK-2026,
+  title   = {Performance Analysis of {NIST} Standardized Post-Quantum Cryptography Algorithms in Resource-Constrained {IoT} Environments},
+  author  = {Toufik, D. M. and Khaiat, S. B.},
+  journal = {Springer Nature LLC},
+  year    = {2026},
+  doi     = {10.21203/rs.3.rs-8980683/v1},
+  note    = {Preprint},
+}
+
+@inproceedings{ABDULRAHMAN-2025,
+  title     = {Towards {ML-KEM} \& {ML-DSA} on {OpenTitan}},
+  author    = {Abdulrahman, A. and Oberhansl, F. and Pham, H. N. H.},
+  booktitle = {IEEE Symposium on Security and Privacy 2025},
+  year      = {2025},
+  pages     = {1--19},
+  doi       = {10.1109/sp61157.2025.00220},
+}
+
+@article{OLUSHOLA-2026,
+  title   = {Design and implementation of an authenticated post-quantum session protocol using {ML-KEM} (Kyber), {ML-DSA} (Dilithium), and {AES}-256-{GCM}},
+  author  = {Olushola, A. and Meenakshi, S. P.},
+  journal = {Frontiers in Physics},
+  year    = {2026},
+  volume  = {13},
+  doi     = {10.3389/fphy.2025.1723966},
+}
+
+@inproceedings{SETYOWATI-2025,
+  title     = {Performance Evaluation of Hybrid {TLS} with {ML-KEM}-768 for Post-Quantum Secure {MQTT} in Mobile {IIoT} Systems},
+  author    = {Setyowati, D. and Rimbawa, H. A. D. and Wadjdi, A. F.},
+  booktitle = {IEEE ICCED 2025},
+  year      = {2025},
+  pages     = {1--5},
+  doi       = {10.1109/icced68324.2025.11324853},
+}
+
+@inproceedings{AZARDERAKHSH-2025,
+  title     = {Integrating post-quantum cryptography ({PQC}) with quantum key distribution ({QKD}): performance, security, and practical challenges},
+  author    = {Azarderakhsh, Reza and Amiri Tehrani Zadeh, M. S.},
+  booktitle = {Proc. SPIE},
+  year      = {2025},
+  doi       = {10.1117/12.3055954},
+}
+
+@article{CHHETRI-2025,
+  title   = {Post-Quantum Cryptography and Quantum-Safe Security: A Comprehensive Survey},
+  author  = {Chhetri, G. and Somvanshi, S. and Hebli, P.},
+  journal = {arXiv},
+  year    = {2025},
+  doi     = {10.48550/arxiv.2510.10436},
+}
+
+@incollection{KARATSIOLIS-2025,
+  title     = {Public Key Linting for {ML-KEM} and {ML-DSA}},
+  author    = {Karatsiolis, E. and Kiefer, F. and Krämer, J.},
+  booktitle = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2025},
+  pages     = {337--362},
+  doi       = {10.1007/978-3-032-01806-9_18},
+}
+
+@misc{OLZAK-2026,
+  title        = {Building Crypto Agility for the Post-Quantum Transition},
+  author       = {Olzak, T.},
+  year         = {2026},
+  howpublished = {ResearchGate preprint},
+  doi          = {10.13140/rg.2.2.31999.88487},
+}
+
+@techreport{KUNTEGOWDA-2026,
+  title       = {Quantum Meets Agile: Crypto-Agility for a Post-Quantum World},
+  author      = {Kuntegowda, J.},
+  institution = {SAE},
+  year        = {2026},
+  type        = {SAE Technical Paper},
+  number      = {2026-28-0127},
+  doi         = {10.4271/2026-28-0127},
+}
+
+@article{JENA-2025,
+  title   = {The Quantum Security Deadline: Building Crypto-Agility Against `Harvest Now, Decrypt Later' Threats},
+  author  = {Jena, J.},
+  journal = {European Journal of Computer Science and Information Technology},
+  year    = {2025},
+  volume  = {13},
+  number  = {52},
+  pages   = {35--52},
+  doi     = {10.37745/ejcsit.2013/vol13n523552},
+}
+
+@article{CAMPBELL-2025,
+  title   = {Enterprise Migration to Post-Quantum Cryptography: Timeline Analysis and Strategic Frameworks},
+  author  = {Campbell, R.},
+  journal = {Computers},
+  year    = {2025},
+  volume  = {15},
+  number  = {1},
+  pages   = {9},
+  doi     = {10.3390/computers15010009},
+}
+
+@article{BLANCO-ROMERO-2026,
+  title   = {On the Practical Feasibility of Harvest-Now, Decrypt-Later Attacks},
+  author  = {Blanco-Romero, J. and Almenares Mendoza, F. and García Rubio, C.},
+  journal = {arXiv},
+  year    = {2026},
+  doi     = {10.48550/arxiv.2603.01091},
+}
+
+@article{KAGAI-2025,
+  title   = {Harvest-Now, Decrypt-Later: A Temporal Cybersecurity Risk in the Quantum Transition},
+  author  = {Kagai, F. and Branch, P. and But, J.},
+  journal = {Telecom},
+  year    = {2025},
+  volume  = {6},
+  number  = {4},
+  pages   = {100},
+  doi     = {10.3390/telecom6040100},
+}
+
+@techreport{MASCELLI-2025,
+  title       = {``Harvest Now Decrypt Later'': Examining Post-Quantum Cryptography and the Data Privacy Risks for Distributed Ledger Networks},
+  author      = {Mascelli, J. and Rodden, M.},
+  institution = {Federal Reserve},
+  year        = {2025},
+  type        = {Finance and Economics Discussion Series},
+  number      = {2025-093},
+  doi         = {10.17016/feds.2025.093},
+}
+
+@article{TOSUN-2025,
+  title   = {Non-Profiled Higher-Order Side-Channel Attacks against Lattice-Based Post-Quantum Cryptography},
+  author  = {Tosun, T. and Oswald, E. and Savaş, E.},
+  journal = {IACR Communications in Cryptology},
+  year    = {2025},
+  volume  = {2},
+  number  = {3},
+  doi     = {10.62056/a0txl8n4e},
+}
+
+@article{DOBIAS-2025,
+  title   = {Efficient unified architecture for post-quantum cryptography: combining Dilithium and Kyber},
+  author  = {Dobiáš, P. and Malina, L. and Hajný, J.},
+  journal = {PeerJ Computer Science},
+  year    = {2025},
+  volume  = {11},
+  pages   = {e2746},
+  doi     = {10.7717/peerj-cs.2746},
+}
+
+@inproceedings{SHRIVASTAVA-2025,
+  title     = {A Unified Hardware Accelerator for Fast Fourier Transform and Number Theoretic Transform},
+  author    = {Shrivastava, R. and Ratnala, C. P. and Puli, D. M.},
+  booktitle = {IEEE ICASSP 2025},
+  year      = {2025},
+  pages     = {1--5},
+  doi       = {10.1109/icassp49660.2025.10889132},
+}
+
+@article{GIDNEY-EKERA-2023,
+  title   = {How to factor 2048-bit {RSA} integers in 8 hours with 20 million noisy qubits},
+  author  = {Gidney, Craig and Ekerå, Martin},
+  journal = {Quantum},
+  year    = {2023},
+  volume  = {5},
+  pages   = {433},
+  doi     = {10.22331/q-2021-04-15-433},
+}

@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+
+      - name: Bash syntax check
+        run: |
+          for f in scripts/*.sh; do
+            bash -n "$f"
+          done
+
+      - name: Python unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Repository hygiene
+        run: python3 scripts/check_repo.py
+
+      - name: Build HTML handbook
+        run: python3 scripts/build_html.py --out _site
+
+      - name: Package artefacts
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME}"
+          tar -czf "parek-handbook-html-${VERSION}.tar.gz" -C _site .
+          tar -czf "parek-templates-${VERSION}.tar.gz" templates
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            parek-handbook-html-${{ github.ref_name }}.tar.gz
+            parek-templates-${{ github.ref_name }}.tar.gz
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

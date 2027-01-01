@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use the PAREK Framework, please cite it using the metadata in this file."
+type: software
+title: "PAREK Framework: Post-Quantum Cryptography Transition Handbook"
+version: 0.4.0
+date-released: 2027-01-01
+license: MIT
+repository-code: "https://github.com/Grigaliunas/parek-framework"
+url: "https://www.pqc.lt/"
+authors:
+  - family-names: Grigaliūnas
+    given-names: Šarūnas
+    affiliation: "Kaunas University of Technology"
+    website: "https://sarunasgrigaliunas.lt"
+keywords:
+  - post-quantum cryptography
+  - PQC
+  - crypto-agility
+  - CBOM
+  - QARS
+  - quantum-adjusted risk score
+  - cryptographic bill of materials
+  - EU cybersecurity
+  - NIS2
+  - Lithuania
+  - NKSC
+  - migration handbook
+  - ML-KEM
+  - ML-DSA

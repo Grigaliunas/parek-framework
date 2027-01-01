@@ -63,4 +63,6 @@ For Lithuania, **binding milestones** stem from **Government Resolution No. 185 
 
 By following PAREK, an organisation builds **crypto-agility**: inventories, risk scores and migration evidence that support compliance and supervisory dialogue. PAREK **recommends** controls and artefacts that **help map** to obligations under NIS2, DORA, the Cyber Resilience Act, eIDAS 2, GDPR and the Lithuanian Cyber Security Law `[EU-NIS2, EU-DORA, EU-CRA, EU-EIDAS-2, EU-GDPR, LT-CSL]` — but **only statutes, regulations and national implementing acts create binding legal duties**; meeting every recommendation is neither automatic compliance nor a substitute for entity-specific legal advice. Stakeholder trust is preserved through the transition window, including the long tail when classical and post-quantum primitives must coexist via hybrid deployments.
 
+For an objective comparison of PAREK against ETSI TR 104 016, the TNO PQC Migration Handbook, and NIST NCCoE SP 1800-38, see [docs/positioning.md](../docs/positioning.md). A Lithuanian practitioner summary is available in [docs/lt/README.md](../docs/lt/README.md).
+
 A consolidated reference list lives in §20.

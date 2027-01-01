@@ -2,7 +2,11 @@
 
 Welcome to the **PAREK Framework** repository. Here you will find the full Markdown source, assets and build tooling for the *PAREK Framework: EU Post-Quantum Cryptography Transition Handbook*.
 
+**Lietuviška santrauka praktikams →** [docs/lt/README.md](docs/lt/README.md) ([žodynėlis](docs/lt/zodynelis.md))
+
 *Companion bilingual portal & interactive toolset →* [**https://www.pqc.lt**](https://www.pqc.lt) ([English](https://www.pqc.lt/en/))\
+*How PAREK sits next to ETSI / TNO / NIST NCCoE →* [docs/positioning.md](docs/positioning.md)\
+*Cite this work →* [CITATION.cff](CITATION.cff) · [references/parek-references.bib](references/parek-references.bib)\
 *Contact →* [OpenPGP public key](https://keys.openpgp.org/vks/v1/by-fingerprint/C50563680363AC9BA62A988914EFFC0894F42364) (fingerprint `C505 6368 0363 AC9B A62A 9889 14EF FC08 94F4 2364`)
 
 ---
@@ -73,11 +77,15 @@ Below you’ll see the official ToC (gap-free numbering). Each bullet links to t
 ├── part1/                       # 05–07 (Foundations)
 ├── part2/                       # 08–12 (PAREK Lifecycle)
 ├── part3/                       # 13–20 (Enablers & Annexes)
+├── docs/                        # Positioning note + Lithuanian summary/glossary
 ├── assets/                      # Pandoc headers, diagrams
 ├── examples/                    # Worked PAREK profiles (SME + enterprise)
 ├── templates/                   # CBOM / inventory / QARS / control-evidence CSV
-├── scripts/                     # build-pdf.sh, setup.sh, qars_calc.py, check_repo.py
-├── tests/                       # Unit tests (QARS, CBOM, RACI, matrix)
+├── references/                  # BibTeX export of §20
+├── scripts/                     # PDF/HTML build, QARS, repo checks
+├── tests/                       # Unit tests (QARS, CBOM, RACI, P3 adoption)
+├── CITATION.cff / .zenodo.json  # Academic citation + Zenodo metadata
+├── CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md
 ├── LICENSE                      # MIT License
 └── README.md                    # You are here
 ```
@@ -110,6 +118,10 @@ $ ./scripts/build-pdf.sh
 $ ./scripts/qars_calc.py score \
     --shelf-life 10 --migration 2 \
     --sensitivity 0.5 --exposure 0.5 --compliance 0.2
+
+# Build the searchable static HTML handbook (stdlib only; writes _site/)
+$ python3 scripts/build_html.py
+# → _site/index.html  (+ search-index.json)
 ```
 
 Interactive calculators, bilingual guidance and downloadable templates are also available on [pqc.lt](https://www.pqc.lt/) / [pqc.lt/en](https://www.pqc.lt/en/).
@@ -118,12 +130,14 @@ Interactive calculators, bilingual guidance and downloadable templates are also 
 
 ## Contributing
 
+See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full workflow. Short version:
+
 1. **Fork** the repo & create a branch: `git checkout -b section-08-typos`.
 2. **Edit the Markdown file** in question.
-3. **Run** `python3 -m unittest discover -s tests -v` and `python3 scripts/check_repo.py` (and validate any CBOM JSON you touch) before pushing.
+3. **Run** `python3 -m unittest discover -s tests -v`, `python3 scripts/check_repo.py`, and `shellcheck scripts/*.sh` (and validate any CBOM JSON you touch) before pushing.
 4. **Submit a Pull Request** referencing the issue number (if any).
 
-Match existing chapter tone, keep citation IDs in `[ID]` form mapped to `part3/20-references.md`, and prefer ASCII hyphens in paths and code samples.
+Match existing chapter tone, keep citation IDs in `[ID]` form mapped to `part3/20-references.md`, and prefer ASCII hyphens in paths and code samples. Security-sensitive reports: **[SECURITY.md](SECURITY.md)**.
 
 ---
 

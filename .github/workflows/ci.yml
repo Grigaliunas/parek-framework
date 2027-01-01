@@ -27,3 +27,6 @@ jobs:
 
       - name: Repository hygiene
         run: python3 scripts/check_repo.py
+
+      - name: Build HTML handbook
+        run: python3 scripts/build_html.py --out /tmp/parek-site
