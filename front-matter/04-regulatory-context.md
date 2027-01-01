@@ -1,7 +1,7 @@
 ---
 title: "4 Regulatory & Strategic Context"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -100,6 +100,10 @@ For Lithuanian organisations, PAREK **helps map technical work and evidence** to
 - **GDPR Article 32** state-of-the-art protection of personal data `[EU-GDPR]`.
 - **Lithuanian Cyber Security Law (XII-1428)** risk-management measures, with cryptography as an explicit control `[LT-CSL]`.
 - **Government Resolution No. 185** PQC milestones (2027-05-01 / 2031-01-01 / 2036-01-01) `[LT-GOV-RES-185]`, operationalised via KAM/NKSC guidance.
+
+### 4.4.1 Control-to-evidence matrix
+
+Use `templates/control-evidence-matrix.csv` to separate **binding legal obligations** (Resolution No. 185, NIS2, DORA, CRA SBOM) from **PAREK best-practice** controls (CBOM extension, quality gates G1–G4, QARS). Each row lists the evidence artefact auditors should request and the PAREK stage that produces it. See also §18 template catalogue.
 
 ## 4.5 What changes for the organisation
 

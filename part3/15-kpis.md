@@ -1,7 +1,7 @@
 ---
 title: "15 KPIs & Reporting Dashboard"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -39,7 +39,7 @@ This chapter lists core Tier 1 and Tier 2 KPIs.  Tactical metrics are document
 | KPI ID   | Stage link | Metric (EU aligned)                                | Calculation / data source                    | Target         | Alert threshold      | Reg. mapping       |
 | -------- | ---------- | -------------------------------------------------- | -------------------------------------------- | -------------- | -------------------- | ------------------ |
 | **P‑1**  | P          | CBOM coverage                                      | `#assets with valid CBOM / #assets in scope` | ≥ 98 %         | < 95 %               | CRA Arts 13–14 (SBOM); CBOM PAREK extension |
-| **A‑1**  | A          | High‑risk assets (QARS ≥ 0.65) remaining           | Count from `risk_registry.csv`               | → 0 by 2029‑Q4 | > Baseline trendline | NIS 2 Art 21       |
+| **A‑1**  | A          | High‑risk assets (QARS ≥ 0.65) remaining           | Count from `risk_registry.csv`               | → 0 by **2031‑01‑01** (LT binding) | > Baseline trendline | NIS 2 Art 21       |
 | **R‑1**  | R          | Schedule variance                                  | `planned finish – actual` (days)             | ± 0–10 days    | > 15 days            | Programme governance; DORA Art. 9 ICT risk |
 | **E‑1**  | E          | PQC handshake success rate                         | Envoy / Prometheus metric                    | ≥ 99.9 %       | < 99.5 %             | NIS CSIRT guidance |
 | **E‑2**  | E          | Median handshake latency delta                     | `PQC_latency – baseline_latency`             | ≤ +5 ms        | > +10 ms             | ENISA perf. rec.   |

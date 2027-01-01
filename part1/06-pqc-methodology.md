@@ -1,7 +1,7 @@
 ---
 title: "6 PQC Methodology"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -111,7 +111,8 @@ Defaults: `T_threat = 12` years, `T_buffer = 3` years; weights **0.30 / 0.20 / 0
 * **ML-DSA signatures for code signing and X.509** — larger certificates (~3–4 kB) but acceptable for CI/CD.
 * **SLH-DSA for long-life artefacts (firmware, legal archives)** — stateless hash-based design with minimal cryptanalysis uncertainty.
 * **FN-DSA for root/intermediate CAs** (once FIPS 206 is final) — compact signatures suit infrequent, high-stakes signing.
-* **Double-wrap archives** — encrypt once with AES-256-GCM, then wrap the symmetric key via ML-KEM (with HQC as a longer-term contingency).
+* **Double-wrap archives** — encrypt payload with AES-256-GCM (or AEAD); use ML-KEM (or hybrid KEM) only for **key transport**: run a KDF (e.g. HKDF) on the shared secret, then **AES-KW** or AEAD key wrapping for the content key — **not** direct ML-KEM encryption of application data. HQC remains a longer-term KEM contingency.
+* **Hybrid transition** — prefer **composite / hybrid** mechanisms per ECCG *Agreed Cryptographic Mechanisms v3.0* and IETF profiles (`X25519MLKEM768`, nested signatures). **Classical algorithms remain permitted inside approved hybrid schemes** during transition; standalone classical-only public-key use is what deprecation policy targets.
 
 **Change-control safeguards.** Each rollout includes a cryptographic *canary test*, real-time telemetry on handshake success rates, and a rollback plan tied to traffic shadowing.
 
@@ -121,7 +122,7 @@ Defaults: `T_threat = 12` years, `T_buffer = 3` years; weights **0.30 / 0.20 / 0
 
 **Controls.**
 
-* **Continuous CBOM scanning** — weekly delta scans detect drift; policy engines flag any newly imported RSA/ECC library versions.
+* **Continuous CBOM scanning** — tiered delta scans per §8.7 (hourly / nightly / weekly by criticality); policy engines flag any newly imported RSA/ECC library versions outside approved hybrids.
 * **Policy attestation via CycloneDX Attestations** — suppliers attach machine-readable claims linking binaries to NIST/FIPS conformity.
 * **Crypto-agility playbooks** — algorithm-independent keystores, versioned protocol negotiation, feature flags `[NIST-CSWP-39]`.
 * **Metric suite** — Mean Time To Remediate Weak Crypto (MTTR-C), % assets with valid CBOM, % PQC certificates in production. Feeds NIS2 supervisory reporting and Lithuanian NKSC oversight.

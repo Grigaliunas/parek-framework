@@ -1,7 +1,7 @@
 ---
 title: "9 A – Assessment of Quantum Risk"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -17,7 +17,7 @@ Cryptographic migration budgets are finite, systems are heterogeneous, and CRQC 
 
 | Input                                 | Source                   | Refresh cadence |
 | ------------------------------------- | ------------------------ | --------------- |
-| Cryptography Bill of Materials (CBOM) | Stage P (§8)             | Nightly         |
+| Cryptography Bill of Materials (CBOM) | Stage P (§8)             | Tiered cadence (§8.7) |
 | Lithuanian inventory taxonomy         | `[LT-CRYPTO-INVENTORY-FORM]` | At inventory refresh (≤ 36 months) |
 | Data-classification registry          | GDPR / NIS2 policy owners | Quarterly       |
 | CRQC threat horizon (`T_threat`)      | §5 + `[GRI-2024, GRI-2025, IBM-ROADMAP-2025]` | Annual + ad hoc |
@@ -71,7 +71,7 @@ This override is what regulators and auditors will look for first under NKSC ove
 
 ## 9.4 Data-collection pipeline
 
-1. **Ingest** — nightly ETL job pulls CBOM JSON, joins CMDB IDs, merges data-classification tags and the LT inventory mapping.
+1. **Ingest** — ETL pulls CBOM JSON on the **tiered cadence in §8.7** (nightly minimum for high/essential systems; hourly for critical internet-facing); joins CMDB IDs, merges data-classification tags and the LT inventory mapping.
 2. **Enrich** — scrape CVE feeds (NVD) to calculate Exposure Surface Index for IP addresses/certs.
 3. **Estimate** — dev-ops provides story-point-based migration effort which converts to months via team velocity; long durations (> 8 yrs) trigger LT criterion 55.4.5.
 4. **Compute** — Python microservice (`scripts/qars_calc.py`) applies the formula, clamping, and the post-score LT floor; outputs per-asset records to Postgres and Grafana.
@@ -89,9 +89,9 @@ Default dashboards include:
 
 Grafana JSON for these panels is stored under `assets/grafana/qars_dash.json`.
 
-## 9.6 Quality gate G2 — QARS sign-off
+## 9.6 Quality gate G2 — QARS sign-off (Stage A → R)
 
-Before Stage R can commence, the CISO (or delegate, plus the NKSC liaison for Lithuanian essential entities) must approve:
+Canonical definition: §7.7 (not a pilot go-live gate). Before Stage R can commence, the CISO (or delegate, plus the NKSC liaison for Lithuanian essential entities) must approve:
 
 1. **Coverage** — ≥ 90 % of in-scope assets have non-null QARS.
 2. **Accuracy** — sample audit (10 %) shows < 5 % variance between estimated and observed parameters.
@@ -118,7 +118,7 @@ Supplier CBOMs (Tier 1 & 2) receive QARS as well. Additional factor `Supplier_Ma
 
 ## 9.9 Common pitfalls & mitigations
 
-1. **Stale data** — automate nightly refresh; raise alert if CBOM timestamp > 7 days.
+1. **Stale data** — automate refresh on the §8.7 tiered cadence; raise alert if CBOM timestamp > 7 days.
 2. **Weight gaming** — lock weights quarter-by-quarter; require Steering approval for changes.
 3. **False precision** — present score bands (high/med/low) to execs, not raw decimals.
 4. **Blind spots** — add an "Unknown" category and track a reduction KPI.

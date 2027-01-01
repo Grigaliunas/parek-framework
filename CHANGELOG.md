@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4 — 2027-01-01
+
+P2 methodology, tooling, CI, and CBOM hotfix package:
+
+- Hotfix CycloneDX CBOM examples: `cipherSuites` objects, explicit `X25519MLKEM768`, non-self-referential SBOM BOM-Link.
+- Unify **quality gates G1–G4** across §7, §8, §10, §11 (inventory readiness with urgent-asset exception; QARS sign-off for G2; production/migration readiness for G3; governance loop closure for G4).
+- Reconcile **KPI IDs** with §15 (P-1, K-1, K-2, SC-1; LT-1/LT-2/LT-3); fix **A-1** zero high-risk target to **2031-01-01**.
+- Introduce **tiered CBOM scanning** cadence (hourly / nightly / weekly / 36-month re-lock) in §6.4.6, §8.7, §9.4, §12.5.
+- Supply-chain §13: aligned contractual milestones, hybrid classical-in-transition, distinct BOM-Link UUID, ingest security controls, formal ACM **change-control** (no auto contract refresh).
+- Technical depth: ML-KEM key transport via KDF + AES-KW/AEAD; rollback risk acceptance; OpenSSL **3.5+** LTS; reference architecture TLS edge and nested-signature verification rules.
+- Fix RACI rows so every artefact has exactly one **A**.
+- Added `examples/worked-example.md` and `templates/control-evidence-matrix.csv`; README examples section.
+- Hardened `scripts/build-pdf.sh` and `scripts/setup.sh`; added `scripts/check_repo.py` and GitHub Actions CI.
+- Review follow-up: Bash 3.2-safe PDF build, Linux setup pins official Pandoc **3.1.8** with matching pandoc-crossref **v0.3.17.0** (SHA-256 verified) instead of distro Pandoc, `\fvset` Highlighting wrap without redefining the environment, and per-script `bash -n` in CI.
+
 ## 0.3 — 2027-01-01
 
 P1 alignment and errata package:

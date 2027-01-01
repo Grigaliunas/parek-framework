@@ -1,7 +1,7 @@
 ---
 title: "8 P – Post-Quantum Asset & Algorithm Inventory"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -19,7 +19,7 @@ Lithuanian essential and important cybersecurity subjects must additionally prod
 
 | Step | Action                         | Tool / Source           | Output |
 | ---- | ------------------------------ | ----------------------- | ------ |
-| 1    | Binary & source code scan      | `oqs-scanner`, regex, vendor SBOMs, `NIST-SP-1800-38C` discovery patterns | Algorithm list |
+| 1    | Binary & source code scan      | Open-source cryptography discovery scanner (e.g. OQS ecosystem tools), regex, vendor SBOMs, `NIST-SP-1800-38C` discovery patterns | Algorithm list |
 | 2    | Network traffic sampling       | Zeek, Wireshark, Suricata | Cipher-suite map |
 | 3    | Certificate inventory          | CT logs, PKI DB         | x509 dump |
 | 4    | Supplier CBOM ingest           | API / S3 / email (§13)  | External JSON |
@@ -43,14 +43,17 @@ Run steps 1–4 in parallel; perform step 5 only if coverage < 95 %; step 6 is m
 
 Fields 7–9 mirror the Lithuanian `[LT-CRYPTO-INVENTORY-GAIRES]` taxonomy and are mandatory for entities subject to NKSC oversight. Tabular exports may start from `templates/inventory-template.csv` before CBOM normalisation.
 
-## 8.4 Quality gate G1 (inventory lock)
+## 8.4 Quality gate G1 — Inventory readiness (Stage P → A)
 
-- **Metric** — % assets with valid CBOM ≥ 95 %.
-- **Owner** — Asset-Inventory Lead.
+Canonical definition: §7.7. Summary for Stage P:
+
+- **Metric** — % in-scope assets with valid CBOM ≥ **95 %** (catalogue target **P-1** ≥ 98 % in steady state, §15).
+- **Owner** — **CISO** (or Asset-Inventory Lead under CISO).
 - **Tool** — Grafana dashboard `CBOM-coverage`.
+- **Exception** — assets meeting **LT high-risk criteria** or flagged as **QARS triage candidates** may proceed to Stage A before programme-wide 95 % coverage; track residual gaps in the gap register and CAPA until P-1 targets are met.
 - **LT compliance** — for essential and important cybersecurity subjects, the inventory must be locked **before 2027-05-01** per `[LT-GOV-RES-185]` and `[LT-PQC-GUIDELINES]`, then re-locked at least every 36 months thereafter `[LT-CRYPTO-INVENTORY-GAIRES]`.
 
-If coverage < 95 %, raise a Corrective Action Plan and block Stage A.
+If coverage < 95 % **and** no G1 exception applies, raise a Corrective Action Plan and defer bulk Stage A entry.
 
 ## 8.5 Outputs
 
@@ -69,6 +72,17 @@ If coverage < 95 %, raise a Corrective Action Plan and block Stage A.
 5. **Legacy CBOM shapes** — migrate off non-standard `type="cryptography"` blobs to official `cryptographic-asset` entries.
 6. **Hidden third-party crypto** — bundled libraries inside SaaS; require SBOM–CBOM cross-reference (§13).
 
-## 8.7 Next steps
+## 8.7 Tiered CBOM scanning cadence
 
-Once G1 is passed, hand off the consolidated CBOM set to Stage A for QARS calculation. Retain automated nightly scans to catch drift, and schedule the next mandatory full inventory refresh under `[LT-CRYPTO-INVENTORY-GAIRES]` and `[LT-GOV-RES-185]`.
+Use one tiered model everywhere inventory drift is monitored (§6.4.6, §9.4, §12.5):
+
+| Tier | Scope (examples) | Delta / drift check | Notes |
+| ---- | ---------------- | ------------------- | ----- |
+| **Critical / Tier-1 & internet-facing** | Public APIs, payment edges, national ID interfaces | **Hourly** CBOM delta / policy drift | Feeds K-1 alerting |
+| **High / essential systems** | Core business platforms, regulated workloads | **Nightly** refresh | Aligns with QARS ETL in §9.4 |
+| **Standard estate** | Remaining in-scope assets | **Weekly** full delta scan | Default for bulk CMDB |
+| **Full inventory re-lock** | Entire programme scope | **≤ 36 months** (LT) and after major estate changes | Mandatory LT/NKSC cycle |
+
+## 8.8 Next steps
+
+Once G1 is satisfied (including approved exceptions), hand off the consolidated CBOM set to Stage A for QARS calculation. Apply the tiered cadence in §8.7, and schedule the next mandatory full inventory re-lock under `[LT-CRYPTO-INVENTORY-GAIRES]` and `[LT-GOV-RES-185]`.

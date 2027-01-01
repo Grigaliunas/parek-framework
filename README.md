@@ -74,14 +74,21 @@ Below you’ll see the official ToC (gap-free numbering). Each bullet links to t
 ├── part2/                       # 08–12 (PAREK Lifecycle)
 ├── part3/                       # 13–20 (Enablers & Annexes)
 ├── assets/                      # Pandoc headers, diagrams
-├── templates/                   # Core starter CBOM / inventory / QARS CSV
-├── scripts/                     # build-pdf.sh, setup.sh, qars_calc.py
-├── tests/                       # Unit tests (QARS)
+├── examples/                    # Worked PAREK profiles (SME + enterprise)
+├── templates/                   # CBOM / inventory / QARS / control-evidence CSV
+├── scripts/                     # build-pdf.sh, setup.sh, qars_calc.py, check_repo.py
+├── tests/                       # Unit tests (QARS, CBOM, RACI, matrix)
 ├── LICENSE                      # MIT License
 └── README.md                    # You are here
 ```
 
 > **Heads-up**  Each Markdown file starts with YAML front-matter (title, authors, revision date) so we can auto-populate Document Control tables.
+
+---
+
+## Examples
+
+End-to-end **SME/municipality** and **enterprise** narratives (lightweight CSV + `qars_calc.py` vs full programme stack): [examples/worked-example.md](examples/worked-example.md).
 
 ---
 
@@ -113,7 +120,7 @@ Interactive calculators, bilingual guidance and downloadable templates are also 
 
 1. **Fork** the repo & create a branch: `git checkout -b section-08-typos`.
 2. **Edit the Markdown file** in question.
-3. **Run** `python3 -m unittest discover -s tests -v` (and validate any CBOM JSON you touch) before pushing.
+3. **Run** `python3 -m unittest discover -s tests -v` and `python3 scripts/check_repo.py` (and validate any CBOM JSON you touch) before pushing.
 4. **Submit a Pull Request** referencing the issue number (if any).
 
 Match existing chapter tone, keep citation IDs in `[ID]` form mapped to `part3/20-references.md`, and prefer ASCII hyphens in paths and code samples.

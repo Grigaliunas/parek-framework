@@ -1,7 +1,7 @@
 ---
 title: "7 Framework Overview"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -31,7 +31,7 @@ date: 2027-01-01
 
 ### 7.2.2  **A – Assessment of Quantum Risk**
 
-*Goal* – compute a **Quantum‑Adjusted Risk Score (QARS)** for each asset by blending data shelf‑life, migration effort and CRQC timeline inputs. High‑risk items graduate to Stage R while low‑risk items loop back for periodic re‑assessment.
+*Goal* – compute a **Quantum‑Adjusted Risk Score (QARS)** for each asset by blending data shelf‑life, migration effort and CRQC timeline inputs. **High‑risk** items are prioritised first for Stage R slots; **medium‑ and low‑risk** items also enter Stage R roadmapping (later waves and periodic re‑assessment cadence) rather than being excluded from migration planning.
 
 ### 7.2.3  **R – Road‑mapping & Readiness Planning**
 
@@ -89,23 +89,25 @@ Supplier CBOMs are imported into Stage P; supplier roadmaps and compliance clau
 
 ## 7.7  Quality gates & escalation paths
 
-```
-[Gate G1] CBOM coverage ≥ 95 % —► proceed to Stage A  | else: raise Inventory CAPA
-[Gate G2] QARS sign-off by CISO —► proceed to Stage R  | else: re-score anomalies
-[Gate G3] Budget approval —► proceed to Stage E        | else: escalate to CFO
-[Gate G4] KPI trend green 3 months —► close loop       | else: open incident review
-```
+Programme quality gates G1–G4 are defined once here and reused in Stages P, A, R, E and K (see also §8.4, §9.6, §10.8, §11.7).
 
-Each gate has an *owner*, *entry criteria* and *exit criteria*, ensuring accountability.
+| Gate | Stage transition | Definition | Owner | If not met |
+| ---- | ---------------- | ---------- | ----- | ---------- |
+| **G1 — Inventory readiness** | P → A | Programme-level CBOM coverage target **≥ 95 %**. **Exception:** known urgent/high-risk assets (LT high-risk criteria or QARS triage candidates) **may** enter Stage A risk assessment immediately without waiting for global 95 % coverage; remaining coverage is tracked via the gap register / CAPA. | CISO (or Asset-Inventory Lead under CISO) | Inventory CAPA; block bulk Stage A only where exception does not apply |
+| **G2 — QARS sign-off** | A → R | CISO signs off the QARS registry / risk heatmap; anomalies re-scored. (Not a pilot go-live gate.) | CISO (+ NKSC liaison for LT essential entities) | Re-score; pause roadmap until sign-off |
+| **G3 — Production / migration readiness** | R → E | Budget approval **plus** production-readiness evidence (tests, validated rollback, supplier HSM certificates as applicable). | CISO (security), CIO (availability), CFO (budget) | Escalate to Steering Committee / CFO |
+| **G4 — Governance loop closure** | K (loop) | KPI trend green for **3 consecutive months**, **or** programme-closure attestation when closing a wave; Board informed; CISO/CGO operational. | CGO with CISO | Open incident review; extend programme oversight |
+
+Each gate has documented entry and exit criteria in the stage chapters above.
 
 
 ## 7.8  Toolchain reference stack
 
 | Stage | Open‑source baseline tools              | Commercial alternatives             |
 | ----- | --------------------------------------- | ----------------------------------- |
-| P     | **oqs‑scanner**, `cyclonedx‑python‑lib` | Venafi TLS Protect, Fortanix DSM    |
-| A     | `pandas + risk‑calc.py`                 | RSA Archer, ServiceNow VRM          |
-| R     | `ganttlab`, GitLab Road‑maps            | Atlassian Advanced Roadmaps         |
+| P     | Open-source binary cryptography discovery scanner (e.g. tools from the [Open Quantum Safe](https://openquantumsafe.org/) ecosystem), `cyclonedx-python-lib` | Venafi TLS Protect, Fortanix DSM    |
+| A     | `pandas` + `scripts/qars_calc.py`       | RSA Archer, ServiceNow VRM          |
+| R     | Open-source roadmap / Gantt planner, GitLab Roadmaps | Atlassian Advanced Roadmaps         |
 | E     | `openssl‑oqs`, QEMU testbed             | Entrust nShield, Thales CipherTrust |
 | K     | Grafana, Prometheus                     | Splunk ES, Elastic SIEM             |
 
@@ -127,6 +129,7 @@ Stage K owns the maturity assessment and reports progression each quarter.
 
 ## 7.10  Next steps for readers
 
+- **Practitioners** – walk through [examples/worked-example.md](../examples/worked-example.md) (SME/municipality and enterprise profiles).
 - **Architects** – dive into §8–12 for deep‑dive guidance per stage; cross‑reference §16 for reference architectures.
 - **Project managers** – reference §10 for detailed timelines (EU 2026/2030/2035 + LT 2027‑05‑01 / 2031‑01‑01 / 2036‑01‑01) and resource models.
 - **Suppliers** – jump to §13 for contract clauses, CBOM spec requirements and the *PQC‑ready* procurement principle from `[LT-PQC-GUIDELINES, §3.2.6]`.

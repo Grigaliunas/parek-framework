@@ -1,7 +1,7 @@
 ---
 title: "10 R – Road-mapping & Readiness Planning"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -173,12 +173,14 @@ All deliverables version via Git (for content) and SharePoint/Confluence (for pr
 
 ## 10.8 Quality gates & KPIs
 
-| Gate | Artefacts required | Approver | KPI trigger |
-|------|--------------------|----------|-------------|
-| **G1 — Inventory lock** | CBOM freeze, gap register, LT inventory mapping | CISO (+ NKSC liaison) | < 95 % asset coverage |
-| **G2 — Pilot go-live** | Run-book, rollback plan, test report | Head of Ops | Error rate > 0.1 % |
-| **G3 — High-risk cut-over** | External audit attestation; LT 55.4.x override list closed | Regulator liaison | Audit finding severity > medium |
-| **G4 — Programme closure** | Lessons-learned report, metrics dashboard, PQC-only attestation | Board | MTTR-C > 30 days |
+Quality gates match §7.7 (do not use alternate labels such as “pilot go-live” for G2).
+
+| Gate | Artefacts required | Approver | KPI / trigger |
+|------|--------------------|----------|---------------|
+| **G1 — Inventory readiness (P → A)** | CBOM baseline, gap register, LT inventory mapping; CAPA for coverage gaps | CISO (Asset-Inventory Lead) (+ NKSC liaison) | **P-1** < 95 % without approved exception |
+| **G2 — QARS sign-off (A → R)** | Signed QARS registry / heatmap; anomaly re-score log | CISO | **A-1** burndown off trend; coverage < 90 % scored |
+| **G3 — Production / migration readiness (R → E)** | Budget approval; test report; validated rollback; supplier HSM certs as applicable | CISO, CIO, CFO | **R-1** slip > 15 days; migration gate blocked |
+| **G4 — Governance loop closure (K)** | KPI trend green 3 months **or** wave-closure attestation; board pack | CGO / CISO; Board informed | **K-2** MTTR-C breach; sustained **K-1** > 0 |
 
 KPIs track *Predictability* (variance vs. baseline), *Quality* (defects, CVEs), and *Crypto-compliance* (% PQC certs).
 

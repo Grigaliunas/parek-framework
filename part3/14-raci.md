@@ -1,7 +1,7 @@
 ---
 title: "14 Roles, Responsibilities & RACI"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -44,16 +44,16 @@ An individual or group may hold multiple codes but each task must have **exactly
 | — Gap register                            | I   | A    | C   | I   | R   | —   | I   | C   | R     | C   |
 | **A – Quantum Risk Assessment**           | I   | A    | C   | C   | R   | C   | I   | C   | —     | C   |
 | — QARS model weights                      | I   | A    | C   | C   | R   | C   | —   | C   | —     | I   |
-| **R – Road‑map & Readiness**              | A   | C    | A   | A   | C   | —   | C   | R   | C     | I   |
-| — Budget baseline                         | A   | C    | C   | A   | C   | —   | —   | R   | —     | I   |
+| **R – Road‑map & Readiness**              | A   | C    | C   | C   | C   | —   | C   | R   | C     | I   |
+| — Budget baseline                         | C   | C    | C   | A   | C   | —   | —   | R   | —     | I   |
 | — Supplier alignment plan                 | I   | C    | C   | C   | C   | —   | A   | R   | —     | R   |
-| **E – Execution & Migration**             | I   | A    | A   | I   | C   | C   | I   | C   | R     | R   |
+| **E – Execution & Migration**             | I   | A    | C   | I   | C   | C   | I   | C   | R     | R   |
 | — Pilot roll‑out                          | I   | C    | A   | I   | C   | C   | I   | C   | R     | R   |
-| — Rollback execution                      | I   | A    | A   | I   | —   | —   | I   | C   | R     | R   |
-| **K – Key Governance & Improvement**      | I   | A    | C   | C   | R   | A   | C   | I   | C     | C   |
+| — Rollback execution                      | I   | A    | C   | I   | —   | —   | I   | C   | R     | R   |
+| **K – Key Governance & Improvement**      | I   | A    | C   | C   | R   | C   | C   | I   | C     | C   |
 | — KPI dashboard (K‑1 → K‑5)               | I   | A    | C   | C   | R   | C   | C   | I   | C     | I   |
 | — Policy CP‑01 revision                   | I   | C    | C   | I   | A   | R   | I   | I   | —     | C   |
-| **Quality gates (G1‑G4)**                 | A   | A    | A   | C   | R   | C   | I   | R   | C     | I   |
+| **Quality gates (G1‑G4)**                 | A   | C    | C   | C   | R   | C   | I   | R   | C     | I   |
 
 Legend: **R = Responsible, A = Accountable, C = Consulted, I = Informed**.
 
@@ -71,7 +71,7 @@ Outputs feed Document Control and Stage K dashboards.
 
 ## 14.5  EU regulatory mapping
 - **NIS 2 Art. 20** – Board is *Accountable* for cybersecurity risk management → BoD holds **A** for quality gates.
-- **DORA (EU 2022/2554) Art. 9** – ICT risk management → CIO shares **A** in Stages R and E.
+- **DORA (EU 2022/2554) Art. 9** – ICT risk management → CIO is **C** on Stages R and E; BoD holds **A** for Stage R and CISO holds **A** for Stage E per the matrix.
 - **GDPR Art. 32** – Security of processing → CISO ensures encryption strength (**A** in A, E, K).
 - **CRA (Reg. (EU) 2024/2847) Arts. 13–14 / Annex I** – Manufacturer and supplier obligations (including SBOM and vulnerability handling) → SCB assigns **A** to supplier compliance artefacts.
 

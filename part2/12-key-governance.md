@@ -1,7 +1,7 @@
 ---
 title: "12 K – Key-Governance & Continuous Improvement"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -41,20 +41,20 @@ Policies are version-controlled in Git (`/policy/*`) and published to the intran
 
 | KPI ID | Metric                                           | Target | Reg. linkage |
 | ------ | ------------------------------------------------ | ------ | ------------ |
-| **K-1** | % Assets with valid CBOM (< 24 h old)            | ≥ 98 % | CRA Art. 13/Annex I `[EU-CRA]` |
-| **K-2** | Unsupported algorithm instances detected         | 0      | NIS2 Art. 21 `[EU-NIS2]` |
-| **K-3** | Mean Time to Remediate Crypto (MTTR-C)           | ≤ 30 days high-risk; ≤ 90 days medium | DORA RTS `[EU-DORA]` |
-| **K-4** | % Supplier attestations received on time         | ≥ 95 % | CRA Art. 13–14 `[EU-CRA]` |
+| **P-1** | % Assets with valid CBOM (catalogue; §15)        | ≥ 98 % | CRA Art. 13/Annex I (SBOM); CBOM = PAREK extension |
+| **K-1** | Unsupported algorithm instances detected         | 0      | NIS2 Art. 21 `[EU-NIS2]` |
+| **K-2** | Mean Time to Remediate Crypto (MTTR-C) — high-risk | ≤ 30 days; ≤ 90 days medium | DORA RTS `[EU-DORA]` |
+| **SC-1** | % Suppliers with on-time CBOM and attestation    | ≥ 95 % | CRA Art. 13–14 `[EU-CRA]` |
 | **K-5** | Annual crypto penetration test coverage          | 100 % Tier-1, 80 % Tier-2 | EBA ICT guidelines |
-| **K-6** | % LT essential systems with current LT inventory | 100 % by 2027-05-01 | `[LT-GOV-RES-185]` |
-| **K-7** | % LT high-risk systems running PQC/hybrid        | 100 % by 2031-01-01 | `[LT-GOV-RES-185]` |
-| **K-8** | % LT systems on PQC-only                         | 100 % by 2036-01-01 | `[LT-GOV-RES-185]` |
+| **LT-1** | % LT essential systems with current LT inventory | 100 % by 2027-05-01 | `[LT-GOV-RES-185]` |
+| **LT-2** | % LT high-risk systems running PQC/hybrid        | 100 % by 2031-01-01 | `[LT-GOV-RES-185]` |
+| **LT-3** | % LT systems on PQC-only                         | 100 % by 2036-01-01 | `[LT-GOV-RES-185]` |
 
 All KPIs surface in Grafana dashboard `PQC › Governance › EU+LT Metrics` and feed quarterly NIS2 / NKSC reports.
 
 ## 12.5 Continuous CBOM scanning
 
-A **CBOM Delta Scanner** (Rust microservice) polls the CBOM graph database hourly, compares it with the last approved baseline and flags:
+Apply the **tiered cadence** in §8.7 (critical/Tier-1 internet-facing: hourly; high/essential: nightly; standard estate: weekly; full re-lock ≤ 36 months). A **CBOM Delta Scanner** (Rust microservice or equivalent) compares each tier against the last approved baseline and flags:
 
 - **Additions** — new algorithms or keys not in policy.
 - **Deletions** — removed assets (possible shadow IT).
@@ -62,7 +62,7 @@ A **CBOM Delta Scanner** (Rust microservice) polls the CBOM graph database hourl
 
 Alerts integrate with ServiceNow (CIRF module). False positives must be closed within 72 h. All deltas export to `assets/reports/cbom-delta-YYYY-MM-DD.csv` for audit evidence.
 
-**CRA note:** Annex I machine-readable **SBOM** obligations under `[EU-CRA]` cover software composition broadly; a **CBOM** is the cryptography-specific bill of materials (CycloneDX `cryptographic-asset` / `cryptoProperties`, §8). Maintain both where the product is in CRA scope — SBOM for deliverable inventory, CBOM for algorithm/key governance and PAREK KPI K-1.
+**CRA note:** Annex I machine-readable **SBOM** obligations under `[EU-CRA]` cover software composition broadly; a **CBOM** is the cryptography-specific bill of materials (CycloneDX `cryptographic-asset` / `cryptoProperties`, §8). Maintain both where the product is in CRA scope — SBOM for deliverable inventory, CBOM for algorithm/key governance and PAREK KPI **P-1** (coverage).
 
 ## 12.6 Algorithm lifecycle management
 
@@ -111,7 +111,8 @@ Audit findings tracked in Jira project `AUDIT-PQC`; remediation owned by CGO.
 
 ## 12.9 Integration with other PAREK stages
 
-- **From Stage E** — deployment telemetry populates KPIs K-1 to K-3.
+- **From Stage E** — deployment telemetry populates **E-1** / **E-2** and informs **K-1** / **K-2**.
+- **From Stage P** — CBOM coverage feeds **P-1**.
 - **To Stage P** — CBOM deltas feed new asset discovery.
 - **To Stage R** — maturity scores influence roadmap reprioritisation.
 - **With Stage A** — incident metrics adjust Exposure Surface Index for QARS re-runs.
