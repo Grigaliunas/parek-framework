@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "If you use the PAREK Framework, please cite it using the metadata in this file."
 type: software
 title: "PAREK Framework: Post-Quantum Cryptography Transition Handbook"
-version: 0.4.0
+version: 0.4.1
+doi: 10.5281/zenodo.25875854
 date-released: 2027-01-01
 license: MIT
 repository-code: "https://github.com/Grigaliunas/parek-framework"
