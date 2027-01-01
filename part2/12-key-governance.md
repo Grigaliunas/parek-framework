@@ -1,13 +1,13 @@
 ---
 title: "12 K – Key-Governance & Continuous Improvement"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 12 K – Key-Governance & Continuous Improvement
 
-> **Purpose of this chapter** — define how EU- and Lithuania-based organisations maintain crypto-agility, monitor PQC compliance and sustain supplier accountability after initial migrations are complete. Governance mechanisms align with **NIS2** `[EU-NIS2]`, **DORA** `[EU-DORA]`, **GDPR** `[EU-GDPR]`, the **Cyber Resilience Act (CRA)** `[EU-CRA]`, **eIDAS 2** `[EU-EIDAS-2]`, ENISA `[ENISA-PQC-2025]`, the Lithuanian Cyber Security Law `[LT-CSL]` and the KAM/NKSC PQC regime `[LT-PQC-GUIDELINES]`.
+> **Purpose of this chapter** — define how EU- and Lithuania-based organisations maintain crypto-agility, monitor PQC compliance and sustain supplier accountability after initial migrations are complete. Governance mechanisms align with **NIS2** `[EU-NIS2]`, **DORA** `[EU-DORA]`, **GDPR** `[EU-GDPR]`, the **Cyber Resilience Act (CRA)** `[EU-CRA]`, **eIDAS 2** `[EU-EIDAS-2]`, ENISA `[ENISA-PQC-2025]`, the Lithuanian Cyber Security Law `[LT-CSL]` and the KAM/NKSC PQC regime `[LT-PQC-GUIDELINES]`, `[LT-GOV-RES-185]`.
 
 ## 12.1 Governance objectives
 
@@ -32,7 +32,7 @@ Role mappings live in `part3/14-raci.md`.
 
 1. **Cryptographic Policy (CP-01)** — lists approved algorithms, key lengths and protocols (ML-KEM, ML-DSA, SLH-DSA; FN-DSA from FIPS 206 finalisation; HQC reserved as KEM contingency); revision every 6 months.
 2. **Key Management Standard (KMS-EU-02)** — describes lifecycle (generation, storage in EU-resident QTSP HSMs, rotation, destruction) anchored in `[NIST-SP-800-57, ISO-19790]`.
-3. **Algorithm Deprecation Procedure (ADP-03)** — triggers, timelines and communication templates aligned with NIST IR 8547 *deprecated* (2030) and *disallowed* (2035) phases `[NIST-IR-8547]`.
+3. **Algorithm Deprecation Procedure (ADP-03)** — triggers, timelines and communication templates aligned with the **NIST accelerated algorithm-transition schedule** `[NIST-ALG-TRANSITION-2026]` for US federal alignment; **EU and LT binding milestones** remain `[LT-GOV-RES-185]`, `[LT-PQC-GUIDELINES]`, and NIS2/CRA obligations (not superseded by NIST dates).
 4. **Supplier Cryptography Policy (SCP-04)** — references §13 PQC Annex; aligns with CRA Annex I and the *PQC-ready* principle from `[LT-PQC-GUIDELINES, §3.2.6]`.
 
 Policies are version-controlled in Git (`/policy/*`) and published to the intranet Confluence space `PQC/Policies`.
@@ -46,9 +46,9 @@ Policies are version-controlled in Git (`/policy/*`) and published to the intran
 | **K-3** | Mean Time to Remediate Crypto (MTTR-C)           | ≤ 30 days high-risk; ≤ 90 days medium | DORA RTS `[EU-DORA]` |
 | **K-4** | % Supplier attestations received on time         | ≥ 95 % | CRA Art. 13–14 `[EU-CRA]` |
 | **K-5** | Annual crypto penetration test coverage          | 100 % Tier-1, 80 % Tier-2 | EBA ICT guidelines |
-| **K-6** | % LT essential systems with current LT inventory | 100 % by 2027-05-01 | `[LT-PQC-GUIDELINES]` |
-| **K-7** | % LT high-risk systems running PQC/hybrid        | 100 % by 2031-01-01 | `[LT-PQC-GUIDELINES]` |
-| **K-8** | % LT systems on PQC-only                         | 100 % by 2036-01-01 | `[LT-PQC-GUIDELINES]` |
+| **K-6** | % LT essential systems with current LT inventory | 100 % by 2027-05-01 | `[LT-GOV-RES-185]` |
+| **K-7** | % LT high-risk systems running PQC/hybrid        | 100 % by 2031-01-01 | `[LT-GOV-RES-185]` |
+| **K-8** | % LT systems on PQC-only                         | 100 % by 2036-01-01 | `[LT-GOV-RES-185]` |
 
 All KPIs surface in Grafana dashboard `PQC › Governance › EU+LT Metrics` and feed quarterly NIS2 / NKSC reports.
 
@@ -62,6 +62,8 @@ A **CBOM Delta Scanner** (Rust microservice) polls the CBOM graph database hourl
 
 Alerts integrate with ServiceNow (CIRF module). False positives must be closed within 72 h. All deltas export to `assets/reports/cbom-delta-YYYY-MM-DD.csv` for audit evidence.
 
+**CRA note:** Annex I machine-readable **SBOM** obligations under `[EU-CRA]` cover software composition broadly; a **CBOM** is the cryptography-specific bill of materials (CycloneDX `cryptographic-asset` / `cryptoProperties`, §8). Maintain both where the product is in CRA scope — SBOM for deliverable inventory, CBOM for algorithm/key governance and PAREK KPI K-1.
+
 ## 12.6 Algorithm lifecycle management
 
 ### 12.6.1 Evaluation pipeline
@@ -72,15 +74,17 @@ Alerts integrate with ServiceNow (CIRF module). False positives must be closed w
 4. **Pilot flag** — enable new algorithm behind a feature flag for selected services.
 5. **Policy update** — if successful, CP-01 revision published.
 
-### 12.6.2 Deprecation stages (aligned with NIST IR 8547)
+### 12.6.2 Deprecation stages (aligned with NIST accelerated schedule)
 
-| Stage          | Marker                                | Timeline relative to NIST status |
-| -------------- | ------------------------------------- | -------------------------------- |
+Map internal stages to `[NIST-ALG-TRANSITION-2026]` for federal-facing systems; LT/EU entities still enforce `[LT-GOV-RES-185]` dates in parallel.
+
+| Stage          | Marker                                | NIST accelerated reference (US federal) |
+| -------------- | ------------------------------------- | --------------------------------------- |
 | **Proposed**   | New candidate algorithm in ETSI/NIST draft | At publication |
-| **Approved**   | Added to CP-01                        | + 6 months |
-| **Mandatory**  | Required for all new deployments      | + 18 months |
-| **Deprecated** | Use only in legacy contexts; no new deployments | NIST *deprecated* (2030) |
-| **Forbidden / Disallowed** | Outgoing algorithm banned              | NIST *disallowed* (2035) |
+| **Approved**   | Added to CP-01                        | + 6 months (organisational) |
+| **Mandatory**  | Required for all new deployments      | + 18 months (organisational) |
+| **Deprecated** | No new deployments of legacy scheme   | ECC **< 384** bit: **now**; RSA and ECC **≥ 384** bit: after **2028-12-31** |
+| **Forbidden / Disallowed** | Legacy classical PK banned except approved hybrids | ECC **< 384** disallowed after **2027-12-31**; general classical PK disallowance after **2032-12-31**; **approved composite / hybrid** schemes permitted per NIST during transition |
 
 Communication packs go via email and intranet; affected product owners get auto-generated tickets.
 
@@ -115,10 +119,10 @@ Audit findings tracked in Jira project `AUDIT-PQC`; remediation owned by CGO.
 ## 12.10 Future EU and Lithuanian developments
 
 - The **EU Digital Identity Wallet** under eIDAS 2 (`[EU-EIDAS-2]`) will require PQC-capable Qualified Electronic Signatures rolling out 2026–2027.
-- The **CRA delegated and implementing acts** (2026–2027) will sharpen machine-readable disclosure obligations relevant to CBOM exchange.
+- The **CRA delegated and implementing acts** (2026–2027) will sharpen machine-readable disclosure obligations — distinguish **SBOM** (product composition) from **CBOM** (cryptographic assets) in supplier attestations.
 - The **NIS-CG PQC roadmap** will be revised annually `[NIS-CG-PQC-ROADMAP]`.
 - The **KAM PQC guidelines** are explicitly described as a *first edition* and will be updated as standards evolve `[LT-PQC-GUIDELINES]`.
 
 ## 12.11 References
 
-This chapter cites: `[EU-NIS2]`, `[EU-DORA]`, `[EU-CRA]`, `[EU-EIDAS-2]`, `[EU-GDPR]`, `[EC-REC-2024-1101]`, `[NIS-CG-PQC-ROADMAP]`, `[ENISA-PQC-2025]`, `[NIST-IR-8547]`, `[NIST-SP-800-57]`, `[NIST-CSWP-39]`, `[ETSI-TS-119-996]`, `[ISO-19790]`, `[LT-CSL]`, `[LT-PQC-GUIDELINES]`, `[NI-2025]`, `[TOSUN-2025]`. Full entries in §20.
+This chapter cites: `[EU-NIS2]`, `[EU-DORA]`, `[EU-CRA]`, `[EU-EIDAS-2]`, `[EU-GDPR]`, `[EC-REC-2024-1101]`, `[NIS-CG-PQC-ROADMAP]`, `[ENISA-PQC-2025]`, `[NIST-ALG-TRANSITION-2026]`, `[NIST-SP-800-57]`, `[NIST-CSWP-39]`, `[ETSI-TS-119-996]`, `[ISO-19790]`, `[LT-CSL]`, `[LT-PQC-GUIDELINES]`, `[LT-GOV-RES-185]`, `[NI-2025]`, `[TOSUN-2025]`. Full entries in §20.

@@ -1,13 +1,13 @@
 ---
 title: "20 Consolidated References"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 20 Consolidated References
 
-> **Purpose** — provide a single, citable bibliography for the PAREK Framework. Every chapter cross-references entries here using the bracketed identifier format `[ID]`. Entries are grouped by source type and sorted within each group. URLs and DOIs were verified on **2026-05-03**.
+> **Purpose** — provide a single, citable bibliography for the PAREK Framework. Every chapter cross-references entries here using the bracketed identifier format `[ID]`. Entries are grouped by source type and sorted within each group. URLs and DOIs were verified on **2027-01-01**.
 
 ---
 
@@ -18,11 +18,12 @@ date: 2026-05-03
 | **[NIST-FIPS-203]** | National Institute of Standards and Technology. (2024). *FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)*. NIST. <https://csrc.nist.gov/pubs/fips/203/final> |
 | **[NIST-FIPS-204]** | National Institute of Standards and Technology. (2024). *FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA)*. NIST. <https://csrc.nist.gov/pubs/fips/204/final> |
 | **[NIST-FIPS-205]** | National Institute of Standards and Technology. (2024). *FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA)*. NIST. <https://csrc.nist.gov/pubs/fips/205/final> |
-| **[NIST-FIPS-206-DRAFT]** | National Institute of Standards and Technology. (2025). *FIPS 206 — FN-DSA (FALCON) — initial public draft*. Draft submitted 28 August 2025; public review through ~2026. <https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization> |
-| **[NIST-IR-8547]** | National Institute of Standards and Technology. (2024–2025). *NIST IR 8547 (Initial Public Draft) — Transition to Post-Quantum Cryptography Standards*. <https://csrc.nist.gov/pubs/ir/8547/ipd> |
+| **[NIST-FIPS-206-DRAFT]** | National Institute of Standards and Technology. *FIPS 206 — FN-DSA (FALCON)* — **in development** under the NIST PQC standardization programme (not yet final). <https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization> |
+| **[NIST-ALG-TRANSITION-2026]** | National Institute of Standards and Technology. (2026-12-30). *Accelerating the transition to post-quantum cryptography algorithms*. NIST CSRC announcement. <https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition> — organisational transition timelines should follow this notice and SP 800-131A updates; supersedes draft transition dates in IR 8547 for planning purposes. |
+| **[NIST-IR-8547]** | National Institute of Standards and Technology. (2024–2025). *NIST IR 8547 — Transition to Post-Quantum Cryptography Standards*. <https://csrc.nist.gov/pubs/ir/8547/ipd> — **Note:** specific transition *dates* in the IPD are superseded by `[NIST-ALG-TRANSITION-2026]` for enterprise roadmaps; retain for background analysis only. |
 | **[NIST-IR-8545]** | National Institute of Standards and Technology. (2025). *NIST IR 8545 — Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process* (HQC selection). <https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf> |
 | **[NIST-CSWP-39]** | Chen, L. (2025). *NIST CSWP 39 — Considerations for Achieving Cryptographic Agility: Strategies and Practices* (2nd public draft, July 2025). <https://doi.org/10.6028/nist.cswp.39.2pd> |
-| **[NIST-SP-800-227]** | National Institute of Standards and Technology. (2025). *NIST SP 800-227 (Initial Public Draft) — Recommendations for Key-Encapsulation Mechanisms*. Comment period closed 7 March 2025. <https://csrc.nist.gov/pubs/sp/800/227/ipd> |
+| **[NIST-SP-800-227]** | National Institute of Standards and Technology. (2025). *NIST SP 800-227 — Recommendations for Key-Encapsulation Mechanisms* (**final**, September 2025). <https://csrc.nist.gov/pubs/sp/800/227/final> |
 | **[NIST-SP-1800-38B]** | NIST National Cybersecurity Center of Excellence. (2025). *NIST SP 1800-38B — Migration to Post-Quantum Cryptography: Quantum-Resistant Cryptography Technology Interoperability and Performance Report*. <https://csrc.nist.gov/pubs/sp/1800/38/b/final> |
 | **[NIST-SP-1800-38C]** | NIST National Cybersecurity Center of Excellence. (2025). *NIST SP 1800-38C — Migration to Post-Quantum Cryptography: Cryptographic Discovery*. <https://csrc.nist.gov/pubs/sp/1800/38/c/final> |
 | **[NIST-SP-800-208]** | Cooper, D., et al. (2020). *NIST SP 800-208 — Recommendation for Stateful Hash-Based Signature Schemes*. <https://csrc.nist.gov/pubs/sp/800/208/final> |
@@ -32,10 +33,13 @@ date: 2026-05-03
 | **[ISO-19790]** | International Organization for Standardization. (2025). *ISO/IEC 19790:2025 — Security requirements for cryptographic modules*. |
 | **[IEEE-1363]** | IEEE Standards Association. (1363) family — Standard Specifications for Public-Key Cryptography (legacy reference for migration mapping). |
 | **[IETF-RFC-8446]** | Rescorla, E. (2018). *RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3*. IETF. <https://datatracker.ietf.org/doc/html/rfc8446> |
-| **[IETF-DRAFT-HYBRID-TLS]** | Stebila, D., Fluhrer, S., & Gueron, S. (2025–2026). *Hybrid key exchange in TLS 1.3* (`draft-ietf-tls-hybrid-design`). IETF. <https://datatracker.ietf.org/doc/draft-ietf-tls-hybrid-design/> |
-| **[IETF-DRAFT-MLKEM-TLS]** | Kwiatkowski, K., et al. (2024–2026). *ML-KEM Post-Quantum Key Agreement for TLS 1.3* (`draft-kwiatkowski-tls-ecdhe-mlkem`). IETF. <https://datatracker.ietf.org/doc/draft-kwiatkowski-tls-ecdhe-mlkem/> |
+| **[IETF-RFC-10024]** | Kwiatkowski, K., et al. (2026). *RFC 10024 — Post-Quantum Hybrid Key Exchange for TLS 1.3*. Named groups include `X25519MLKEM768`, `SecP256r1MLKEM768`, and `SecP384r1MLKEM1024`. IETF. <https://datatracker.ietf.org/doc/html/rfc10024> |
+| **[IETF-DRAFT-HYBRID-TLS]** | Stebila, D., Fluhrer, S., & Gueron, S. (2025–2026). *Hybrid key exchange in TLS 1.3* (`draft-ietf-tls-hybrid-design`). IETF. <https://datatracker.ietf.org/doc/draft-ietf-tls-hybrid-design/> — historical; hybrid design guidance largely realised in `[IETF-RFC-10024]`. |
+| **[IETF-DRAFT-MLKEM-TLS]** | Kwiatkowski, K., et al. (2024–2026). *ML-KEM Post-Quantum Key Agreement for TLS 1.3* (`draft-kwiatkowski-tls-ecdhe-mlkem`). IETF. <https://datatracker.ietf.org/doc/draft-kwiatkowski-tls-ecdhe-mlkem/> — superseded by `[IETF-RFC-10024]`. |
 | **[IETF-LAMPS-FN-DSA]** | Turner, S. (2025). *Use of the FN-DSA Signature Algorithm in the Cryptographic Message Syntax (CMS)* (`draft-turner-lamps-cms-fn-dsa`). IETF. <https://datatracker.ietf.org/doc/draft-turner-lamps-cms-fn-dsa/> |
-| **[CycloneDX-1.6]** | OWASP CycloneDX. (2024). *CycloneDX 1.6 Specification — Cryptography components*. <https://cyclonedx.org/docs/1.6/json/> |
+| **[CycloneDX-1.6]** | OWASP CycloneDX. (2024). *CycloneDX 1.6 Specification — `cryptographic-asset` components and cryptoProperties*. <https://cyclonedx.org/docs/1.6/json/> |
+| **[CycloneDX-1.7]** | OWASP CycloneDX. (2026). *CycloneDX 1.7 Specification*. <https://cyclonedx.org/docs/1.7/json/> |
+| **[ECCG-ACM-3.0]** | European Cybersecurity Certification Group (ECCG) / SOG-IS community. (2026-12). *Agreed Cryptographic Mechanisms (ACM) v3.0*. EU cybersecurity certification context; agreed mechanism catalogue for CC evaluation communities. (No single public permalink — cite title and date in audit evidence.) |
 
 ## 20.2 European Union law and policy
 
@@ -43,7 +47,7 @@ date: 2026-05-03
 |----|-----------|
 | **[EU-NIS2]** | European Parliament & Council. (2022). *Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS2 Directive)*. OJ L 333, 14.12.2022. <https://eur-lex.europa.eu/eli/dir/2022/2555/oj> |
 | **[EU-DORA]** | European Parliament & Council. (2022). *Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA)*. OJ L 333, 14.12.2022. <https://eur-lex.europa.eu/eli/reg/2022/2554/oj> |
-| **[EU-CRA]** | European Parliament & Council. (2024). *Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)*. OJ L, 23.10.2024. <https://eur-lex.europa.eu/eli/reg/2024/2847/oj> |
+| **[EU-CRA]** | European Parliament & Council. (2024). *Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)*. OJ L, 23.10.2024. <https://eur-lex.europa.eu/eli/reg/2024/2847/oj> — vulnerability/incident reporting **active 2026-09-11**; **main obligations 2027-12-11**; **machine-readable SBOM required** for manufacturers; **CBOM not mandated** (PAREK optional extension). |
 | **[EU-EIDAS-2]** | European Parliament & Council. (2024). *Regulation (EU) 2024/1183 amending Regulation (EU) No 910/2014 as regards establishing the European Digital Identity Framework (eIDAS 2)*. OJ L, 11.04.2024. <https://eur-lex.europa.eu/eli/reg/2024/1183/oj> |
 | **[EU-GDPR]** | European Parliament & Council. (2016). *Regulation (EU) 2016/679 — General Data Protection Regulation*. <https://eur-lex.europa.eu/eli/reg/2016/679/oj> |
 | **[EC-REC-2024-1101]** | European Commission. (2024). *Commission Recommendation (EU) 2024/1101 of 11 April 2024 on a Coordinated Implementation Roadmap for the transition to Post-Quantum Cryptography*. <https://eur-lex.europa.eu/eli/reco/2024/1101/oj> |
@@ -58,6 +62,8 @@ date: 2026-05-03
 |----|-----------|
 | **[LT-CSL]** | Lietuvos Respublikos Seimas. (2014, amended 2024). *Lietuvos Respublikos kibernetinio saugumo įstatymas* (Law No XII-1428 — Republic of Lithuania Law on Cyber Security). Consolidated text in force since 18 October 2024 transposing NIS2. <https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.488824/asr> |
 | **[LT-CSL-IMPLEMENTING-RES]** | Vyriausybė LR. (2024-11-12). *Resolution on the implementation of the Republic of Lithuania Law on Cyber Security* (recast aligned with NIS2). |
+| **[LT-GOV-RES-185]** | Lietuvos Respublikos Vyriausybė. (2026-03-25). *Vyriausybės nutarimas Nr. 185* — binding national post-quantum cryptography transition deadlines (aligned with `[LT-PQC-GUIDELINES]` milestones). |
+| **[LT-NKSC-PQC-2026-12]** | Nacionalinis kibernetinio saugumo centras. (2026-12-05). *Reminder to essential entities on PQC transition deadlines* (Government Resolution No. 185 obligations). |
 | **[LT-PQC-DECISION]** | Vyriausybė LR. (2026). *Government decision approving the national post-quantum cryptography transition direction* (announcement, NKSC, March 2026). <https://nksc.lrv.lt/lt/naujienos/ilgalaikiam-saugumui-postkvantine-kriptografija-vyriausybe-patvirtino-krypti-O8A/> |
 | **[LT-PQC-GUIDELINES]** | Krašto apsaugos ministerija. (2026-02-17). *Perėjimo prie postkvantinės kriptografijos gairės* (Post-Quantum Cryptography Transition Guidelines), 38 pp. <https://kam.lt/wp-content/uploads/2026/03/Perejimo-prie-PQC-gaires-006.pdf> |
 | **[LT-CRYPTO-INVENTORY-GAIRES]** | Krašto apsaugos ministerija. (2026-02-17). *Kriptografijos taikymo inventorizacijos gairės* (Cryptography Inventory Guidelines), 20 pp. <https://kam.lt/wp-content/uploads/2026/03/Kriptografijos-taikymo-inventorizacijos-gaires.pdf> |
@@ -120,4 +126,4 @@ date: 2026-05-03
 - In-text citations use `[ID]` (e.g., `[NIST-FIPS-203]`).
 - A claim that depends on multiple sources may cite several IDs separated by commas: `[NIST-FIPS-203, NIST-IR-8547]`.
 - Direct quotations append page or section numbers where applicable: `[LT-PQC-GUIDELINES, §3.2.4]`.
-- All hyperlinks were last verified on **2026-05-03**. Stale or moved targets must be flagged in the next document-control revision.
+- All hyperlinks were last verified on **2027-01-01**. Stale or moved targets must be flagged in the next document-control revision.

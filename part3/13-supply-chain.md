@@ -1,8 +1,8 @@
 ---
 title: "13 Supply-Chain Integration"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 13 Supply-Chain Integration
@@ -48,7 +48,7 @@ All new or renewed contracts **must** include a *PQC Annex* covering:
 2. **PQC migration milestones** – align with the organisation’s roadmap (§10):
    - ML‑KEM / ML‑DSA hybrid capability in test by **2027‑12‑31**.
    - FIPS‑validated PQC primitives in production by **2030‑06‑30** for Tier 1; **2030‑12‑31** for Tier 2 (LT essential entities must meet 2031‑01‑01 in any case `[LT-PQC-GUIDELINES]`).
-   - **PQC‑only** delivery (no quantum‑vulnerable public‑key schemes) by **2035‑12‑31**, aligned with NIST IR 8547 *disallowed* phase `[NIST-IR-8547]`.
+   - **PQC‑only** delivery (no quantum‑vulnerable public‑key schemes) by **2035‑12‑31**, aligned with NIS-CG milestones and `[NIST-ALG-TRANSITION-2026]` (IR 8547 transition dates are superseded for organisational planning; see §20).
    - *PQC‑ready* clauses per `[LT-PQC-GUIDELINES, §3.2.6]`: configuration‑level algorithm swaps; hybrid mode during transition; supplier commitment to a published PQC roadmap.
 3. **Algorithm deprecation clause** – supplier shall not introduce or re‑enable algorithms listed on the organisation’s *Forbidden Algorithm List* (FAL).
 4. **Crypto incident SLA** – acknowledge within 2 business hours; provide root‑cause analysis within 5 working days.
@@ -58,13 +58,15 @@ All new or renewed contracts **must** include a *PQC Annex* covering:
 > *Tip –* Legal teams should store the PQC Annex as a standalone template (assets/contracts/pqc‑annex.docx) to streamline procurement.  All clauses reference external artefacts (CBOM spec, FAL) by version number to avoid re‑negotiation when the lists update.
 
 
-## 13.6  Technical artefacts and interfaces (≈ 300 words)
+## 13.6  Technical artefacts and interfaces
 
 ### 13.6.1  Cryptography Bill of Materials (CBOM)
 
-A CBOM is a JSON document (CycloneDX schema `component:type="cryptography"`) listing:
+Under the **Cyber Resilience Act** `[EU-CRA]`, manufacturers must furnish a **machine-readable SBOM** for products with digital elements; a **CBOM** (cryptography-focused bill of materials) is a **PAREK best-practice extension**—not mandated by CRA—built on CycloneDX `cryptographic-asset` components with `cryptoProperties` (CycloneDX 1.6/1.7).
 
-- Algorithm (e.g., `rsa2048`, `ml‑kem‑768`)
+A CBOM is a JSON document listing:
+
+- Algorithm (e.g., `rsa2048`, `ml-kem-768`)
 - Protocol context (`tls1.3`, `ssh2`) and key sizes
 - Certificates or key IDs, including expiry and usage (signing, encryption)
 - Hardware anchoring (TPM, HSM model & firmware version)
@@ -74,14 +76,26 @@ Suppliers must sign the CBOM using DSSE (in‑toto) and attach the signature env
 
 ### 13.6.2  SBOM‑CBOM linkage
 
-If a supplier already provides a Software Bill of Materials (SBOM), the CBOM should reference SBOM components via `bom‑link` for traceability.  Example snippet:
+If a supplier already provides a Software Bill of Materials (SBOM), the CBOM should reference SBOM components via CycloneDX `externalReferences` / BOM-Link (`urn:cdx:...`) for traceability. Full example: `templates/cbom-example.cdx.json`. Example snippet:
 
 ```json
 {
-  "bom‑link": "urn:uuid:123e4567‑e89b‑12d3‑a456‑426614174000",
-  "algorithm": "ml‑kem‑768",
-  "context": "tls1.3",
-  "status": "hybrid"
+  "type": "cryptographic-asset",
+  "name": "ML-KEM-768",
+  "bom-ref": "crypto:ml-kem-768:tls1.3",
+  "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+      "parameterSetIdentifier": "ML-KEM-768",
+      "primitive": "kem"
+    }
+  },
+  "externalReferences": [
+    {
+      "type": "bom",
+      "url": "urn:cdx:3e671687-395b-41f5-a30f-a58921a69b79/1"
+    }
+  ]
 }
 ```
 
@@ -103,16 +117,16 @@ Upon receipt, the organisation’s **Crypto Intake Service** performs:
 Failures trigger alerts to the *Supplier Risk Queue* (Jira project `SRQ`).
 
 
-## 13.7  Supplier assessment workflow (≈ 180 words)
+## 13.7  Supplier assessment workflow
 
 The following swim‑lane illustrates the annual assessment for a Tier 1 supplier:
 
 ```
-Supplier ─┬─► Submit self‑assessment (questionnaire Q‑PQC‑001)
+Supplier ─┬─► Submit self-assessment (questionnaire Q-PQC-001)
           │
-Risk Team ├─► Score questionnaire (scale 0‑5)
+Risk Team ├─► Score questionnaire (scale 0-5)
           │
-Crypto‑Sec COE ├─► Review CBOM → run lab tests (hybrid TLS)
+Crypto-Sec COE ├─► Review CBOM → run lab tests (hybrid TLS)
               │
 Procurement ─┴─► Evaluate penalties/bonuses → update contract
 ```
@@ -120,7 +134,7 @@ Procurement ─┴─► Evaluate penalties/bonuses → update contract
 Scores below 3 trigger a **Corrective Action Plan (CAP)**.  CAP tasks are tracked in the PAREK Programme backlog and must close within 90 days.  Suppliers with sustained scores ≥4 across two consecutive assessments may earn incentive rebates (1 % of contract value) or preferred tender status.
 
 
-## 13.8  Tooling ecosystem (≈ 150 words)
+## 13.8  Tooling ecosystem
 
 | Function            | Recommended tool / spec | Notes                   |
 | ------------------- | ----------------------- | ----------------------- |
@@ -133,7 +147,7 @@ Scores below 3 trigger a **Corrective Action Plan (CAP)**.  CAP tasks are tracke
 Integration playbooks live under `scripts/integration/` with Terraform modules for AWS and Azure, ensuring suppliers can spin up the same pipeline in their staging environments.
 
 
-## 13.9  Governance forums (≈ 120 words)
+## 13.9  Governance forums
 
 - **Quarterly Supplier Cryptography Board (SCB)** – chaired by the CISO; Tier 1 suppliers present migration progress.  Outputs: meeting minutes, updated risk register.
 - **Monthly CBOM Ops Call** – operational teams review ingestion metrics, false‑positive rates, upcoming schema changes.
@@ -142,7 +156,7 @@ Integration playbooks live under `scripts/integration/` with Terraform modules f
 Governance artefacts are stored in SharePoint folder `Governance/Supply‑Chain/` and referenced in Document Control.
 
 
-## 13.10  Integration with PAREK KPIs (≈ 120 words)
+## 13.10  Integration with PAREK KPIs
 
 The following metrics flow into §15:
 
@@ -156,7 +170,7 @@ The following metrics flow into §15:
 These KPIs feed the executive dashboard and are reported to regulators under NIS‑2 critical‑infrastructure obligations.
 
 
-## 13.11  Common pitfalls & mitigations (≈ 120 words)
+## 13.11  Common pitfalls & mitigations
 
 1. **Volume overwhelm** – thousands of CBOM files per month; mitigate with batched digests and delta ingestion.
 2. **Schema drift** – suppliers using outdated CycloneDX versions; mandate schema URI pinning and auto‑reject mismatches.
@@ -167,9 +181,9 @@ These KPIs feed the executive dashboard and are reported to regulators under NIS
 
 ## 13.12  Future outlook
 
-The **Cyber Resilience Act (Regulation (EU) 2024/2847)** `[EU-CRA]` introduces machine-readable vulnerability reporting and obliges manufacturers to issue SBOM/CBOM-style disclosures throughout the product lifecycle. CycloneDX 2.0 `[CycloneDX-1.6]` will likely promote the cryptography component from extension to first-class object, adding richer lifecycle metadata (retirement, key-rotation schedules); suppliers should budget time to adopt the new schema by 2027.  Quantum-safe HSM certifications (FIPS 140-3 with PQC profiles) became commercially available in 2025; contracts update automatically when the organisation's *Approved Crypto Module List* refreshes. The **Lithuanian PQC roadmap** `[LT-PQC-GUIDELINES]` adds binding 2027-05-01, 2031-01-01 and 2036-01-01 dates that suppliers must respect for any LT essential cybersecurity subject they serve.
+The **Cyber Resilience Act (Regulation (EU) 2024/2847)** `[EU-CRA]` requires machine-readable **SBOM** disclosure and vulnerability reporting (reporting active **2026-09-11**; main obligations **2027-12-11**). **CBOM** remains a PAREK voluntary artefact aligned to CycloneDX **1.6/1.7**, where `cryptographic-asset` is a first-class component type with `cryptoProperties` `[CycloneDX-1.6]` `[CycloneDX-1.7]`. Suppliers should adopt current CycloneDX schemas to support richer lifecycle metadata (retirement, key-rotation schedules). Quantum-safe HSM certifications (FIPS 140-3 with PQC profiles) are commercially available; contracts update automatically when the organisation's *Approved Crypto Module List* refreshes. Binding Lithuanian PQC deadlines are set in **Government Resolution No. 185** `[LT-GOV-RES-185]` (2026-03-25), with NKSC reminders `[LT-NKSC-PQC-2026-12]`; suppliers serving LT essential cybersecurity subjects must align with **2027-05-01**, **2031-01-01** and **2036-01-01** milestones in `[LT-PQC-GUIDELINES]`.
 
 
 ## 13.13  References
 
-This chapter cites: `[CycloneDX-1.6]`, `[ENISA-PQC-2025]`, `[EU-CRA]`, `[EU-NIS2]`, `[NIS-CG-PQC-ROADMAP]`, `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-IR-8547]`, `[NIST-CSWP-39]`, `[NIST-SP-1800-38B]`, `[NIST-SP-1800-38C]`, `[LT-CSL]`, `[LT-PQC-GUIDELINES]`, `[LT-CRYPTO-INVENTORY-GAIRES]`, `[LT-CRYPTO-INVENTORY-FORM]`, `[TNO-PQC-HANDBOOK-2]`. Sigstore Cosign 2.x is the reference attestation toolchain. Full bibliographic entries live in §20.
+This chapter cites: `[CycloneDX-1.6]`, `[CycloneDX-1.7]`, `[ENISA-PQC-2025]`, `[EU-CRA]`, `[EU-NIS2]`, `[LT-GOV-RES-185]`, `[LT-NKSC-PQC-2026-12]`, `[NIS-CG-PQC-ROADMAP]`, `[NIST-ALG-TRANSITION-2026]`, `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-CSWP-39]`, `[NIST-SP-1800-38B]`, `[NIST-SP-1800-38C]`, `[LT-CSL]`, `[LT-PQC-GUIDELINES]`, `[LT-CRYPTO-INVENTORY-GAIRES]`, `[LT-CRYPTO-INVENTORY-FORM]`, `[TNO-PQC-HANDBOOK-2]`. Sigstore Cosign 2.x is the reference attestation toolchain. Full bibliographic entries live in §20.

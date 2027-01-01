@@ -1,8 +1,8 @@
 ---
 title: "14 Roles, Responsibilities & RACI"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 14 Roles, Responsibilities & RACI
@@ -58,7 +58,7 @@ An individual or group may hold multiple codes but each task must have **exactly
 Legend: **R = Responsible, A = Accountable, C = Consulted, I = Informed**.
 
 
-## 14.4  Governance cadence (≈ 100 words)
+## 14.4  Governance cadence
 | Forum          | Frequency | Chair | Key outputs                    |
 | -------------- | --------- | ----- | ------------------------------ |
 | Steering Comm. | Quarterly | BoD   | Budget, KPI review, escalations |
@@ -69,16 +69,16 @@ Legend: **R = Responsible, A = Accountable, C = Consulted, I = Informed**.
 Outputs feed Document Control and Stage K dashboards.
 
 
-## 14.5  EU regulatory mapping (≈ 150 words)
+## 14.5  EU regulatory mapping
 - **NIS 2 Art. 20** – Board is *Accountable* for cybersecurity risk management → BoD holds **A** for quality gates.
-- **DORA (EU 2022/2554) Art. 12** – ICT risk management → CIO shares **A** in Stages R and E.
+- **DORA (EU 2022/2554) Art. 9** – ICT risk management → CIO shares **A** in Stages R and E.
 - **GDPR Art. 32** – Security of processing → CISO ensures encryption strength (**A** in A, E, K).
-- **CRA Draft Art. 35** – Supplier obligations → SCB assigns **A** to supplier compliance artefacts.
+- **CRA (Reg. (EU) 2024/2847) Arts. 13–14 / Annex I** – Manufacturer and supplier obligations (including SBOM and vulnerability handling) → SCB assigns **A** to supplier compliance artefacts.
 
 Alignment table stored under `assets/compliance/eu‑mapping.xlsx`.
 
 
-## 14.6  Role onboarding & training (≈ 80 words)
+## 14.6  Role onboarding & training
 Each role receives a tailored induction pack (OneDrive folder `Training/PAREK/<role>`), containing:
 - Role charter & RACI excerpt
 - Relevant policies (CP‑01, KMS‑EU‑02)

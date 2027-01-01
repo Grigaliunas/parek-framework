@@ -105,18 +105,11 @@ else
 fi
 
 #------------------------------------------------
-# 4. Install Python tools
-#------------------------------------------------
-msg "Installing Python packages (mkdocs, mkdocs-material)"
-python3 -m pip install --upgrade pip
-python3 -m pip install mkdocs mkdocs-material
-
-#------------------------------------------------
-# 5. Verify
+# 4. Verify
 #------------------------------------------------
 msg "Verifying installations"
 pandoc --version | head -n 1
 pandoc-crossref --version | head -n 1
-mkdocs --version
 
-msg "✅ All dependencies installed successfully!"
+msg "All dependencies installed successfully (Pandoc PDF toolchain)."
+msg "Optional: run QARS unit tests with: python3 -m unittest discover -s tests -v"

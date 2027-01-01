@@ -1,8 +1,8 @@
 ---
 title: "2 Executive Summary"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 2 Executive Summary
@@ -21,7 +21,15 @@ NIST has finalised three FIPS standards `[NIST-FIPS-203, NIST-FIPS-204, NIST-FIP
 - **FIPS 204 — ML-DSA** (lattice signatures, formerly CRYSTALS-Dilithium)
 - **FIPS 205 — SLH-DSA** (stateless hash-based signatures, formerly SPHINCS+)
 
-In March 2025 NIST selected **HQC** as a code-based KEM backup to ML-KEM `[NIST-IR-8545]`; the **FIPS 206 draft (FN-DSA / Falcon)** was submitted for public review in August 2025 `[NIST-FIPS-206-DRAFT]`. NIST IR 8547 sets a phased deprecation path: classical public-key schemes become **"deprecated"** from 2030 and **"disallowed"** from 2035 `[NIST-IR-8547]`.
+In March 2025 NIST selected **HQC** as a code-based KEM backup to ML-KEM `[NIST-IR-8545]`; **FIPS 206 (FN-DSA / Falcon)** remains *in development* per NIST's PQC standardisation programme `[NIST-FIPS-206-DRAFT]`. NIST **SP 800-227** (Recommendations for KEMs) was published as a **final** document in September 2025 `[NIST-SP-800-227]`.
+
+For **US federal** transition planning, NIST's **accelerated cryptographic algorithm transition schedule** announced **2026-12-30** `[NIST-ALG-TRANSITION-2026]` (https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition) supersedes NIST IR 8547 for deprecation and disallowance *dates* (IR 8547 remains useful background but is no longer the primary schedule reference):
+
+- ECC with keys **< 384 bits** (including P-256 and Ed25519) are **deprecated now** and **disallowed for new use after 2027-12-31**, with limited exceptions for legacy verify/recompute scenarios.
+- **RSA** and elliptic curves **≥ 384 bits** are scheduled for deprecation after **2028-12-31**, with broader disallowance planned after **2032-12-31**.
+- Classical public-key algorithms may still be used as **one input** to approved **composite or hybrid** key-establishment schemes during the transition.
+
+These NIST timelines apply to US federal policy and inform industry practice; they are **distinct from binding EU and Lithuanian legal obligations** described in §4.
 
 ## 2.3 The PAREK lifecycle
 
@@ -39,7 +47,7 @@ PAREK aligns with the **EU Coordinated Implementation Roadmap** issued by the NI
 - **By end-2030** — high-risk systems (incl. critical financial services) migrated to PQC; quantum-safe defaults for new software.
 - **By end-2035** — medium-risk systems migrated; low-risk completed as far as practical.
 
-For Lithuania the milestones are concrete and earlier in some areas `[LT-PQC-GUIDELINES, LT-KAM-PQC-PORTAL]`:
+For Lithuania, **binding milestones** stem from **Government Resolution No. 185 (2026-03-25)** `[LT-GOV-RES-185]`, with operational detail in KAM/NKSC guidelines and an NKSC reminder issued 2026-12-05 `[LT-NKSC-PQC-2026-12]`:
 
 - **By 2027-05-01** — every essential cybersecurity subject completes a cryptography inventory, identifies high-risk systems and produces a PQC deployment plan; inventory audits repeat at least every three years.
 - **By 2031-01-01** — PQC or hybrid solutions deployed in high-risk systems.
@@ -47,12 +55,12 @@ For Lithuania the milestones are concrete and earlier in some areas `[LT-PQC-GUI
 
 ## 2.4 Three pillars of successful adoption
 
-1. **Comprehensive discovery** of cryptographic assets through automated CBOMs (CycloneDX 1.6) covering software, firmware, hardware modules and supplier deliverables `[CycloneDX-1.6, NIST-SP-1800-38C]`.
+1. **Comprehensive discovery** of cryptographic assets through automated CBOMs (CycloneDX 1.6 or 1.7, component type `cryptographic-asset`) covering software, firmware, hardware modules and supplier deliverables `[CycloneDX-1.6, CycloneDX-1.7, NIST-SP-1800-38C]`.
 2. **Risk-based prioritisation** using the **Quantum-Adjusted Risk Score (QARS)** layered on the Lithuanian "high-risk system" criteria (see §9 and `[LT-PQC-GUIDELINES, §3.2.4]`).
 3. **Supplier integration** via PQC contract clauses, "PQC-ready" procurement, and machine-readable attestations linked from SBOMs to CBOMs (§13).
 
 ## 2.5 Outcome
 
-By following PAREK an organisation will achieve **crypto-agility**, satisfy NIS2 / DORA / CRA / eIDAS 2 obligations `[EU-NIS2, EU-DORA, EU-CRA, EU-EIDAS-2]`, comply with the Lithuanian Cyber Security Law `[LT-CSL]`, and preserve stakeholder trust through the entire transition window — including the long tail when classical and post-quantum primitives must coexist via hybrid deployments.
+By following PAREK, an organisation builds **crypto-agility**: inventories, risk scores and migration evidence that support compliance and supervisory dialogue. PAREK **recommends** controls and artefacts that **help map** to obligations under NIS2, DORA, the Cyber Resilience Act, eIDAS 2, GDPR and the Lithuanian Cyber Security Law `[EU-NIS2, EU-DORA, EU-CRA, EU-EIDAS-2, EU-GDPR, LT-CSL]` — but **only statutes, regulations and national implementing acts create binding legal duties**; meeting every recommendation is neither automatic compliance nor a substitute for entity-specific legal advice. Stakeholder trust is preserved through the transition window, including the long tail when classical and post-quantum primitives must coexist via hybrid deployments.
 
 A consolidated reference list lives in §20.

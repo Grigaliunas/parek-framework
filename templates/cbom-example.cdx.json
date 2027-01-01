@@ -1,0 +1,87 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2027-01-01T00:00:00Z",
+    "tools": [
+      {
+        "vendor": "PAREK",
+        "name": "cbom-example",
+        "version": "0.3"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "example-api-gateway",
+      "version": "1.0.0",
+      "bom-ref": "pkg:generic/example-api-gateway@1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "ML-KEM-768",
+      "bom-ref": "crypto:ml-kem-768:tls1.3",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "ML-KEM-768",
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": ["none"],
+          "cryptoFunctions": ["keygen", "encapsulate", "decapsulate"],
+          "nistQuantumSecurityLevel": 3
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "bom-ref": "crypto:x25519mlkem768:tls1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": ["TLS_AES_256_GCM_SHA384"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ML-DSA-65",
+      "bom-ref": "crypto:ml-dsa-65:codesign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "ML-DSA-65",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": ["none"],
+          "cryptoFunctions": ["keygen", "sign", "verify"],
+          "nistQuantumSecurityLevel": 3
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:generic/example-api-gateway@1.0.0",
+      "dependsOn": [
+        "crypto:ml-kem-768:tls1.3",
+        "crypto:x25519mlkem768:tls1.3",
+        "crypto:ml-dsa-65:codesign"
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "type": "bom",
+      "url": "urn:cdx:3e671687-395b-41f5-a30f-a58921a69b79/1"
+    }
+  ]
+}

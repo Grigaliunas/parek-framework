@@ -1,15 +1,15 @@
 ---
 title: "6 PQC Methodology"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 6 PQC Methodology
 
 ## 6.1 Purpose and position of this chapter
 
-This methodology bridges the *why* articulated in the quantum-threat literature with the practical *how* codified in the PAREK framework. It supplies a repeatable lifecycle — *discover → assess → plan → execute → improve* — that any EU organisation can embed in its security management system and map onto the milestones of the EU Coordinated Implementation Roadmap (first steps 2026, high-risk cut-over 2030, medium-risk completion 2035) `[NIS-CG-PQC-ROADMAP, EC-REC-2024-1101]` and the Lithuanian PQC milestones (2027-05-01 / 2031-01-01 / 2036-01-01) `[LT-PQC-GUIDELINES]`.
+This methodology bridges the *why* articulated in the quantum-threat literature with the practical *how* codified in the PAREK framework. It supplies a repeatable lifecycle — *discover → assess → plan → execute → improve* — that any EU organisation can embed in its security management system and map onto the milestones of the EU Coordinated Implementation Roadmap (first steps 2026, high-risk cut-over 2030, medium-risk completion 2035) `[NIS-CG-PQC-ROADMAP, EC-REC-2024-1101]` and the Lithuanian PQC milestones (2027-05-01 / 2031-01-01 / 2036-01-01) under **Government Resolution No. 185** `[LT-GOV-RES-185]` (operationalised via `[LT-PQC-GUIDELINES]`).
 
 ## 6.2 Scientific foundation
 
@@ -30,9 +30,9 @@ Shelf-life of the data, the organisation's migration time, and the expert-assess
 NIST has since:
 
 * selected **HQC** (a code-based KEM) as a backup to ML-KEM, March 2025 `[NIST-IR-8545]`;
-* submitted **FIPS 206 (FN-DSA / Falcon)** for public review, August 2025 `[NIST-FIPS-206-DRAFT]`;
-* published the initial public draft of **NIST IR 8547 — Transition to PQC Standards**, which sets the deprecation path: classical public-key schemes become **"deprecated" from 2030** and **"disallowed" from 2035** `[NIST-IR-8547]`;
-* published draft **NIST SP 800-227** with KEM-usage recommendations `[NIST-SP-800-227]`.
+* continued **FIPS 206 (FN-DSA / Falcon)** *in development* per the NIST PQC standardisation programme `[NIST-FIPS-206-DRAFT]`;
+* published **NIST SP 800-227** (**final**, September 2025) with KEM-usage recommendations `[NIST-SP-800-227]`;
+* announced on **2026-12-30** an **accelerated cryptographic algorithm transition schedule** `[NIST-ALG-TRANSITION-2026]`: ECC < 384 bits (P-256, Ed25519) deprecated now, disallowed for new use after **2027-12-31** (limited legacy verify/recompute exceptions); RSA and ≥384-bit curves deprecated after **2028-12-31**; broader disallowance planned after **2032-12-31**; classical algorithms remain permitted as one input to approved composite/hybrid key establishment. This schedule **supersedes NIST IR 8547 for transition dates** `[NIST-IR-8547]`.
 
 The decision rule is: design choices default to ML-KEM, ML-DSA and SLH-DSA, with FN-DSA reserved for compact-signature niches once FIPS 206 is final, and HQC kept as a contingency if a serious lattice break emerges. ETSI parallel work (`[ETSI-TR-103-619, ETSI-TR-104-016]`) and the Lithuanian KAM guidelines `[LT-PQC-GUIDELINES]` align with this hierarchy.
 
@@ -40,8 +40,8 @@ The decision rule is: design choices default to ML-KEM, ML-DSA and SLH-DSA, with
 
 1. **Crypto-agility first.** Architectures must allow hot-swapping of primitives, parameters and OIDs without forklift upgrades `[NIST-CSWP-39, OLZAK-2026, KUNTEGOWDA-2026]`.
 2. **Inventory before surgery.** Every migration failure studied by TNO traced back to an incomplete asset list; inventory is therefore a non-negotiable gate `[TNO-PQC-HANDBOOK-2]`.
-3. **Hybrid ≥ single-stack** during the transition. Run lattice or code-based primitives *alongside* ECC/RSA until classical can be retired. NIST's hybrid recommendations and IETF interop work confirm that ECDHE+ML-KEM and ECDSA+ML-DSA pairings halve rollback risk `[NIST-IR-8547, IETF-DRAFT-HYBRID-TLS, IETF-DRAFT-MLKEM-TLS]`.
-4. **Evidence over assertion.** Each stage outputs machine-readable artefacts — CBOMs (CycloneDX 1.6 with the `cryptography` component type), risk scores and migration run-books — that auditors and regulators can parse automatically `[CycloneDX-1.6, NIST-SP-1800-38C]`.
+3. **Hybrid ≥ single-stack** during the transition. Run lattice or code-based primitives *alongside* ECC/RSA until classical can be retired. NIST's composite/hybrid guidance and **RFC 10024** TLS groups (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024) confirm that hybrid key exchange halves rollback risk `[NIST-ALG-TRANSITION-2026, IETF-RFC-10024]`.
+4. **Evidence over assertion.** Each stage outputs machine-readable artefacts — CBOMs (CycloneDX **1.6 or 1.7**, component type **`cryptographic-asset`** with `cryptoProperties`), risk scores and migration run-books — that auditors and regulators can parse automatically `[CycloneDX-1.6, CycloneDX-1.7, NIST-SP-1800-38C]`.
 5. **PQC-ready procurement.** Per `[LT-PQC-GUIDELINES, §3.2.6]`, every newly acquired IT, network or security solution must (a) allow deployment of standardised PQC algorithms, (b) ensure crypto agility at the configuration level, and (c) support hybrid solutions during the transition.
 
 ## 6.4 Lifecycle phases
@@ -58,7 +58,7 @@ A short mobilisation sprint (4–6 weeks) assigns roles, secures budget and rati
 
 * Crawl binaries and source trees with pattern-matching and dynamic-analysis tools `[NIST-SP-1800-38C]`.
 * Enrich findings with network captures and certificate-transparency logs.
-* Normalise results into a **Cryptography Bill of Materials (CBOM)** — an extension of CycloneDX 1.6 — supporting >20 asset types (algorithm, protocol, key, seed, nonce, etc.) `[CycloneDX-1.6]`.
+* Normalise results into a **Cryptography Bill of Materials (CBOM)** — CycloneDX 1.6 or 1.7 with component type **`cryptographic-asset`** and `cryptoProperties` — supporting >20 asset types (algorithm, protocol, key, seed, nonce, etc.) `[CycloneDX-1.6, CycloneDX-1.7]`.
 * Link CBOMs back to software SBOMs via *bom-link* URNs so each application instance can be traced to its crypto footprint.
 * Tag each asset against the Lithuanian inventory schema `[LT-CRYPTO-INVENTORY-FORM]` for entities subject to the KAM/NKSC regime.
 
@@ -73,14 +73,16 @@ A short mobilisation sprint (4–6 weeks) assigns roles, secures budget and rati
 
 **Objective.** Quantify urgency and migration difficulty, then classify systems into EU "high / medium / low" buckets and the Lithuanian "high quantum-risk" category (criteria 55.4.1–55.4.5).
 
-**Scoring model.** Extend Mosca's inequality into a composite *Quantum-Adjusted Risk Score (QARS)*:
+**Scoring model.** Extend Mosca's inequality into a composite *Quantum-Adjusted Risk Score (QARS)* aligned with pqc.lt and `scripts/qars_calc.py`:
 
 ```
-QARS = w1·(T_shelf-life / T_threat) + w2·(Migration_Cost / CapEx_Budget)
-      + w3·Data_Sensitivity + w4·Exposure_Surface + w5·Compliance_Penalty
+QARS_linear = w1·min(T_shelf-life/T_threat, 2.0) + w2·min(T_migration/T_buffer, 2.0)
+            + w3·Data_Sensitivity + w4·Exposure_Surface + w5·Compliance_Penalty
+
+QARS = clamp(QARS_linear, 0, 1)
 ```
 
-Default weightings are pinned in §9.3. **Any system that meets one of the Lithuanian high-risk criteria is automatically classified high-risk regardless of QARS** — this is a hard floor, not a contributor to the linear sum.
+Defaults: `T_threat = 12` years, `T_buffer = 3` years; weights **0.30 / 0.20 / 0.25 / 0.15 / 0.10**; guard `T_threat > 0`. Risk bands (contiguous): **Low** if QARS < 0.35; **Medium** if 0.35 ≤ QARS < 0.65; **High** if QARS ≥ 0.65. **After** the base score is computed, if any Lithuanian high-risk criterion (55.4.1–55.4.5) applies, QARS is **floored at 0.65** (hard floor, not an additive term). Full parameter tables and worked examples are in §9; reference implementation: `scripts/qars_calc.py`.
 
 **Output artefacts.**
 
@@ -105,7 +107,7 @@ Default weightings are pinned in §9.3. **Any system that meets one of the Lithu
 
 **Preferred migration patterns (rationale in brackets):**
 
-* **ML-KEM-in-TLS 1.3 hybrid (X25519MLKEM768)** — ships as default keyshare in OpenSSL 3.5 LTS; field measurements confirm sub-millisecond cryptographic overhead `[OPENSSL-3.5, OLUSHOLA-2026, SETYOWATI-2025, IETF-DRAFT-MLKEM-TLS]`.
+* **ML-KEM-in-TLS 1.3 hybrid (X25519MLKEM768 per RFC 10024)** — ships as default keyshare in OpenSSL 3.5 LTS; field measurements confirm sub-millisecond cryptographic overhead `[OPENSSL-3.5, OLUSHOLA-2026, SETYOWATI-2025, IETF-RFC-10024]`.
 * **ML-DSA signatures for code signing and X.509** — larger certificates (~3–4 kB) but acceptable for CI/CD.
 * **SLH-DSA for long-life artefacts (firmware, legal archives)** — stateless hash-based design with minimal cryptanalysis uncertainty.
 * **FN-DSA for root/intermediate CAs** (once FIPS 206 is final) — compact signatures suit infrequent, high-stakes signing.

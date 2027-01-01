@@ -1,8 +1,8 @@
 ---
 title: "16 Reference Architectures & Tooling"
 authors: PAREK Editorial Team
-revision: 0.2
-date: 2026-05-03
+revision: 0.3
+date: 2027-01-01
 ---
 
 # 16  Reference Architectures & Tooling
@@ -10,7 +10,7 @@ date: 2026-05-03
 > **Purpose of this chapter** – provide opinionated, EU‑aligned reference architectures that engineering teams can adopt or adapt when implementing PAREK migrations.  Each pattern embraces open‑source baselines, indicates where commercial substitutes may slot in, and highlights regulatory hooks (NIS 2, DORA, CRA, eIDAS 2).
 
 
-## 16.1  Reading guide (≈ 80 words)
+## 16.1  Reading guide
 
 Each subsection presents:
 
@@ -62,7 +62,7 @@ Most TLS, code‑signing and device‑auth chains depend on a X.509 hierarchy.  
 
 ### 16.2.5  Implementation tips
 
-- Use **nested signatures**: RSA‑4096 outer, Dilithium5 inner to satisfy legacy clients.
+- Use **nested signatures**: RSA‑4096 outer, ML-DSA-87 inner to satisfy legacy clients.
 - Test OCSP responders for 4 kB cert sizes.
 
 
@@ -70,13 +70,13 @@ Most TLS, code‑signing and device‑auth chains depend on a X.509 hierarchy.  
 
 ### Context
 
-Web/API gateways must negotiate Kyber + X25519 KEM yet preserve performance.
+Web/API gateways must negotiate hybrid **ML-KEM + X25519** (e.g. **X25519MLKEM768** per `[IETF-RFC-10024]`) yet preserve performance.
 
 ### Diagram
 
 ```
 Users ──► Cloudflare Zaraz (TLS 1.3) ─► Envoy Edge ─► Service Mesh ─► App Pods
-            │ Kyber768+X25519           │ Kyber768+X25519     │ mTLS (OQS‑gRPC)
+            │ X25519MLKEM768            │ X25519MLKEM768      │ mTLS (OQS-gRPC)
 ```
 
 ### Components
@@ -89,7 +89,7 @@ Users ──► Cloudflare Zaraz (TLS 1.3) ─► Envoy Edge ─► Service Mesh
 
 ### EU notes
 
-- CRA requires “state‑of‑the‑art” crypto → hybrid by 2026 meets “state‑of‑the‑art” definition.
+- CRA requires “state‑of‑the‑art” crypto; main manufacturer obligations apply from **2027-12-11** `[EU-CRA]`. Hybrid TLS using IETF-registered groups (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`) `[IETF-RFC-10024]` supports defensible transition before PQC-only cutovers.
 - GDPR Art. 32 encryption → document cipher suite in RoPA.
 
 ### Tips
@@ -103,7 +103,7 @@ Users ──► Cloudflare Zaraz (TLS 1.3) ─► Envoy Edge ─► Service Mesh
 ### Diagram
 
 ```
-Git Commit ─► CI Build ─► Cosign Sign (Dilithium2) ─► Rekor Transparency Log ─► Artifactory
+Git Commit ─► CI Build ─► Cosign Sign (ML-DSA-65) ─► Rekor Transparency Log ─► Artifactory
 ```
 
 ### Components
@@ -150,13 +150,13 @@ Supplier CBOM JSON ─► API Gateway (OAuth) ─► Kafka topic `cbom.raw`
 ### Diagram
 
 ```
-Apps ► HashiCorp Vault (Transit Engine PQC plugin) ► HSM partition (ML‑KEM)
+Apps ► HashiCorp Vault (Transit Engine PQC plugin) ► HSM partition (ML-KEM)
 ```
 
 ### Implementation tips
 
 - Use **Key Versioning** to rotate to future algorithms (e.g., ML‑KEM‑1024).
-- Enable **Key Type Tags** to block RSA key generation post‑2030.
+- Enable **Key Type Tags** aligned with `[NIST-ALG-TRANSITION-2026]`: plan disallowance of quantum-vulnerable public-key schemes after **2032-12-31**; restrict ECC below 384-bit sooner per organisational policy.
 
 
 ## 16.6.1  PQC↔QKD bridge (*RA-PQC-QKD-BRIDGE*)
@@ -211,11 +211,13 @@ Full mapping sheet lives in `assets/compliance/patterns‑eu‑matrix.xlsx`.
 
 ## 16.9  Next steps
 
-- Pilot **RA‑TLS‑HYB** on staging APIs (Q4 2025).
-- Migrate code‑signing pipeline to Dilithium2 by Q1 2026.
-- Integrate CBOM graph with risk dashboard (Stage K KPI P‑1) before next NIS 2 audit.
+As of **1 January 2027**, programme catch-up actions:
+
+- Pilot **RA‑TLS‑HYB** on staging APIs within **8–12 weeks** (hybrid groups per `[IETF-RFC-10024]`).
+- Complete code‑signing pipeline migration to **ML-DSA-65** within **one quarter** if not already done.
+- Integrate CBOM graph with risk dashboard (Stage K KPI P‑1) before the next NIS 2 audit cycle.
 
 
 ## 16.10  References
 
-This chapter cites: `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-FIPS-206-DRAFT]`, `[NIST-CSWP-39]`, `[ETSI-TS-119-996]`, `[ETSI-TR-104-016]`, `[OPENSSL-3.5]`, `[IETF-DRAFT-HYBRID-TLS]`, `[IETF-DRAFT-MLKEM-TLS]`, `[CycloneDX-1.6]`, `[ENISA-PQC-2025]`, `[TOSHIBA-PQC-BRIDGE-2026]`. Full entries in §20.
+This chapter cites: `[EU-CRA]`, `[NIST-FIPS-203]`, `[NIST-FIPS-204]`, `[NIST-FIPS-205]`, `[NIST-FIPS-206-DRAFT]`, `[NIST-ALG-TRANSITION-2026]`, `[NIST-CSWP-39]`, `[ETSI-TS-119-996]`, `[ETSI-TR-104-016]`, `[OPENSSL-3.5]`, `[IETF-RFC-10024]`, `[IETF-DRAFT-HYBRID-TLS]`, `[CycloneDX-1.6]`, `[ENISA-PQC-2025]`, `[TOSHIBA-PQC-BRIDGE-2026]`. Full entries in §20.
