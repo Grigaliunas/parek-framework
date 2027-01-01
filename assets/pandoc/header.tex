@@ -117,7 +117,6 @@
 \newunicodechar{⇔}{\falb{⇔}}
 \newunicodechar{▶}{\falb{▶}}
 \newunicodechar{◀}{\falb{◀}}
-% U+202F NARROW NO-BREAK SPACE — handled at the source level (see scripts/build-pdf.sh sed step)
 \newunicodechar{⁻}{\falb{⁻}}
 \newunicodechar{⁰}{\falb{⁰}}
 \newunicodechar{¹}{\falb{¹}}
@@ -157,3 +156,36 @@
 \fancyhead[L]{PAREK Framework}
 \fancyhead[R]{\today}
 \fancyfoot[C]{\thepage}
+
+% --- Tables: wrapping and narrow timeline layouts -----------------------------
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{3em}
+
+% Keep pandoc longtables inside the text block; allow cell wrapping.
+\AtBeginDocument{%
+  \setlength{\LTcapwidth}{\linewidth}%
+}
+
+% Scale oversized tabular / diagram blocks to text width without clipping
+\newcommand{\parekScaleTable}{%
+  \begin{adjustbox}{max width=\linewidth,center}%
+}
+\newcommand{\parekEndScaleTable}{%
+  \end{adjustbox}%
+}
+\adjustboxset{max width=\linewidth}
+
+% Soft-wrap long verbatim (code) lines where fvextra is available
+\IfFileExists{fvextra.sty}{%
+  \usepackage{fvextra}%
+  \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}%
+}{}

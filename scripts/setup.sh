@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 #-------------------------------------------------------------------------------
-# scripts/setup.sh — bootstrap Pandoc tool‑chain and filters for PAREK
+# scripts/setup.sh — bootstrap Pandoc tool-chain and filters for PAREK
 #
 # Usage:
 #   chmod +x ./scripts/setup.sh && ./scripts/setup.sh
+#
+# Python: no pip packages are required for the handbook PDF toolchain. QARS
+# tests use the stdlib only (python3 -m unittest). On PEP 668 systems, pip is
+# not invoked; use a venv only if you add optional third-party dependencies.
 #-------------------------------------------------------------------------------
 set -euo pipefail
 
@@ -14,6 +18,19 @@ BOLD="\033[1m"
 msg() {
   echo -e "${GREEN}${BOLD}[setup]${NC} $1"
 }
+
+# Pinned pandoc-crossref Linux release (tar.xz contains single binary pandoc-crossref)
+PANDOC_CROSSREF_VERSION="v0.3.17.0"
+PANDOC_CROSSREF_URL="https://github.com/lierdakil/pandoc-crossref/releases/download/${PANDOC_CROSSREF_VERSION}/pandoc-crossref-Linux.tar.xz"
+PANDOC_CROSSREF_SHA256="15a49a07ac99696d58cf36fe717810d71172311b6f0ddff63a991b4402f3ebcd"
+
+TMP_DIR=""
+cleanup() {
+  if [[ -n "$TMP_DIR" && -d "$TMP_DIR" ]]; then
+    rm -rf "$TMP_DIR"
+  fi
+}
+trap cleanup EXIT INT TERM
 
 #------------------------------------------------
 # 1. Detect package manager
@@ -39,28 +56,27 @@ msg "Using package manager: $PM"
 case "$PM" in
   apt)
     sudo apt-get update
-    sudo apt-get install -y pandoc texlive texlive-latex-extra wget unzip
+    sudo apt-get install -y pandoc texlive texlive-latex-extra wget unzip curl ca-certificates
     ;;
   dnf)
-    sudo dnf install -y pandoc texlive-scheme-medium wget unzip
+    sudo dnf install -y pandoc texlive-scheme-medium wget unzip curl
     ;;
   brew)
     brew update
     brew install pandoc
-    brew install --cask mactex-no-gui  # use mactex-no-gui to avoid full 4GB install
+    brew install --cask mactex-no-gui
     ;;
   pacman)
-    sudo pacman -Sy --needed pandoc texlive-most wget unzip
+    sudo pacman -Sy --needed pandoc texlive-most wget unzip curl
     ;;
 esac
 
 #------------------------------------------------
 # 3. Install pandoc-crossref (platform-specific)
 #------------------------------------------------
-msg "Installing pandoc-crossref"
+msg "Installing pandoc-crossref ${PANDOC_CROSSREF_VERSION}"
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
-  # macOS via Homebrew
   if brew list pandoc-crossref &>/dev/null; then
     msg "pandoc-crossref already installed via Homebrew"
   else
@@ -68,39 +84,30 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
   fi
 
 elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-  # Linux – fallback to GitHub binary
-  RELEASE_DATA=$(curl -s https://api.github.com/repos/lierdakil/pandoc-crossref/releases/latest)
-  VERSION=$(echo "$RELEASE_DATA" | grep '"tag_name":' | cut -d '"' -f 4)
-  URL=$(echo "$RELEASE_DATA" | grep "browser_download_url" | grep "linux" | cut -d '"' -f 4)
+  TMP_DIR="$(mktemp -d)"
+  ARCHIVE="${TMP_DIR}/pandoc-crossref-Linux.tar.xz"
+  msg "Downloading ${PANDOC_CROSSREF_URL}"
+  curl --fail --location --silent --show-error \
+    --output "$ARCHIVE" \
+    "$PANDOC_CROSSREF_URL"
 
-  if [[ -z "$URL" ]]; then
-    echo "[error] Could not find Linux binary for pandoc-crossref"
+  ACTUAL_SHA="$(sha256sum "$ARCHIVE" | awk '{print $1}')"
+  if [[ "$ACTUAL_SHA" != "$PANDOC_CROSSREF_SHA256" ]]; then
+    echo "[error] SHA-256 mismatch for pandoc-crossref (expected ${PANDOC_CROSSREF_SHA256}, got ${ACTUAL_SHA})" >&2
     exit 1
   fi
 
-  FILENAME=$(basename "$URL")
-  msg "Downloading $FILENAME from $URL"
-
-  TMP_DIR=$(mktemp -d)
-  cd "$TMP_DIR"
-
-  curl -LO "$URL"
-
-  # Check file size
-  if [[ ! -f "$FILENAME" ]] || [[ $(stat --format=%s "$FILENAME") -lt 100000 ]]; then
-    echo "[error] File too small or invalid."
-    cat "$FILENAME"
+  tar -xJf "$ARCHIVE" -C "$TMP_DIR"
+  BIN="${TMP_DIR}/pandoc-crossref"
+  if [[ ! -f "$BIN" ]]; then
+    echo "[error] pandoc-crossref binary not found in archive" >&2
     exit 1
   fi
-
-  chmod +x "$FILENAME"
-  sudo mv "$FILENAME" /usr/local/bin/pandoc-crossref
-
-  cd - >/dev/null
-  rm -rf "$TMP_DIR"
+  chmod +x "$BIN"
+  sudo install -m 0755 "$BIN" /usr/local/bin/pandoc-crossref
 
 else
-  echo "[error] Unsupported OS for pandoc-crossref install"
+  echo "[error] Unsupported OS for pandoc-crossref install" >&2
   exit 1
 fi
 
@@ -113,3 +120,4 @@ pandoc-crossref --version | head -n 1
 
 msg "All dependencies installed successfully (Pandoc PDF toolchain)."
 msg "Optional: run QARS unit tests with: python3 -m unittest discover -s tests -v"
+msg "Optional: run repo checks with: python3 scripts/check_repo.py"

@@ -1,7 +1,7 @@
 ---
 title: "11 E – Execution & Migration"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -25,7 +25,7 @@ date: 2027-01-01
 | **M-H-SSH** | Admin shell access | OpenSSH ≥ 9.9 with hybrid `mlkem768x25519-sha256` and ML-DSA host keys. | Easy CI integration; widely available in 2025+ distributions. | Older clients require update. |
 | **M-PKI-Hybrid** | Code signing & X.509 | Hybrid certificates per IETF LAMPS or nested signatures (RSA + ML-DSA, ECDSA + ML-DSA) `[KARATSIOLIS-2025]`. | Backwards compatible. | Roughly 2× cert size; verifier complexity. |
 | **M-Hash-FW** | IoT firmware updates | SLH-DSA detached signature; verify in bootloader. Stateful LMS/XMSS where counter-management is feasible `[NIST-SP-800-208]`. | Stateless option avoids state sync; audit-friendly. | SLH-DSA signatures ~7–30 kB depending on parameter set. |
-| **M-Sym-Wrap** | Long-life data archives | AES-256-GCM data, key wrapped with ML-KEM-1024 (HQC tracked as a contingency). | Separates data-at-rest from PQC cadence. | Key-management overhead. |
+| **M-Sym-Wrap** | Long-life data archives | AES-256-GCM (or AEAD) for data; derive/wrap the content key with **HKDF** (or approved KDF) from ML-KEM shared secret, then **AES-KW** or AEAD key wrapping — do **not** encrypt payload bytes directly with ML-KEM. HQC tracked as KEM contingency. | Separates data-at-rest from PQC cadence; aligns with hybrid archive patterns in §6.4.5. | Key-management overhead. |
 | **M-PQC-QKD-Bridge** | Inter-region QKD network connectivity | PQC tunnel between geographically separated QKD networks (Toshiba 2026 design pattern) `[TOSHIBA-PQC-BRIDGE-2026]`. | Extends QKD reach without trusted-node chains. | Requires PQC + QKD KMS integration; relevant only for orgs already deploying QKD. |
 
 ## 11.3 Deployment workflow
@@ -58,7 +58,7 @@ Continuous Integration pipelines run these stages; results export to the standar
 
 Every deployment artefact includes:
 
-- **Feature flag** to disable PQC handshake at runtime.
+- **Feature flag** to disable PQC handshake at runtime — allowed only with **formal risk acceptance**, an **explicit time limit**, and **downgrade-monitoring alerts** (SOC rules on classical-only cipher regression).
 - **Blue/green** or **canary** deployment environment.
 - **Backup certificates/keys** staged and tested.
 - **Automated playbook** `scripts/rollback/hybrid_tls_revert.sh`.
@@ -82,9 +82,9 @@ Triggers:
 
 Dashboards live at `Grafana › PAREK › Execution`.
 
-## 11.7 Quality gate G3 — Production readiness
+## 11.7 Quality gate G3 — Production / migration readiness (Stage R → E)
 
-CISO (security), CIO (availability) and CFO (budget) sign off when:
+Canonical definition: §7.7. CISO (security), CIO (availability) and CFO (budget) sign off when:
 
 1. All tests pass, KPIs within thresholds.
 2. Backout plan validated in staging.
@@ -103,7 +103,7 @@ Stored in `Confluence › PQC › Execution` with version tags matching Git tags
 
 ## 11.9 Common pitfalls & mitigations
 
-1. **TLS library mismatch** — pin exact OpenSSL 3.5.x patch version; run interop tests against BoringSSL and rustls.
+1. **TLS library mismatch** — standardise on **OpenSSL 3.5+ LTS** (or equivalent supported PQC provider); run interop tests against BoringSSL and rustls.
 2. **Certificate-size blow-up** — enable TLS 1.3 ClientHello size handling; test middleboxes; use FN-DSA for compact root/intermediate signatures once FIPS 206 finalises `[NIST-FIPS-206-DRAFT]`.
 3. **Log parser breakage** — update regex patterns to parse new cipher suite names (`X25519MLKEM768`, `MLDSA65`, `SLHDSA-SHA2-128S`).
 4. **HSM queue overflow** — capacity-test PQC firmware before prod (ML-DSA verification is fast, signing slower than ECDSA on most HSMs in 2025-2026).

@@ -1,7 +1,7 @@
 ---
 title: "13 Supply-Chain Integration"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -21,9 +21,9 @@ Modern digital estates are a mosaic of proprietary SaaS APIs, open‑source libr
 
 ## 13.3  Objectives 
 
-1. **Cryptographic transparency** – every supplier must furnish a machine‑readable Cryptography Bill of Materials (CBOM) aligned to CycloneDX v1.6.
-2. **PQC readiness** – high‑risk suppliers deliver PQC‑capable builds by 2028; medium‑risk by 2031.
-3. **Continuous assurance** – suppliers attest quarterly that no unsupported algorithms (RSA≤2048, ECC P‑256, SHA‑1) appear in deliverables.
+1. **Cryptographic transparency** – every supplier must furnish a machine‑readable Cryptography Bill of Materials (CBOM) aligned to CycloneDX **1.6/1.7**.
+2. **PQC readiness** – contractual milestones align with §13.5 and LT binding dates: hybrid/test capability by **2027-12-31** (Tier planning); Tier-1 FIPS-validated PQC in production by **2030-06-30**; Tier-2 by **2030-12-31**; LT high-risk alignment **2031-01-01**; **PQC-only** by **2035-12-31** / LT **2036-01-01**.
+3. **Continuous assurance** – suppliers attest quarterly that no **standalone** unsupported classical public-key algorithms (RSA≤2048, ECC P‑256, SHA‑1 signatures) appear **outside approved hybrid mechanisms**; classical primitives **inside** organisation-approved hybrid/composite schemes remain permitted during transition (§6.4.5).
 4. **Incident response** – suppliers notify the organisation within 24 hours of any crypto‑related CVE with a CVSS score ≥ 7.0.
 
 
@@ -80,20 +80,39 @@ If a supplier already provides a Software Bill of Materials (SBOM), the CBOM sho
 
 ```json
 {
-  "type": "cryptographic-asset",
-  "name": "ML-KEM-768",
-  "bom-ref": "crypto:ml-kem-768:tls1.3",
-  "cryptoProperties": {
-    "assetType": "algorithm",
-    "algorithmProperties": {
-      "parameterSetIdentifier": "ML-KEM-768",
-      "primitive": "kem"
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3",
+      "bom-ref": "crypto:tls:1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto:x25519:tls1.3",
+                "crypto:ml-kem-768:tls1.3",
+                "crypto:x25519mlkem768:hybrid-ke"
+              ],
+              "identifiers": ["0x1302"]
+            }
+          ],
+          "cryptoRefArray": [
+            "crypto:x25519mlkem768:hybrid-ke"
+          ]
+        }
+      }
     }
-  },
+  ],
   "externalReferences": [
     {
       "type": "bom",
-      "url": "urn:cdx:3e671687-395b-41f5-a30f-a58921a69b79/1"
+      "url": "urn:cdx:7b8e9f0a-1b2c-3d4e-5f60-7a8b9c0d1e2f/1"
     }
   ]
 }
@@ -113,6 +132,13 @@ Upon receipt, the organisation’s **Crypto Intake Service** performs:
 2. **Signature check** – DSSE verification against supplier’s root cert.
 3. **Policy scan** – flag forbidden algorithms; raise ticket if found.
 4. **Graph merge** – append assets to central CBOM graph database.
+
+**Security controls (mandatory):**
+
+- **File-size limits** and streaming parse to mitigate DoS on the ingest path.
+- **Tenant isolation** per supplier (separate buckets, DB schemas, or namespaces).
+- **Confidentiality** — encryption at rest for sensitive cryptographic inventories; least-privilege access.
+- **Retention policy** — align with contract and GDPR; define deletion after programme closure.
 
 Failures trigger alerts to the *Supplier Risk Queue* (Jira project `SRQ`).
 
@@ -162,7 +188,7 @@ The following metrics flow into §15:
 
 | KPI ID   | Metric                           | Target           | Data source        |
 | -------- | -------------------------------- | ---------------- | ------------------ |
-| **SC‑1** | % suppliers with valid CBOM      | ≥ 98 %           | CBOM intake logs   |
+| **SC‑1** | Suppliers with on-time CBOM and attestation (§15 catalogue) | ≥ 95 %           | CBOM intake logs   |
 | **SC‑2** | Mean CBOM ingestion latency      | ≤ 2 h            | Pipeline dashboard |
 | **SC‑3** | % Tier 1 PQC‑capable in test     | 100 % by 2027‑Q4 | Supplier roadmap   |
 | **SC‑4** | Crypto incident SLA breach count | 0 per quarter    | GRC ticket system  |
@@ -181,7 +207,7 @@ These KPIs feed the executive dashboard and are reported to regulators under NIS
 
 ## 13.12  Future outlook
 
-The **Cyber Resilience Act (Regulation (EU) 2024/2847)** `[EU-CRA]` requires machine-readable **SBOM** disclosure and vulnerability reporting (reporting active **2026-09-11**; main obligations **2027-12-11**). **CBOM** remains a PAREK voluntary artefact aligned to CycloneDX **1.6/1.7**, where `cryptographic-asset` is a first-class component type with `cryptoProperties` `[CycloneDX-1.6]` `[CycloneDX-1.7]`. Suppliers should adopt current CycloneDX schemas to support richer lifecycle metadata (retirement, key-rotation schedules). Quantum-safe HSM certifications (FIPS 140-3 with PQC profiles) are commercially available; contracts update automatically when the organisation's *Approved Crypto Module List* refreshes. Binding Lithuanian PQC deadlines are set in **Government Resolution No. 185** `[LT-GOV-RES-185]` (2026-03-25), with NKSC reminders `[LT-NKSC-PQC-2026-12]`; suppliers serving LT essential cybersecurity subjects must align with **2027-05-01**, **2031-01-01** and **2036-01-01** milestones in `[LT-PQC-GUIDELINES]`.
+The **Cyber Resilience Act (Regulation (EU) 2024/2847)** `[EU-CRA]` requires machine-readable **SBOM** disclosure and vulnerability reporting (reporting active **2026-09-11**; main obligations **2027-12-11**). **CBOM** remains a PAREK voluntary artefact aligned to CycloneDX **1.6/1.7**, where `cryptographic-asset` is a first-class component type with `cryptoProperties` `[CycloneDX-1.6]` `[CycloneDX-1.7]`. Suppliers should adopt current CycloneDX schemas to support richer lifecycle metadata (retirement, key-rotation schedules). Quantum-safe HSM certifications (FIPS 140-3 with PQC profiles) are commercially available. When the organisation's *Approved Crypto Module List* (ACM) refreshes, **contracts do not self-amend**: Procurement and Legal run a **formal change-control** process (contract addendum / negotiated clause update, supplier notification, re-attestation window) before new ACM requirements bind suppliers. Binding Lithuanian PQC deadlines are set in **Government Resolution No. 185** `[LT-GOV-RES-185]` (2026-03-25), with NKSC reminders `[LT-NKSC-PQC-2026-12]`; suppliers serving LT essential cybersecurity subjects must align with **2027-05-01**, **2031-01-01** and **2036-01-01** milestones in `[LT-PQC-GUIDELINES]`.
 
 
 ## 13.13  References

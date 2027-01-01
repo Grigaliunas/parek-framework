@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+
+      - name: Bash syntax check
+        run: bash -n scripts/*.sh
+
+      - name: Python unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Repository hygiene
+        run: python3 scripts/check_repo.py

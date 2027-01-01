@@ -1,7 +1,7 @@
 ---
 title: "16 Reference Architectures & Tooling"
 authors: PAREK Editorial Team
-revision: 0.3
+revision: 0.4
 date: 2027-01-01
 ---
 
@@ -62,7 +62,8 @@ Most TLS, code‑signing and device‑auth chains depend on a X.509 hierarchy.  
 
 ### 16.2.5  Implementation tips
 
-- Use **nested signatures**: RSA‑4096 outer, ML-DSA-87 inner to satisfy legacy clients.
+- Use **nested / composite signatures**: e.g. RSA‑4096 outer, ML-DSA-87 inner to satisfy legacy clients.
+- **Verification rules (fail closed):** document which verifier must succeed for trust — typically verify the **inner PQ signature** and the **outer classical** signature when policy mandates hybrid; if policy requires the PQ inner and it is **missing or invalid**, treat the certificate or artefact as **untrusted** (do not fall back to classical-only unless explicitly allowed by CP-01).
 - Test OCSP responders for 4 kB cert sizes.
 
 
@@ -75,7 +76,7 @@ Web/API gateways must negotiate hybrid **ML-KEM + X25519** (e.g. **X25519MLKEM76
 ### Diagram
 
 ```
-Users ──► Cloudflare Zaraz (TLS 1.3) ─► Envoy Edge ─► Service Mesh ─► App Pods
+Users ──► CDN / edge TLS 1.3 terminator ─► Envoy Edge ─► Service Mesh ─► App Pods
             │ X25519MLKEM768            │ X25519MLKEM768      │ mTLS (OQS-gRPC)
 ```
 
@@ -83,7 +84,7 @@ Users ──► Cloudflare Zaraz (TLS 1.3) ─► Envoy Edge ─► Service Mesh
 
 | Layer | OSS baseline               | Commercial EU‑hosted         |
 | ----- | -------------------------- | ---------------------------- |
-| CDN   | Cloudflare beta PQC edge   | Akamai Secure Edge PQC       |
+| CDN / edge TLS | Envoy Gateway, HAProxy 3.x PQC builds, CDN with TLS 1.3 + hybrid groups | Akamai Secure Edge PQC, Cloudflare PQC edge (TLS termination) |
 | Proxy | Envoy 1.31 + OQS‑BoringSSL | NGINX Plus FIPS‑PQC module   |
 | mTLS  | OQS‑gRPC                   | Istio with Thales DataShield |
 

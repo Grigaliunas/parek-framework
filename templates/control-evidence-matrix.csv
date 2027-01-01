@@ -1,0 +1,10 @@
+control_id,control_name,source_instrument,obligation_type,parek_stage,evidence_artefact,notes
+LT-PQC-185,Post-quantum cryptography transition measures,Lithuanian Government Resolution No. 185,binding_legal,R-E,Crypto inventory and migration roadmap,National PQC transition obligations for public-sector and designated entities
+NIS2-MGMT,NIS2 management-body cybersecurity oversight,Directive (EU) 2022/2555 (NIS2) Art. 20-21,binding_legal,K,Board-approved risk register and KPI dashboard,Management accountability for cybersecurity risk
+DORA-ICT,DORA ICT risk management framework,Regulation (EU) 2022/2554 (DORA) Art. 6-16,binding_legal,R-E,ICT risk policy and testing records,Financial entities ICT resilience obligations
+CRA-SBOM,CRA product vulnerability and SBOM duties,Regulation (EU) 2024/2847 (CRA) Arts. 13-14,binding_legal,P-E,Software bill of materials and vulnerability handling log,Manufacturer and supplier conformity obligations
+PAREK-CBOM,Cryptographic bill of materials (CBOM),PAREK methodology v0.4,parek_recommendation,P,CBOM CycloneDX 1.6 export,Captures algorithm and protocol crypto inventory
+PAREK-QARS,Quantum-adjusted risk score (QARS),PAREK methodology v0.4,parek_recommendation,A,QARS worksheet and sensitivity analysis,Prioritises migration based on shelf life and exposure
+PAREK-HYBRID-TLS,Hybrid TLS 1.3 key exchange (X25519MLKEM768),PAREK methodology v0.4,parek_recommendation,E,TLS CBOM and cipher suite attestation,Records hybrid classical/PQC negotiation groups
+PAREK-GATES,Quality gates G1-G4,PAREK methodology v0.4,parek_recommendation,E-K,Gate checklist sign-offs,Stage exit criteria before wider rollout
+PAREK-RACI,Single-accountable RACI per artefact,PAREK methodology v0.4,parek_recommendation,K,RACI matrix in section 14,Exactly one A per row for EU governance clarity
