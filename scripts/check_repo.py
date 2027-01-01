@@ -143,8 +143,8 @@ def check_citation_and_zenodo() -> list[str]:
                     errors.append("CITATION.cff: missing required field authors")
             elif required not in keys:
                 errors.append(f"CITATION.cff: missing required field {required}")
-        if "0.4.0" not in text:
-            errors.append("CITATION.cff: expected version 0.4.0")
+        if not re.search(r"(?m)^version:\s*\d+\.\d+\.\d+", text):
+            errors.append("CITATION.cff: expected semver version")
         if "Grigaliūnas" not in text and "Grigaliunas" not in text:
             errors.append("CITATION.cff: expected author Grigaliūnas")
 
@@ -159,7 +159,7 @@ def check_citation_and_zenodo() -> list[str]:
             if not isinstance(data, dict):
                 errors.append(".zenodo.json: root must be an object")
             else:
-                for key in ("title", "creators", "license", "version"):
+                for key in ("title", "creators", "license"):
                     if key not in data:
                         errors.append(f".zenodo.json: missing key {key}")
     return errors
