@@ -47,7 +47,7 @@ QARS_linear =
 - **Vidutinė (Medium):** QARS nuo 0.35 imtinai iki 0.65 neimtinai
 - **Aukšta (High):** QARS lygus 0.65 arba didesnis
 
-Jei taikomas bent vienas Lietuvos aukštos kvantinės rizikos kriterijus **55.4.1–55.4.5**, galutinis QARS po skaičiavimo **pakeliamas grindimis iki 0.65** (`max(QARS_linear, 0.65)`). Tai kieta grindų taisyklė po linijinio balo, o ne pridėtinis formulės narys.
+Jei sistemai taikomi Lietuvos aukštos kvantinės rizikos kriterijai **55.4.1–55.4.5** ir tenkinamas bent vienas, sistema klasifikuojama kaip aukštos rizikos pagal [teisės aktą](https://www.e-tar.lt/rs/actualedition/aea15050a53411e8acb39f2e6db7935b/abmwGmRRQx/). PAREK metodikoje tokiam įvertinimui atskirai taikoma **0,65 balo riba** (`max(QARS_linear, 0.65)`). Tai metodikos taisyklė, ne teisės akte nustatytas skaitinis balas. Atskiro kriptografinio turto įrašas gali paveldėti pagrįstą sistemos klasifikaciją. Jei kriterijai neįvertinti, pateikiamas tik preliminarus bazinis balas, o galutinis balas lieka nenustatytas. CLI naudokite `--lt-high-risk` arba `--lt-not-high-risk` tik atlikę kriterijų vertinimą. Neapibrėžtos ar neleistinos skaitinės įvestys atmetamos.
 
 ## Greitas startas
 

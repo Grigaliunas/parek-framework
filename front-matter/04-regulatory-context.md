@@ -52,7 +52,7 @@ date: 2027-01-01
 
 ### 4.2.2 Lithuanian "high quantum-risk" criteria (Annex 1, criteria 55.4.1–55.4.5)
 
-A system is classified as **high quantum-risk** if at least one of the following holds `[LT-PQC-GUIDELINES, Annex 1]`:
+Where applicable, a system is classified as **high quantum-risk** if at least one of the following holds ([binding regulation §55.4](https://www.e-tar.lt/rs/actualedition/aea15050a53411e8acb39f2e6db7935b/abmwGmRRQx/); `[LT-PQC-GUIDELINES, Annex 1]`). This is a separate legal classification, not the numerical QARS score or PAREK's methodological 0.65 floor:
 
 1. Failure or data loss would prevent the cybersecurity subject from continuing its essential functions.
 2. Failure, unauthorised access, disclosure, alteration or loss would harm Lithuanian national security, public security, or the functions of state institutions.

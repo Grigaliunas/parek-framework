@@ -1,7 +1,7 @@
 ---
 title: "6 PQC Methodology"
 authors: PAREK Editorial Team
-revision: 0.4
+revision: 0.4.2
 date: 2027-01-01
 ---
 
@@ -82,7 +82,7 @@ QARS_linear = w1·min(T_shelf-life/T_threat, 2.0) + w2·min(T_migration/T_buffer
 QARS = clamp(QARS_linear, 0, 1)
 ```
 
-Defaults: `T_threat = 12` years, `T_buffer = 3` years; weights **0.30 / 0.20 / 0.25 / 0.15 / 0.10**; guard `T_threat > 0`. Risk bands (contiguous): **Low** if QARS < 0.35; **Medium** if 0.35 ≤ QARS < 0.65; **High** if QARS ≥ 0.65. **After** the base score is computed, if any Lithuanian high-risk criterion (55.4.1–55.4.5) applies, QARS is **floored at 0.65** (hard floor, not an additive term). Full parameter tables and worked examples are in §9; reference implementation: `scripts/qars_calc.py`.
+Defaults: `T_threat = 12` years, `T_buffer = 3` years; weights **0.30 / 0.20 / 0.25 / 0.15 / 0.10**; require finite inputs, `T_threat > 0`, `T_buffer > 0`, nonnegative durations, normalized factors and nonnegative weights summing to one. Risk bands (contiguous): **Low** if QARS < 0.35; **Medium** if 0.35 ≤ QARS < 0.65; **High** if QARS ≥ 0.65. **After** the base score is computed, where the applicable system meets any Lithuanian high-risk criterion (55.4.1–55.4.5), PAREK applies a methodological **floor of 0.65** (not an additive or statutory numeric term). The legal classification concerns the system; an asset may inherit it. Retain the base score and record the assessed yes/no/unknown classification separately. Unknown is not assessed-negative and does not receive a final policy score. Full parameter tables and worked examples are in §9; reference implementation: `scripts/qars_calc.py`.
 
 **Output artefacts.**
 

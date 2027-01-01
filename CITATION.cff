@@ -1,9 +1,12 @@
 cff-version: 1.2.0
-message: "If you use the PAREK Framework, please cite it using the metadata in this file."
+message: "Cite the exact Git tag and version used in your work. The Zenodo identifier below is advertised by this repository as a concept DOI, not a version-specific DOI."
 type: software
 title: "PAREK Framework: Post-Quantum Cryptography Transition Handbook"
-version: 0.4.1
-doi: 10.5281/zenodo.25875854
+version: 0.4.2
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25875854
+    description: "Repository-advertised Zenodo concept DOI (all versions); verify the resolved record before citing a specific version."
 date-released: 2027-01-01
 license: MIT
 repository-code: "https://github.com/Grigaliunas/parek-framework"

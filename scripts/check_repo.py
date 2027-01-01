@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
@@ -143,7 +144,7 @@ def check_citation_and_zenodo() -> list[str]:
                     errors.append("CITATION.cff: missing required field authors")
             elif required not in keys:
                 errors.append(f"CITATION.cff: missing required field {required}")
-        if not re.search(r"(?m)^version:\s*\d+\.\d+\.\d+", text):
+        if not re.fullmatch(r"\d+\.\d+\.\d+", keys.get("version", "")):
             errors.append("CITATION.cff: expected semver version")
         if "Grigaliūnas" not in text and "Grigaliunas" not in text:
             errors.append("CITATION.cff: expected author Grigaliūnas")
@@ -162,7 +163,20 @@ def check_citation_and_zenodo() -> list[str]:
                 for key in ("title", "creators", "license"):
                     if key not in data:
                         errors.append(f".zenodo.json: missing key {key}")
+                if "version" in data:
+                    errors.append(".zenodo.json: omit version so Zenodo can inherit the Git release tag.")
     return errors
+
+
+def check_release_tag(tag: str) -> list[str]:
+    """Reject publishing artifacts from a tag with different citation metadata."""
+    citation = ROOT / "CITATION.cff"
+    if not citation.is_file():
+        return ["CITATION.cff: missing; cannot verify release tag"]
+    version = _parse_simple_yaml_scalar_map(citation.read_text(encoding="utf-8")).get("version", "")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version) or tag != "v" + version:
+        return [f"Release tag {tag!r} does not match CITATION.cff version {version!r}."]
+    return []
 
 
 def check_bibtex() -> list[str]:
@@ -180,6 +194,13 @@ def check_bibtex() -> list[str]:
         errors.append(f"{path}: missing PAREK-2027 entry")
     if "PQC-LT-2027" not in text:
         errors.append(f"{path}: missing PQC-LT-2027 entry")
+    citation = ROOT / "CITATION.cff"
+    if citation.is_file():
+        version = _parse_simple_yaml_scalar_map(citation.read_text(encoding="utf-8")).get("version", "")
+        entry = re.search(r"(?ms)^@manual\{PAREK-2027,\s*(.*?)^\}", text)
+        number = re.search(r"\bversion\s*=\s*\{([^}]+)\}", entry.group(1)) if entry else None
+        if not number or number.group(1) != version:
+            errors.append(f"{path}: PAREK-2027 version must match CITATION.cff ({version})")
     return errors
 
 
@@ -233,6 +254,9 @@ def check_html_build() -> list[str]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--release-tag", help="Validate the actual tag against CITATION.cff.")
+    args = parser.parse_args()
     errors: list[str] = []
 
     scan_paths: list[Path] = []
@@ -267,6 +291,8 @@ def main() -> int:
     errors.extend(check_templates_json())
     errors.extend(check_templates_csv())
     errors.extend(check_citation_and_zenodo())
+    if args.release_tag is not None:
+        errors.extend(check_release_tag(args.release_tag))
     errors.extend(check_bibtex())
     errors.extend(check_lt_no_semicolons())
     errors.extend(check_html_build())

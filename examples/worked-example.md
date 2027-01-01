@@ -30,7 +30,7 @@ date: 2027-01-01
   --sensitivity 0.6 --exposure 0.7 --compliance 0.3
 ```
 
-Record scores in `risk_registry.csv` (columns from `templates/qars-input-template.csv`). **G2:** CISO signs the heatmap (email + PDF sufficient for SMEs).
+This command leaves criteria assessment unknown and reports a provisional base score only. Review applicable system criteria before using a final policy score. Record scores in `risk_registry.csv` (columns from `templates/qars-input-template.csv`). **G2:** CISO signs the heatmap (email + PDF sufficient for SMEs).
 
 ### R — Roadmap
 
@@ -66,11 +66,13 @@ Canonical calculator output (unit-tested reference vector):
 ```bash
 ./scripts/qars_calc.py score \
   --shelf-life 10 --migration 2 \
-  --sensitivity 0.5 --exposure 0.5 --compliance 0.2
-# → QARS ≈ 0.603 (Medium band); feeds prioritisation behind LT overrides ≥ 0.65 floor
+  --sensitivity 0.5 --exposure 0.5 --compliance 0.2 \
+  --lt-not-high-risk
+# Synthetic assessed-negative example: QARS ≈ 0.603 (Medium)
+# The separate PAREK floor applies for an explicitly high-risk applicable system.
 ```
 
-Enterprise runs batch mode over `templates/qars-input-template.csv`, loads `risk_registry.csv` into Postgres/Grafana, and applies LT 55.4.x overrides per §9.3. **G2:** CISO + NKSC liaison sign-off on registry accuracy (10 % sample audit).
+Enterprise runs batch mode over `templates/qars-input-template.csv`, loads `risk_registry.csv` into Postgres/Grafana, and records applicable LT system classifications and applies the separate PAREK floor per §9.3. **G2:** CISO + NKSC liaison sign-off on registry accuracy (10 % sample audit).
 
 ### R — Prioritised roadmap
 

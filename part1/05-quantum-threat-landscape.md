@@ -102,7 +102,7 @@ Example: with a 10-year confidentiality requirement (`T_shelf-life = 10`), a 7-y
 
 ### 5.7.2 Quantum-Adjusted Risk Score (QARS)
 
-Section 9 formalises the canonical QARS formula (aligned with `scripts/qars_calc.py` and pqc.lt): time ratios `T_shelf-life/T_threat` and `T_migration/T_buffer` with caps, weighted sum, clamp to [0,1], then a **hard floor at 0.65** when any Lithuanian high-risk criterion applies — applied **after** base scoring, not as an additive override (see §9.3).
+Section 9 formalises the canonical QARS formula (aligned with `scripts/qars_calc.py` and pqc.lt): time ratios `T_shelf-life/T_threat` and `T_migration/T_buffer` with caps, weighted sum, clamp to [0,1], then a separate **PAREK policy floor at 0.65** when the applicable system meets any Lithuanian high-risk criterion. This is applied **after** base scoring, not a statutory numeric threshold or an additive override. An unknown classification does not establish a final policy score (see §9.3).
 
 ## 5.8 Emerging technical countermeasures
 

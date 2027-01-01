@@ -50,6 +50,19 @@ class TestCitationAndZenodo(unittest.TestCase):
         self.assertIn("license", data)
 
 
+    def test_release_tag_gate(self) -> None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from check_repo import check_release_tag
+
+        citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        version = re.search(r"(?m)^version:\s*(\d+\.\d+\.\d+)\s*$", citation).group(1)
+        self.assertEqual(check_release_tag("v" + version), [])
+        self.assertTrue(check_release_tag("v0.0.0"))
+        self.assertTrue(check_release_tag(version))
+        self.assertNotRegex(citation, r"(?m)^doi:")
+        self.assertIn("concept DOI", citation)
+
+
 class TestBibTeX(unittest.TestCase):
     def test_bib_syntax_sanity(self) -> None:
         path = ROOT / "references" / "parek-references.bib"
