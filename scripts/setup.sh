@@ -9,8 +9,9 @@
 # tests use the stdlib only (python3 -m unittest). On PEP 668 systems, pip is
 # not invoked; use a venv only if you add optional third-party dependencies.
 #
-# Linux installs a pinned official Pandoc + matching pandoc-crossref pair
-# (SHA-256 verified). Distro Pandoc packages are often a different ABI.
+# Linux installs pinned official Pandoc 3.1.8 + pandoc-crossref v0.3.17.0
+# (SHA-256 verified). Distro Pandoc packages are a different ABI
+# (Ubuntu 24.04 ships 3.1.3; Ubuntu 26.04 ships 3.7).
 #-------------------------------------------------------------------------------
 set -euo pipefail
 
@@ -22,9 +23,10 @@ msg() {
   echo -e "${GREEN}${BOLD}[setup]${NC} $1"
 }
 
-# Official Pandoc 3.8.2 + pandoc-crossref 0.3.22 (built against Pandoc 3.8.2)
-PANDOC_VERSION="3.8.2"
-PANDOC_CROSSREF_VERSION="v0.3.22"
+# Official Pandoc 3.1.8 + pandoc-crossref v0.3.17.0 (built against Pandoc 3.1.8)
+PANDOC_VERSION="3.1.8"
+PANDOC_CROSSREF_VERSION="v0.3.17.0"
+PANDOC_CROSSREF_SHA256="15a49a07ac99696d58cf36fe717810d71172311b6f0ddff63a991b4402f3ebcd"
 
 TMP_DIR=""
 cleanup() {
@@ -105,15 +107,12 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
   case "$ARCH" in
     x86_64|amd64)
       PANDOC_ASSET="pandoc-${PANDOC_VERSION}-linux-amd64.tar.gz"
-      PANDOC_SHA256="3252c5fd8234925f46973f4f17f852ccda64777a0c631d5735861c7eb4d69132"
-      CROSSREF_ASSET="pandoc-crossref-Linux-X64.tar.xz"
-      CROSSREF_SHA256="401b8aa8dcdfe1ea5a3939353bdab2a76bc4198d3ccc3cadec1c9181f8f65377"
+      PANDOC_SHA256="c07923a65321b4246658635edce517ae6578abb65396bff914feef37bc48784b"
       ;;
     aarch64|arm64)
-      PANDOC_ASSET="pandoc-${PANDOC_VERSION}-linux-arm64.tar.gz"
-      PANDOC_SHA256="898b5c1f6bcab8a60253cca1027e43476efa22d1ce99232bb958cd11803bcb90"
-      CROSSREF_ASSET="pandoc-crossref-Linux-ARM64.tar.xz"
-      CROSSREF_SHA256="af2bc788dd60fd0bf25ea5e61e7f0e92825ef9ee5b868cfc1c72395f9216ab17"
+      echo "[error] pandoc-crossref ${PANDOC_CROSSREF_VERSION} publishes an x86-64 Linux binary only." >&2
+      echo "[error] Use an amd64/x86_64 host, or install a matching Pandoc ${PANDOC_VERSION} pair manually." >&2
+      exit 1
       ;;
     *)
       echo "[error] Unsupported Linux architecture: ${ARCH}" >&2
@@ -123,6 +122,7 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
 
   TMP_DIR="$(mktemp -d)"
   PANDOC_URL="https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/${PANDOC_ASSET}"
+  CROSSREF_ASSET="pandoc-crossref-Linux.tar.xz"
   CROSSREF_URL="https://github.com/lierdakil/pandoc-crossref/releases/download/${PANDOC_CROSSREF_VERSION}/${CROSSREF_ASSET}"
 
   msg "Downloading ${PANDOC_URL}"
@@ -142,7 +142,7 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
   curl --fail --location --silent --show-error \
     --output "${TMP_DIR}/${CROSSREF_ASSET}" \
     "$CROSSREF_URL"
-  verify_sha256 "${TMP_DIR}/${CROSSREF_ASSET}" "$CROSSREF_SHA256"
+  verify_sha256 "${TMP_DIR}/${CROSSREF_ASSET}" "$PANDOC_CROSSREF_SHA256"
   tar -xJf "${TMP_DIR}/${CROSSREF_ASSET}" -C "$TMP_DIR"
   CROSSREF_BIN="${TMP_DIR}/pandoc-crossref"
   if [[ ! -f "$CROSSREF_BIN" ]]; then
@@ -160,8 +160,21 @@ fi
 # 4. Verify
 #------------------------------------------------
 msg "Verifying installations"
-pandoc --version | head -n 1
-pandoc-crossref --version | head -n 1
+PANDOC_FOUND="$(pandoc --version | awk 'NR==1 { print; exit }')"
+CROSSREF_FOUND="$(pandoc-crossref --version | awk 'NR==1 { print; exit }')"
+echo "$PANDOC_FOUND"
+echo "$CROSSREF_FOUND"
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+  if [[ "$PANDOC_FOUND" != "pandoc ${PANDOC_VERSION}"* ]]; then
+    echo "[error] Expected pandoc ${PANDOC_VERSION} on PATH, found: ${PANDOC_FOUND}" >&2
+    echo "[error] Distro pandoc (if installed) must not shadow /usr/local/bin/pandoc." >&2
+    exit 1
+  fi
+  if [[ "$CROSSREF_FOUND" != *"v0.3.17"* && "$CROSSREF_FOUND" != *"0.3.17"* ]]; then
+    echo "[error] Expected pandoc-crossref ${PANDOC_CROSSREF_VERSION}, found: ${CROSSREF_FOUND}" >&2
+    exit 1
+  fi
+fi
 
 msg "All dependencies installed successfully (Pandoc PDF toolchain)."
 msg "Optional: run QARS unit tests with: python3 -m unittest discover -s tests -v"

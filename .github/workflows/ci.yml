@@ -18,8 +18,8 @@ jobs:
 
       - name: Bash syntax check
         run: |
-          for script in scripts/*.sh; do
-            bash -n "$script"
+          for f in scripts/*.sh; do
+            bash -n "$f"
           done
 
       - name: Python unit tests

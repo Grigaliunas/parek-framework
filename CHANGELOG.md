@@ -13,7 +13,7 @@ P2 methodology, tooling, CI, and CBOM hotfix package:
 - Fix RACI rows so every artefact has exactly one **A**.
 - Added `examples/worked-example.md` and `templates/control-evidence-matrix.csv`; README examples section.
 - Hardened `scripts/build-pdf.sh` and `scripts/setup.sh`; added `scripts/check_repo.py` and GitHub Actions CI.
-- Review follow-up: Bash 3.2-safe PDF build, matching Pandoc 3.8.2 / pandoc-crossref 0.3.22 pins, non-clobbering Highlighting wrap, and per-script `bash -n` in CI.
+- Review follow-up: Bash 3.2-safe PDF build, Linux setup pins official Pandoc **3.1.8** with matching pandoc-crossref **v0.3.17.0** (SHA-256 verified) instead of distro Pandoc, `\fvset` Highlighting wrap without redefining the environment, and per-script `bash -n` in CI.
 
 ## 0.3 — 2027-01-01
 
