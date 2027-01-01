@@ -10,6 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Install shellcheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
 
@@ -27,6 +31,11 @@ jobs:
 
       - name: Repository hygiene
         run: python3 scripts/check_repo.py
+
+      - name: Validate full CycloneDX 1.6 schema
+        run: |
+          python3 -m pip install jsonschema==4.26.0
+          python3 scripts/validate_cbom.py --download --schema-dir "$RUNNER_TEMP/parek-cdx-schema"
 
       - name: Build HTML handbook
         run: python3 scripts/build_html.py --out /tmp/parek-site

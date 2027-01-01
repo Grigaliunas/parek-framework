@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.2 — 2027-01-01 (validation, policy clarity and reproducibility)
+
+- Reject nonfinite or out-of-range QARS inputs, invalid weights and malformed CSV flags; preserve the valid-input formula and contiguous bands.
+- Distinguish the §55.4 system classification from PAREK's methodological 0.65 floor. Retain the compatible provisional base result for unknown criteria, with explicit policy status and nullable final score/band.
+- Add shared reproducibility vectors for the CLI and companion portal, plus CLI and CSV input tests.
+- Align release citation metadata and bibliography, distinguish the repository-advertised concept DOI from exact version citations, and require tag/CFF consistency before release artifacts are published. Do not alter prior release tags.
+- Add pinned CycloneDX 1.6 schema validation to CI and release checks.
+
+## 0.4.1 — 2027-01-01
+
+Historical release tag retained the P3 source snapshot and its 0.4.0 citation metadata. Subsequent main-branch metadata changes are not retroactive to the released tag.
+
 ## 0.4.0 — 2027-01-01 (P3 adoption package)
 
 P3 adoption, academic, and community impact package:

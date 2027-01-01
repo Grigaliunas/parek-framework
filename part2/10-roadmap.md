@@ -49,7 +49,7 @@ The goal is an **ordered backlog** of migration work-packages.
 ### 10.4.1 Segmentation
 
 * **Risk bucket** — map QARS **≥ 0.65** to *high*, **0.35 ≤ QARS < 0.65** to *medium*, **< 0.35** to *low* (contiguous bands; no gap at 0.64–0.65).
-* **LT high-risk override** — every asset flagged under criteria 55.4.1–55.4.5 is forced to *high* irrespective of `QARS_linear` (floor applied after base scoring per §9.3).
+* **LT system classification and PAREK floor** — an applicable system meeting criteria 55.4.1–55.4.5 is legally high-risk. Assets that inherit that documented flag receive the separate PAREK policy floor after base scoring (§9.3). Unassessed criteria remain pending, not negative.
 * **Business criticality** — overlay impact tiers (mission-critical, regulatory, customer-facing, internal).
 * **Dependency heat-map** — identify technical couplings (shared crypto libraries, common PKI roots, hardware modules).
 

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "base-low",
+    "inputs": {
+      "shelf_life": 1,
+      "migration": 0.5,
+      "sensitivity": 0.1,
+      "exposure": 0.1,
+      "compliance": 0,
+      "t_threat": 12,
+      "t_buffer": 3,
+      "weights": [
+        0.3,
+        0.2,
+        0.25,
+        0.15,
+        0.1
+      ],
+      "lt_high_risk": false
+    },
+    "expected": {
+      "qars_linear": 0.09833333333333334,
+      "qars": 0.09833333333333334,
+      "band": "Low"
+    }
+  },
+  {
+    "id": "lt-policy-floor",
+    "inputs": {
+      "shelf_life": 1,
+      "migration": 0.5,
+      "sensitivity": 0.1,
+      "exposure": 0.1,
+      "compliance": 0,
+      "t_threat": 12,
+      "t_buffer": 3,
+      "weights": [
+        0.3,
+        0.2,
+        0.25,
+        0.15,
+        0.1
+      ],
+      "lt_high_risk": true
+    },
+    "expected": {
+      "qars_linear": 0.09833333333333334,
+      "qars": 0.65,
+      "band": "High"
+    }
+  },
+  {
+    "id": "reference",
+    "inputs": {
+      "shelf_life": 10,
+      "migration": 2,
+      "sensitivity": 0.5,
+      "exposure": 0.5,
+      "compliance": 0.2,
+      "t_threat": 12,
+      "t_buffer": 3,
+      "weights": [
+        0.3,
+        0.2,
+        0.25,
+        0.15,
+        0.1
+      ],
+      "lt_high_risk": false
+    },
+    "expected": {
+      "qars_linear": 0.6033333333333333,
+      "qars": 0.6033333333333333,
+      "band": "Medium"
+    }
+  },
+  {
+    "id": "invalid-negative-sensitivity",
+    "inputs": {
+      "shelf_life": 10,
+      "migration": 2,
+      "sensitivity": -1,
+      "exposure": 0.5,
+      "compliance": 0.2,
+      "t_threat": 12,
+      "t_buffer": 3,
+      "weights": [
+        0.3,
+        0.2,
+        0.25,
+        0.15,
+        0.1
+      ],
+      "lt_high_risk": false
+    },
+    "expected_error": true
+  },
+  {
+    "id": "invalid-nan-sensitivity",
+    "inputs": {
+      "shelf_life": 10,
+      "migration": 2,
+      "sensitivity": "NaN",
+      "exposure": 0.5,
+      "compliance": 0.2,
+      "t_threat": 12,
+      "t_buffer": 3,
+      "weights": [
+        0.3,
+        0.2,
+        0.25,
+        0.15,
+        0.1
+      ],
+      "lt_high_risk": false
+    },
+    "expected_error": true
+  }
+]

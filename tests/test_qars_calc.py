@@ -3,8 +3,11 @@
 
 from __future__ import annotations
 
+import json
 import math
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -16,6 +19,8 @@ from qars_calc import (  # noqa: E402
     QarsError,
     compute_qars,
     risk_band,
+    score_csv,
+    score_row,
 )
 
 
@@ -136,6 +141,122 @@ class TestQarsCalc(unittest.TestCase):
         self.assertEqual(DEFAULT_T_THREAT, 12.0)
         self.assertEqual(DEFAULT_T_BUFFER, 3.0)
         self.assertEqual(DEFAULT_WEIGHTS, (0.30, 0.20, 0.25, 0.15, 0.10))
+
+    def test_shared_reproducibility_vectors(self) -> None:
+        fixtures = json.loads((ROOT / "tests" / "fixtures" / "qars-reproducibility.json")
+                              .read_text(encoding="utf-8"))
+        for fixture in fixtures:
+            with self.subTest(id=fixture["id"]):
+                if fixture.get("expected_error"):
+                    with self.assertRaises(QarsError):
+                        compute_qars(**fixture["inputs"])
+                    continue
+                result = compute_qars(**fixture["inputs"])
+                expected = fixture["expected"]
+                self.assertAlmostEqual(result.qars_linear, expected["qars_linear"], places=12)
+                self.assertAlmostEqual(result.qars, expected["qars"], places=12)
+                self.assertEqual(result.band, expected["band"])
+                self.assertAlmostEqual(result.qars_final, expected["qars"], places=12)
+                self.assertEqual(result.band_final, expected["band"])
+
+    def test_invalid_api_inputs(self) -> None:
+        base = dict(shelf_life=10, migration=2, sensitivity=0.5, exposure=0.5, compliance=0.2)
+        invalid = {
+            "shelf_life": [-1, math.inf, math.nan, True],
+            "migration": [-1, math.inf, math.nan],
+            "sensitivity": [-1, 1.01, math.inf, math.nan, True],
+            "exposure": [-1, 1.01, math.inf, math.nan],
+            "compliance": [-1, 1.01, math.inf, math.nan],
+            "t_threat": [0, -1, math.inf, math.nan],
+            "t_buffer": [0, -1, math.inf, math.nan],
+            "weights": [(0.3, 0.2), (0.3, 0.2, 0.25, 0.15, 0.2),
+                        (-0.1, 0.2, 0.25, 0.15, 0.5),
+                        (math.nan, 0.2, 0.25, 0.15, 0.1),
+                        (math.inf, 0.2, 0.25, 0.15, 0.1),
+                        (True, 0, 0, 0, 0), "0.123", None],
+            "lt_high_risk": ["false", 1, 0, "unknown"],
+        }
+        for key, values in invalid.items():
+            for value in values:
+                with self.subTest(key=key, value=value), self.assertRaises(QarsError):
+                    compute_qars(**{**base, key: value})
+
+    def test_unknown_policy_is_not_assessed_negative(self) -> None:
+        base = dict(shelf_life=1, migration=0.5, sensitivity=0.1, exposure=0.1, compliance=0)
+        unknown = compute_qars(**base)
+        negative = compute_qars(**base, lt_high_risk=False)
+        positive = compute_qars(**base, lt_high_risk=True)
+        self.assertEqual(unknown.lt_policy_status, "unknown")
+        self.assertIsNone(unknown.qars_final)
+        self.assertIsNone(unknown.band_final)
+        self.assertEqual(unknown.qars, unknown.qars_linear)
+        self.assertEqual(negative.lt_policy_status, "no")
+        self.assertEqual(negative.qars_final, negative.qars_linear)
+        self.assertEqual(positive.lt_policy_status, "yes")
+        self.assertEqual(positive.qars_final, 0.65)
+
+    def test_nondefault_weights(self) -> None:
+        result = compute_qars(shelf_life=10, migration=2, sensitivity=0.5,
+                              exposure=0.5, compliance=0.2,
+                              weights=(0.4, 0.2, 0.2, 0.1, 0.1))
+        expected = 0.4 * 10 / 12 + 0.2 * 2 / 3 + 0.2 * 0.5 + 0.1 * 0.5 + 0.1 * 0.2
+        self.assertAlmostEqual(result.qars_linear, expected, places=12)
+
+    def test_csv_flags_and_weights(self) -> None:
+        row = dict(shelf_life="1", migration="0.5", sensitivity="0.1", exposure="0.1")
+        self.assertEqual(score_row(row)["lt_policy_status"], "unknown")
+        for value, expected in (("unknown", "unknown"), ("true", "yes"), ("false", "no"),
+                                ("yes", "yes"), ("no", "no")):
+            self.assertEqual(score_row({**row, "lt_high_risk": value})["lt_policy_status"], expected)
+        for value in ("", "fales", "2", "none"):
+            with self.subTest(value=value), self.assertRaises(QarsError):
+                score_row({**row, "lt_high_risk": value})
+        with self.assertRaises(QarsError):
+            score_row({**row, "w1": "0.3"})
+        weights = {"w1": "0.3", "w2": "0.2", "w3": "0.25", "w4": "0.15", "w5": "0.1"}
+        self.assertAlmostEqual(score_row({**row, **weights})["qars"], 0.09833333333333334, places=12)
+        with self.assertRaises(QarsError):
+            score_row({**row, **weights, "w2": "NaN"})
+
+    def test_cli_and_csv_entry_points(self) -> None:
+        command = [sys.executable, str(ROOT / "scripts" / "qars_calc.py")]
+        base = ["score", "--shelf-life", "1", "--migration", "0.5",
+                "--sensitivity", "0.1", "--exposure", "0.1", "--json"]
+        for flag, status, final in (("", "unknown", None), ("--lt-not-high-risk", "no", 0.09833333333333334),
+                                    ("--lt-high-risk", "yes", 0.65)):
+            proc = subprocess.run(command + base + ([flag] if flag else []),
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            row = json.loads(proc.stdout)
+            self.assertEqual(row["lt_policy_status"], status)
+            if final is None:
+                self.assertIsNone(row["qars_final"])
+            else:
+                self.assertAlmostEqual(row["qars_final"], final, places=12)
+        for value in ("NaN", "inf", "-1", "1.01"):
+            args = base.copy()
+            args[args.index("--sensitivity") + 1] = value
+            proc = subprocess.run(command + args, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2, msg=proc.stderr)
+            self.assertEqual(proc.stdout, "")
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "scores.csv"
+            path.write_text("asset_id,shelf_life,migration,sensitivity,exposure,lt_high_risk\n"
+                            "bad,1,0.5,NaN,0.1,false\n", encoding="utf-8")
+            proc = subprocess.run(command + ["csv", str(path), "--json"],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2, msg=proc.stderr)
+            self.assertIn("CSV line 2", proc.stderr)
+            self.assertEqual(proc.stdout, "")
+            path.write_text("asset_id,shelf_life,migration,sensitivity,exposure,lt_high_risk\n"
+                            "ok,1,0.5,0.1,0.1,unknown\n", encoding="utf-8")
+            result = score_csv(str(path))[0]
+            self.assertIsNone(result["qars_final"])
+            self.assertEqual(result["lt_policy_status"], "unknown")
+            path.write_text("shelf_life,migration,sensitivity,exposure,exposure\n"
+                            "1,0.5,0.1,0.1,0.1\n", encoding="utf-8")
+            with self.assertRaises(QarsError):
+                score_csv(str(path))
 
 
 if __name__ == "__main__":
